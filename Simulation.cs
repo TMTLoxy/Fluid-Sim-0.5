@@ -23,8 +23,7 @@ namespace Fluid_Sim_0._5
         #endregion
         #region Simulation
         #region Particles
-        private int particleCount;
-        private Particle[] particles;
+        private List<Particle> particles;
         private Vector2[] newParticleVels;
         #endregion
         #region Simulation Settings
@@ -49,20 +48,20 @@ namespace Fluid_Sim_0._5
 
             // use the newParticleVels array to store all of the changes to the particles' particles velocities then loop over the array and apply at the end 
 
-            // predict particle positions
-            Parallel.For(0, particleCount, i =>
+            // gravity & viscosity
+            Parallel.For(0, particles.Count, i =>
             {
 
             });
 
-            // calculate densities and pressure
-            Parallel.For(0, particleCount, i =>
+            // predict pos, springs, density corrections, collisions
+            Parallel.For(0, particles.Count, i =>
             {
 
             });
 
-            // calculate & apply forces/ velocities
-            Parallel.For(0, particleCount, i =>
+            // new velocity
+            Parallel.For(0, particles.Count, i =>
             {
 
             });
@@ -98,10 +97,5 @@ namespace Fluid_Sim_0._5
         }
 
         #endregion
-
-        private void PauseSim_btn_Click_1(object sender, EventArgs e)
-        {
-
-        }
     }
 }
