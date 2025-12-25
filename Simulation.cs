@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Diagnostics.Contracts;
 using System.Drawing;
 using System.Linq;
 using System.Numerics;
@@ -94,41 +95,9 @@ namespace Fluid_Sim_0._5
         }
 
         #region sort
-        // do this idk what going on get the keys out somehow
-        public void sortKeys(int[] keys, int low, int high)
+        public int[] sortKeys(int[] keys)
         {
-            if (low < high)
-            {
-                int pivotIndex = part(keys, low, high);
-
-                sortKeys(keys, low, pivotIndex - 1);
-                sortKeys(keys, pivotIndex + 1, high);
-            }
-        }
-
-        static int part(int[] keys, int low, int high)
-        {
-            int pivot = keys[high];
-            int i = low - 1;
-
-            for (int j = low; j < high; j++)
-            {
-                if (keys[j] <= pivot)
-                {
-                    i++;
-                    swap(keys, i, j);
-                }
-            }
-
-            swap(keys, i + 1, high);
-            return i + 1;
-        }
-
-        static void swap(int[] keys, int i, int j)
-        {
-            int temp = keys[i];
-            keys[i] = keys[j];
-            keys[j] = temp;
+            if (keys.Length >=2)
         }
 
         #endregion
