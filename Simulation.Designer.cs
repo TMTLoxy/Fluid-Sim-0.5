@@ -33,13 +33,19 @@
             this.EndSim_btn = new System.Windows.Forms.Button();
             this.SimulationClock = new System.Windows.Forms.Timer(this.components);
             this.GraphicsClock = new System.Windows.Forms.Timer(this.components);
+            this.txb_FrameCount = new System.Windows.Forms.TextBox();
+            this.txb_D_SimulationFrameCount = new System.Windows.Forms.TextBox();
+            this.txb_SimulationFrameCount = new System.Windows.Forms.TextBox();
+            this.txb_GraphicsFrameCount = new System.Windows.Forms.TextBox();
+            this.txb_D_GraphicsFrameCount = new System.Windows.Forms.TextBox();
             this.SuspendLayout();
             // 
             // PauseSim_btn
             // 
-            this.PauseSim_btn.Location = new System.Drawing.Point(713, 12);
+            this.PauseSim_btn.Location = new System.Drawing.Point(1070, 18);
+            this.PauseSim_btn.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.PauseSim_btn.Name = "PauseSim_btn";
-            this.PauseSim_btn.Size = new System.Drawing.Size(75, 23);
+            this.PauseSim_btn.Size = new System.Drawing.Size(112, 35);
             this.PauseSim_btn.TabIndex = 0;
             this.PauseSim_btn.Text = "Pause";
             this.PauseSim_btn.UseVisualStyleBackColor = true;
@@ -47,24 +53,86 @@
             // 
             // EndSim_btn
             // 
-            this.EndSim_btn.Location = new System.Drawing.Point(713, 41);
+            this.EndSim_btn.Location = new System.Drawing.Point(1070, 63);
+            this.EndSim_btn.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.EndSim_btn.Name = "EndSim_btn";
-            this.EndSim_btn.Size = new System.Drawing.Size(75, 23);
+            this.EndSim_btn.Size = new System.Drawing.Size(112, 35);
             this.EndSim_btn.TabIndex = 1;
             this.EndSim_btn.Text = "End";
             this.EndSim_btn.UseVisualStyleBackColor = true;
             this.EndSim_btn.Click += new System.EventHandler(this.EndSim_btn_Click);
             // 
+            // SimulationClock
+            // 
+            this.SimulationClock.Enabled = true;
+            this.SimulationClock.Tick += new System.EventHandler(this.SimulationClock_Tick);
+            // 
+            // GraphicsClock
+            // 
+            this.GraphicsClock.Enabled = true;
+            this.GraphicsClock.Tick += new System.EventHandler(this.GraphicsClock_Tick);
+            // 
+            // txb_FrameCount
+            // 
+            this.txb_FrameCount.BackColor = System.Drawing.SystemColors.Menu;
+            this.txb_FrameCount.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.txb_FrameCount.Location = new System.Drawing.Point(12, 12);
+            this.txb_FrameCount.Name = "txb_FrameCount";
+            this.txb_FrameCount.Size = new System.Drawing.Size(100, 19);
+            this.txb_FrameCount.TabIndex = 2;
+            this.txb_FrameCount.Text = "Frame Count:";
+            // 
+            // txb_D_SimulationFrameCount
+            // 
+            this.txb_D_SimulationFrameCount.Location = new System.Drawing.Point(100, 44);
+            this.txb_D_SimulationFrameCount.Name = "txb_D_SimulationFrameCount";
+            this.txb_D_SimulationFrameCount.Size = new System.Drawing.Size(61, 26);
+            this.txb_D_SimulationFrameCount.TabIndex = 3;
+            // 
+            // txb_SimulationFrameCount
+            // 
+            this.txb_SimulationFrameCount.BackColor = System.Drawing.SystemColors.Menu;
+            this.txb_SimulationFrameCount.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.txb_SimulationFrameCount.Location = new System.Drawing.Point(12, 44);
+            this.txb_SimulationFrameCount.Name = "txb_SimulationFrameCount";
+            this.txb_SimulationFrameCount.Size = new System.Drawing.Size(82, 19);
+            this.txb_SimulationFrameCount.TabIndex = 4;
+            this.txb_SimulationFrameCount.Text = "Simulation";
+            // 
+            // txb_GraphicsFrameCount
+            // 
+            this.txb_GraphicsFrameCount.BackColor = System.Drawing.SystemColors.Menu;
+            this.txb_GraphicsFrameCount.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.txb_GraphicsFrameCount.Location = new System.Drawing.Point(12, 79);
+            this.txb_GraphicsFrameCount.Name = "txb_GraphicsFrameCount";
+            this.txb_GraphicsFrameCount.Size = new System.Drawing.Size(100, 19);
+            this.txb_GraphicsFrameCount.TabIndex = 5;
+            this.txb_GraphicsFrameCount.Text = "Graphics";
+            // 
+            // txb_D_GraphicsFrameCount
+            // 
+            this.txb_D_GraphicsFrameCount.Location = new System.Drawing.Point(100, 79);
+            this.txb_D_GraphicsFrameCount.Name = "txb_D_GraphicsFrameCount";
+            this.txb_D_GraphicsFrameCount.Size = new System.Drawing.Size(61, 26);
+            this.txb_D_GraphicsFrameCount.TabIndex = 6;
+            // 
             // Simulation
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(144F, 144F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+            this.ClientSize = new System.Drawing.Size(1200, 692);
+            this.Controls.Add(this.txb_D_GraphicsFrameCount);
+            this.Controls.Add(this.txb_GraphicsFrameCount);
+            this.Controls.Add(this.txb_SimulationFrameCount);
+            this.Controls.Add(this.txb_D_SimulationFrameCount);
+            this.Controls.Add(this.txb_FrameCount);
             this.Controls.Add(this.EndSim_btn);
             this.Controls.Add(this.PauseSim_btn);
+            this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.Name = "Simulation";
             this.Text = "Simulation";
             this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 
@@ -74,5 +142,10 @@
         private System.Windows.Forms.Button EndSim_btn;
         private System.Windows.Forms.Timer SimulationClock;
         private System.Windows.Forms.Timer GraphicsClock;
+        private System.Windows.Forms.TextBox txb_FrameCount;
+        private System.Windows.Forms.TextBox txb_D_SimulationFrameCount;
+        private System.Windows.Forms.TextBox txb_SimulationFrameCount;
+        private System.Windows.Forms.TextBox txb_GraphicsFrameCount;
+        private System.Windows.Forms.TextBox txb_D_GraphicsFrameCount;
     }
 }

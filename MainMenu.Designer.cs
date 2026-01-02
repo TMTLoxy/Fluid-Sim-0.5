@@ -33,9 +33,10 @@
             // 
             // StartSim_btn
             // 
-            this.StartSim_btn.Location = new System.Drawing.Point(342, 172);
+            this.StartSim_btn.Location = new System.Drawing.Point(513, 265);
+            this.StartSim_btn.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.StartSim_btn.Name = "StartSim_btn";
-            this.StartSim_btn.Size = new System.Drawing.Size(75, 23);
+            this.StartSim_btn.Size = new System.Drawing.Size(112, 35);
             this.StartSim_btn.TabIndex = 0;
             this.StartSim_btn.Text = "Start Sim";
             this.StartSim_btn.UseVisualStyleBackColor = true;
@@ -43,10 +44,11 @@
             // 
             // MainMenu
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(144F, 144F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+            this.ClientSize = new System.Drawing.Size(1200, 692);
             this.Controls.Add(this.StartSim_btn);
+            this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.Name = "MainMenu";
             this.Text = "MainMenu";
             this.ResumeLayout(false);

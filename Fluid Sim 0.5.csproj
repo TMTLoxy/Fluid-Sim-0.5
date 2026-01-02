@@ -56,6 +56,7 @@
     <Compile Include="Particle.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="QuickSort.cs" />
     <Compile Include="Simulation.cs">
       <SubType>Form</SubType>
     </Compile>
