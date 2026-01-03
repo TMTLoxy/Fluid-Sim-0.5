@@ -41,7 +41,6 @@ namespace Fluid_Sim_0._5
         public void predictPosition(float dt, float g)
         {
             prevPos = pos;
-            vel.Y += g * dt;
             pos = prevPos + (vel * dt);
         }
 

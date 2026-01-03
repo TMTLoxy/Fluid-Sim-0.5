@@ -2,10 +2,12 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Diagnostics;
 using System.Diagnostics.Contracts;
 using System.Drawing;
 using System.Linq;
 using System.Numerics;
+using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Security.Cryptography;
 using System.Text;
@@ -29,6 +31,7 @@ namespace Fluid_Sim_0._5
         private float graphicsRefreshRate;
 
         private Brush[] colours = { Brushes.Red, Brushes.Orange, Brushes.Yellow, Brushes.Green, Brushes.Blue, Brushes.Purple };
+        private Brush semiTra = new SolidBrush(Color.FromArgb(128, 0, 0, 255));
         private float rad = 5f;
         #endregion
         #region Simulation
@@ -58,10 +61,10 @@ namespace Fluid_Sim_0._5
         #endregion
         #region Constants
         float pi = 3.1415927f;
-        float g = 9.81f; 
 
-        float SOS = 500f; // speed of sound
-        float restDensity = 150f; // rest density of fluid
+        float g;
+        float SOS;
+        float restDensity;
         #endregion
         #endregion
 
@@ -70,7 +73,7 @@ namespace Fluid_Sim_0._5
             int graphicsFrameInterval,
             float smoothingRadius, int simulationFrameInterval, float viscosityMultiplier,
             int particleCount, float particleMass,
-            float SOS, float restDensity)
+            float SOS, float restDensity, float g)
         {
             this.mainMenu = mainMenu;
             InitializeComponent();
@@ -100,10 +103,9 @@ namespace Fluid_Sim_0._5
             Random rng = new Random();
             for (int i = 0; i < particles.Length; i++)
             {
-                particles[i] = new Particle(particleMass, gradientW(new Vector2(
-                    rng.Next(0, this.ClientSize.Width),
-                    rng.Next(0, this.ClientSize.Height)
-                    )), Vector2.Zero);
+                particles[i] = new Particle(particleMass, 
+                    new Vector2(rng.Next(0, this.Width), rng.Next(0, this.Height)), 
+                    Vector2.Zero);
             }
             newVelocities = new Vector2[particleCount];
             #endregion
@@ -116,6 +118,7 @@ namespace Fluid_Sim_0._5
             #region Constants
             this.SOS = SOS;
             this.restDensity = restDensity;
+            this.g = g;
             #endregion
             #endregion
         }
@@ -125,6 +128,7 @@ namespace Fluid_Sim_0._5
         private void SimulationClock_Tick(object sender, EventArgs e)
         {
             simulationFrameCount++;
+            clearNewVelocities();
             // save previous position then update pos using velocity (predicted position)
             Parallel.For(0, particles.Length, i =>
             {
@@ -135,23 +139,32 @@ namespace Fluid_Sim_0._5
             clearCellInfo();
             updateCellInfo();
 
+            // writeCellKeys();
+            // hashUsedCheck();
+
             // find neighbours, density, pressure
             Parallel.For(0, particles.Length, i =>
             {
                 List<Particle> neighbours = getNeighbours(particles[i].Pos());
                 particles[i].appendNeighbours(neighbours);
 
+                // Debug.WriteLine($"particles near {i}: {neighbours.Count}");
+
                 computeDensity(particles[i]);
                 computePressure(particles[i]);
+                // densityPressureCheck(i);
             });
-            wipeNewVelocities();
+            
             // pressure force, viscosity
             Parallel.For(0, particles.Length, i =>
             {
                 Vector2 acceleration = Vector2.Zero; 
-                acceleration += computePressureAccel(particles[i]);
-                acceleration += computeViscosityAccel(particles[i]);
+                Vector2 pressureAccel = computePressureAccel(particles[i]);
+                Vector2 ViscosityAccel = computeViscosityAccel(particles[i]); 
+                acceleration = pressureAccel + ViscosityAccel + new Vector2(0, g);
                 newVelocities[i] = acceleration * dt;
+
+                // pressureViscosityAccelCheck(i, pressureAccel, ViscosityAccel);
             });
 
             // apply velocities & calculate new positions
@@ -194,6 +207,8 @@ namespace Fluid_Sim_0._5
         public Vector2 gradientW(Vector2 Rij)
         {
             float r = Rij.Length();
+            // Debug.WriteLine($"Grad r = {r}");
+
             if (r == 0) return Vector2.Zero;
 
             float q = r / smoothingRadius;
@@ -202,16 +217,24 @@ namespace Fluid_Sim_0._5
             float grad;
             if (q < 1)
             {
-                grad = 3 / 4 * q * (3 * q - 4);
+                //Debug.WriteLine("G, <1");
+                //Debug.WriteLine($"q: {q}");
+                grad = 2.25f * q * q - (3 * q); // 
+                //Debug.WriteLine($"grad: {grad}");
             }
             else if (q < 2)
             {
-                grad = -3 / 4 * (2 - q) * (2 - q);
+                //Debug.WriteLine("G, <2");
+                grad = -0.75f * (2 - q) * (2 - q);
             }
             else
             {
+                //Debug.WriteLine("G, >2");
                 return Vector2.Zero;
             }
+
+            
+            //Debug.WriteLine($"sig: {sig}, grad/SR: {grad / smoothingRadius}, Rij/r: {Rij / r}");
             return sig * (grad / smoothingRadius) * (Rij / r);
         }
 
@@ -221,16 +244,21 @@ namespace Fluid_Sim_0._5
             float q = r / smoothingRadius;
             float sig = 1f / (pi * sqrSmoothingRad);
 
-            if (r < 1)
+            // Debug.WriteLine($"Laplac r = {r}");
+
+            if (q < 1)
             {
-                return sig * ((27 / 4 * q) - 6) / (sqrSmoothingRad);
+                //Debug.WriteLine("L, <1");
+                return sig * ((6.75f * q) - 6) / (sqrSmoothingRad);
             }
-            else if (r < 2)
+            else if (q < 2)
             {
-                return sig * (3 / 2 * q - 3) / (sqrSmoothingRad);
+                //Debug.WriteLine("L, <2");
+                return sig * (1.5f * q - 3) / (sqrSmoothingRad);
             }
             else
             {
+                //Debug.WriteLine("L, >2");
                 return 0;
             }
         }
@@ -240,22 +268,22 @@ namespace Fluid_Sim_0._5
         {
             List<Particle> nearbyParticles = new List<Particle>();
 
-            (int cx, int cy) centreCell = getCell(samplePoint);
-            float sqrRad = smoothingRadius * smoothingRadius;
+            (int cx, int cy) = getCell(samplePoint);
+            if (cx < 0 || cy < 0) return nearbyParticles;
 
             foreach((int offsetX, int offsetY) in cellOffsets)
             {
-                int key = createHashKey(getCell(new Vector2(centreCell.cx + offsetX, centreCell.cy + offsetY)));
+                int key = createHashKey((cx + offsetX, cy + offsetY));
                 int startIndex = startIndexes[key];
-
+                
                 for (int i = startIndex; i < cellKeys.Length; i++)
                 {
-                    if (i < 0) continue;
+                    if (startIndex == -1) continue;
                     if (cellKeys[i].cellKey != key) break;
 
                     int pIndex = cellKeys[i].pIndex;
                     float sqrDist = (particles[pIndex].Pos() - samplePoint).LengthSquared();
-                    if (sqrDist < sqrRad)
+                    if (sqrDist < sqrSmoothingRad)
                     {
                         nearbyParticles.Add(particles[pIndex]);
                     }
@@ -263,7 +291,7 @@ namespace Fluid_Sim_0._5
             }
             return nearbyParticles;
         }
-        public void wipeNewVelocities()
+        public void clearNewVelocities()
         {
             newVelocities = new Vector2[particles.Length];
         }
@@ -279,17 +307,17 @@ namespace Fluid_Sim_0._5
             else if (pos.X > this.ClientSize.Width)
             {
                 pos.X = this.ClientSize.Width;
-                vel.X *= -vel.X;
+                vel.X = -vel.X;
             }
             if (pos.Y < 0)
             {
                 pos.Y = 0;
-                vel.Y *= -vel.Y;
+                vel.Y = -vel.Y;
             }
             else if (pos.Y > this.ClientSize.Height)
             {
                 pos.Y = this.ClientSize.Height;
-                vel.Y *= -vel.Y;
+                vel.Y = -vel.Y;
             }
             particle.setPos(pos);
             particle.setVel(vel);
@@ -322,11 +350,12 @@ namespace Fluid_Sim_0._5
             for (int i = 0; i < nearbyParticles.Count; i++)
             {
                 Vector2 pressureGrad = gradientW(particle.Pos() - nearbyParticles[i].Pos());
+                //Debug.WriteLine($"Pressure grad: {pressureGrad}");
                 float symPressureForce = particle.Pressure() / particle.SqrDensity() 
                     + nearbyParticles[i].Pressure() / nearbyParticles[i].SqrDensity();
                 acceleration += nearbyParticles[i].Mass() * symPressureForce * pressureGrad;
             }
-            return -acceleration;
+            return acceleration;
         }
 
         public Vector2 computeViscosityAccel(Particle particle)
@@ -353,6 +382,7 @@ namespace Fluid_Sim_0._5
                 cellKeys[i] = (i, hashKey);
             });
             cellKeys = sorter.sort(cellKeys);
+            // checkCellKeyValues();
             updateStartIndexes();
         }
 
@@ -366,21 +396,22 @@ namespace Fluid_Sim_0._5
         public int createHashKey((int cx, int cy) cell)
         {
             int hash = (int)(cell.cx * 8243 + cell.cy * 9049);
-            return hash % particles.Length;
+            int key = hash % cellCount;
+            if (key < 0) key += cellCount;
+            return key;
         }
         public void updateStartIndexes()
         {
-            startIndexes = new int[cellCount];
             int previousKey = -1;
-            Parallel.For(0, particles.Length, i =>
+            for (int i = 0; i < cellKeys.Length; i++)
             {
                 int cellKey = cellKeys[i].cellKey;
-                if (cellKey != previousKey)
+                if (cellKey > previousKey)
                 {
                     startIndexes[cellKey] = i;
                     previousKey = cellKey;
                 }
-            });
+            };
         }
 
         public void clearCellInfo()
@@ -403,7 +434,8 @@ namespace Fluid_Sim_0._5
 
             for (int i = 0; i < particles.Length; i++)
             {
-                e.Graphics.FillEllipse(colours[i % 6], particles[i].Pos().X - rad, particles[i].Pos().Y - rad, rad * 2, rad * 2);
+                e.Graphics.FillEllipse(colours[i % 6], particles[i].Pos().X - (rad * 2), particles[i].Pos().Y - (rad * 2), rad * 2, rad * 2);
+                // e.Graphics.FillEllipse(semiTra, particles[i].Pos().X - (rad * 2), particles[i].Pos().Y - (rad * 2), smoothingRadius * 2, smoothingRadius * 2);
             }
         }
         #endregion
@@ -430,6 +462,44 @@ namespace Fluid_Sim_0._5
             this.Close();
         }
 
+        #endregion
+        #region Debug
+        public void hashUsedCheck()
+        {
+            int occupied = 0;
+            for (int i = 0; i < startIndexes.Length; i++)
+                if (startIndexes[i] != -1) occupied++;
+
+            Debug.WriteLine($"Occupied hash buckets: {occupied}");
+        }
+
+        public void checkCellKeyValues()
+        {
+            for (int i = 0; i < 20; i++)
+            {
+                Debug.WriteLine($"Cell Key: {cellKeys[i].cellKey}");
+            }
+        }
+
+        public void writeCellKeys()
+        {
+            for (int i = 0; i < cellKeys.Length; i++)
+            {
+                Debug.WriteLine($"Particle Index: {cellKeys[i].pIndex}, Cell Key: {cellKeys[i].cellKey}");
+            }
+        }
+
+        public void densityPressureCheck(int pIndex)
+        {
+            Debug.WriteLine($"P {pIndex} density: {particles[pIndex].Density()}");
+            Debug.WriteLine($"P {pIndex} pressure: {particles[pIndex].Pressure()}");
+        }
+
+        public void pressureViscosityAccelCheck(int i, Vector2 pres, Vector2 visc)
+        {
+            Debug.WriteLine($"P {i} PresA: {pres}");
+            Debug.WriteLine($"P {i} ViscA: {visc}");
+        }
         #endregion
     }
 }

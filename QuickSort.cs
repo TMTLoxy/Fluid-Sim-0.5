@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -16,7 +17,8 @@ namespace Fluid_Sim_0._5
         public (int pIndex, int cellKey)[] sort((int pIndex, int cellKey)[] input)
         {
             (int pIndex, int cellKey)[] sortedArray = ((int pIndex, int cellKey)[])input.Clone();
-            quickSort(input, 0, input.Length - 1);
+            quickSort(sortedArray, 0, input.Length - 1);
+            // Debug.WriteLine("Sorted cellKeys");
             return sortedArray;
         }
 
