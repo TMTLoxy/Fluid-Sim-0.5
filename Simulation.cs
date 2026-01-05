@@ -60,6 +60,8 @@ namespace Fluid_Sim_0._5
         private float sqrSmoothingRad;
         private float dt; // time interval between frames
         private float viscosityMultiplier;
+
+        Random rng = new Random();
         #endregion
         #region Particles
         private Particle[] particles;
@@ -110,7 +112,8 @@ namespace Fluid_Sim_0._5
             bufferWidth = (int)(displayWidth / pixelsPerSamplePixel);
             bufferHeight = (int)(displayHeight / pixelsPerSamplePixel);
 
-            textureWidth = (int)((gSmoothingRad / pixelsPerSamplePixel) * 2) + 1;
+            int kernelRadius = (int)Math.Ceiling(2f * gSmoothingRad);
+            textureWidth = 2 * kernelRadius + 1;
             splatTexture = calculateSplatTexture();
             float sum = 0;
             for (int i = 0; i < splatTexture.Length; i++)
@@ -140,12 +143,11 @@ namespace Fluid_Sim_0._5
             #region Particles
             particles = new Particle[particleCount];
             this.particleMass = particleMass;
-            Random rng = new Random();
             for (int i = 0; i < particles.Length; i++)
             {
                 particles[i] = new Particle(particleMass, 
-                    new Vector2(rng.Next(displayWidth / 2 - displayWidth / 4, displayWidth / 2 + displayWidth / 4)
-                    , rng.Next(0, displayHeight / 2)), 
+                    new Vector2(rng.Next(0, displayWidth / 2)
+                    , rng.Next(0, displayHeight)), 
                     new Vector2(rng.Next(0, 3), rng.Next(0, 3)));
             }
             newVelocities = new Vector2[particleCount];
@@ -277,9 +279,13 @@ namespace Fluid_Sim_0._5
 
             if (r == 0) return Vector2.Zero;
 
-            float q = r / smoothingRadius;
+                float q = r / smoothingRadius;
             float sig = 10f / (7f * pi * sqrSmoothingRad);
 
+            if (r < 0.25f)
+            {
+                return (Rij / r) * sig / smoothingRadius;
+            }
 
             float grad;
             if (q < 1)
@@ -423,7 +429,7 @@ namespace Fluid_Sim_0._5
                     + nearbyParticles[i].Pressure() / nearbyParticles[i].SqrDensity();
                 acceleration += nearbyParticles[i].Mass() * symPressureForce * pressureGrad;
             }
-            return -acceleration;
+            return acceleration;
         }
 
         public Vector2 computeViscosityAccel(Particle particle)
@@ -559,7 +565,7 @@ namespace Fluid_Sim_0._5
                 {
                     float d = parameterBuffer[densityRow + x];
                     float n = (d - minD) * invRange;
-                    n = Math.Min(Math.Max(0, n), 1);
+                    n = Math.Min(Math.Max(0, n), 0.9f);
 
                     byte v = (byte)(n * 255f);
 

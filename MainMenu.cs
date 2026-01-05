@@ -19,25 +19,22 @@ namespace Fluid_Sim_0._5
 
         private void StartSim_btn_Click(object sender, EventArgs e)
         {
-            // gui: mainMenu,
-            // graphics: refresh rate 
-            // sim: smoothingRad, dt, viscMultiplier,
-            // particles: count, mass,
-            // constants: SOS, restDensity, gravity
             int graphicsFrameInterval = 50;
             float graphicsSmoothingRad = 30;
 
-            float smoothingRadius = 5;
-            int simulationFrameInterval = 20;
-            float viscosityMultiplier = 2;
+            float smoothingRadius = 15;
+            int simulationFrameInterval = 15;
+            float viscosityMultiplier = 0.5f;
 
-            float restDensity = 15;
-            float idealParticleDistance = 5;
-            float speedOfSound = 100;
-            float gravity = 2;
+            float restDensity = 6;
+            float idealParticleDistance = 2.5f;
+            float speedOfSound = 30;
+            float gravity = 4f;
 
-            int particleCount = 2000;
+            int particleCount = 1000;
             float particleMass = restDensity * idealParticleDistance * idealParticleDistance;
+
+
 
             Simulation SimulationWindow = new Simulation(
                 this, 
