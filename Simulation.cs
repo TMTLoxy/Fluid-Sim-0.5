@@ -46,6 +46,7 @@ namespace Fluid_Sim_0._5
         private float graphicsRefreshRate;
         private int displayWidth;
         private int displayHeight;
+        private float gSmoothingRad;
 
         #region Particle Drawing
         private Brush[] colours = { Brushes.Red, Brushes.Orange, Brushes.Yellow, Brushes.Green, Brushes.Blue, Brushes.Purple };
@@ -90,7 +91,7 @@ namespace Fluid_Sim_0._5
 
         // Constructor
         public Simulation(MainMenu mainMenu,
-            int graphicsFrameInterval,
+            int graphicsFrameInterval, float gSmoothingRad,
             float smoothingRadius, int simulationFrameInterval, float viscosityMultiplier,
             int particleCount, float particleMass,
             float SOS, float restDensity, float g)
@@ -103,12 +104,13 @@ namespace Fluid_Sim_0._5
             #region Graphics
             GraphicsClock.Interval = graphicsFrameInterval;
             graphicsRefreshRate = graphicsFrameInterval / 1000;
+            this.gSmoothingRad = gSmoothingRad;
             displayWidth = this.ClientSize.Width;
             displayHeight = this.ClientSize.Height;
             bufferWidth = (int)(displayWidth / pixelsPerSamplePixel);
             bufferHeight = (int)(displayHeight / pixelsPerSamplePixel);
 
-            textureWidth = (int)(smoothingRadius * 4 / pixelsPerSamplePixel) + 1;
+            textureWidth = (int)((gSmoothingRad / pixelsPerSamplePixel) * 2) + 1;
             splatTexture = calculateSplatTexture();
             float sum = 0;
             for (int i = 0; i < splatTexture.Length; i++)
@@ -489,6 +491,16 @@ namespace Fluid_Sim_0._5
 
         #region Graphics
         #region Bitmap Handling
+        public float graphicsKernel(float r)
+        {
+            float x = r / gSmoothingRad;
+            if (x < 2)
+            {
+                return (float)Math.Exp(-x * x);
+            }
+            else return 0;
+        }
+
         public void overlaySplatOnBuffer(Vector2 pos)
         {
             (int cxG, int cyG) = ((int)(pos.X / pixelsPerSamplePixel), (int)(pos.Y / pixelsPerSamplePixel));
@@ -518,7 +530,7 @@ namespace Fluid_Sim_0._5
                     float by = j - cy;
                     float sqrDist = bx * bx + by * by;
                     float dist = (float)Math.Sqrt(sqrDist) * pixelsPerSamplePixel;
-                    flatTexture[i + j * textureWidth] = W(dist); 
+                    flatTexture[i + j * textureWidth] = graphicsKernel(dist); 
                 }
             }
             return flatTexture;
