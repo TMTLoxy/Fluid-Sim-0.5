@@ -30,7 +30,7 @@ namespace Fluid_Sim_0._5
         }
         public void calculateNewPos(float dt)
         {
-            prevPos += vel * dt;
+            pos = prevPos + vel * dt;
         }
 
         public void appendNeighbours(List<Particle> neighbours)
@@ -38,7 +38,7 @@ namespace Fluid_Sim_0._5
             this.neighbours = neighbours;
         }
 
-        public void predictPosition(float dt, float g)
+        public void predictPosition(float dt)
         {
             prevPos = pos;
             pos = prevPos + (vel * dt);

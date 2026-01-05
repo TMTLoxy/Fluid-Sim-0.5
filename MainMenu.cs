@@ -23,14 +23,27 @@ namespace Fluid_Sim_0._5
             // graphics: refresh rate 
             // sim: smoothingRad, dt, viscMultiplier,
             // particles: count, mass,
-            // constants: restDensity, SOS
+            // constants: SOS, restDensity, gravity
+            int graphicsFrameInterval = 50;
+
+            float smoothingRadius = 5;
+            int simulationFrameInterval = 20;
+            float viscosityMultiplier = 10;
+
+            float restDensity = 10;
+            float idealParticleDistance = 5;
+            float speedOfSound = 60;
+            float gravity = 2;
+
+            int particleCount = 2000;
+            float particleMass = restDensity * idealParticleDistance * idealParticleDistance;
 
             Simulation SimulationWindow = new Simulation(
                 this, 
-                50,
-                20, 20, 2,
-                500, 100,
-                2.5f, 150, 1);
+                graphicsFrameInterval,
+                smoothingRadius, simulationFrameInterval, viscosityMultiplier,
+                particleCount, particleMass,
+                speedOfSound, restDensity, gravity);
             SimulationWindow.Show();
             this.Hide();
         }

@@ -38,6 +38,8 @@
             this.txb_SimulationFrameCount = new System.Windows.Forms.TextBox();
             this.txb_GraphicsFrameCount = new System.Windows.Forms.TextBox();
             this.txb_D_GraphicsFrameCount = new System.Windows.Forms.TextBox();
+            this.cb_showParticles = new System.Windows.Forms.CheckBox();
+            this.cb_showInfluence = new System.Windows.Forms.CheckBox();
             this.SuspendLayout();
             // 
             // PauseSim_btn
@@ -116,11 +118,33 @@
             this.txb_D_GraphicsFrameCount.Size = new System.Drawing.Size(61, 26);
             this.txb_D_GraphicsFrameCount.TabIndex = 6;
             // 
+            // cb_showParticles
+            // 
+            this.cb_showParticles.AutoSize = true;
+            this.cb_showParticles.Location = new System.Drawing.Point(22, 111);
+            this.cb_showParticles.Name = "cb_showParticles";
+            this.cb_showParticles.Size = new System.Drawing.Size(139, 24);
+            this.cb_showParticles.TabIndex = 7;
+            this.cb_showParticles.Text = "Show Particles";
+            this.cb_showParticles.UseVisualStyleBackColor = true;
+            // 
+            // cb_showInfluence
+            // 
+            this.cb_showInfluence.AutoSize = true;
+            this.cb_showInfluence.Location = new System.Drawing.Point(22, 141);
+            this.cb_showInfluence.Name = "cb_showInfluence";
+            this.cb_showInfluence.Size = new System.Drawing.Size(149, 24);
+            this.cb_showInfluence.TabIndex = 8;
+            this.cb_showInfluence.Text = "Show Influence ";
+            this.cb_showInfluence.UseVisualStyleBackColor = true;
+            // 
             // Simulation
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(144F, 144F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.ClientSize = new System.Drawing.Size(1200, 692);
+            this.Controls.Add(this.cb_showInfluence);
+            this.Controls.Add(this.cb_showParticles);
             this.Controls.Add(this.txb_D_GraphicsFrameCount);
             this.Controls.Add(this.txb_GraphicsFrameCount);
             this.Controls.Add(this.txb_SimulationFrameCount);
@@ -147,5 +171,7 @@
         private System.Windows.Forms.TextBox txb_SimulationFrameCount;
         private System.Windows.Forms.TextBox txb_GraphicsFrameCount;
         private System.Windows.Forms.TextBox txb_D_GraphicsFrameCount;
+        private System.Windows.Forms.CheckBox cb_showParticles;
+        private System.Windows.Forms.CheckBox cb_showInfluence;
     }
 }

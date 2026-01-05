@@ -5,10 +5,12 @@ using System.Data;
 using System.Diagnostics;
 using System.Diagnostics.Contracts;
 using System.Drawing;
+using System.Drawing.Imaging;
 using System.Linq;
 using System.Numerics;
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
@@ -26,13 +28,30 @@ namespace Fluid_Sim_0._5
         bool clocksEnabled = true;
         #endregion
         #region Graphics
-        private float[,] densityField;
-        private Bitmap displayBitmap;
-        private float graphicsRefreshRate;
+        #region BitMap Data
+        private float[] splatTexture;
+        private float[] parameterBuffer;
+        private int bufferWidth;
+        private int bufferHeight;
+        private byte[] pixelBuffer;
 
+        private Bitmap displayBitmap;
+        private BitmapData displayData;
+        private int stride;
+
+        private int pixelsPerSamplePixel = 1; // ratio between buffer res and pixel res, figure out getting it later
+        private int textureWidth;
+        #endregion
+
+        private float graphicsRefreshRate;
+        private int displayWidth;
+        private int displayHeight;
+
+        #region Particle Drawing
         private Brush[] colours = { Brushes.Red, Brushes.Orange, Brushes.Yellow, Brushes.Green, Brushes.Blue, Brushes.Purple };
         private Brush semiTra = new SolidBrush(Color.FromArgb(128, 0, 0, 255));
         private float rad = 5f;
+        #endregion
         #endregion
         #region Simulation
         #region Simulation Settings
@@ -44,6 +63,7 @@ namespace Fluid_Sim_0._5
         #region Particles
         private Particle[] particles;
         private Vector2[] newVelocities;
+        private float particleMass;
         #endregion
         #region Cells & Walls
         private float cellWidth;
@@ -75,13 +95,30 @@ namespace Fluid_Sim_0._5
             int particleCount, float particleMass,
             float SOS, float restDensity, float g)
         {
+            this.smoothingRadius = smoothingRadius;
+            sqrSmoothingRad = smoothingRadius * smoothingRadius;
+
             this.mainMenu = mainMenu;
             InitializeComponent();
             #region Graphics
             GraphicsClock.Interval = graphicsFrameInterval;
             graphicsRefreshRate = graphicsFrameInterval / 1000;
+            displayWidth = this.ClientSize.Width;
+            displayHeight = this.ClientSize.Height;
+            bufferWidth = (int)(displayWidth / pixelsPerSamplePixel);
+            bufferHeight = (int)(displayHeight / pixelsPerSamplePixel);
+
+            textureWidth = (int)(smoothingRadius * 4 / pixelsPerSamplePixel) + 1;
+            splatTexture = calculateSplatTexture();
+            float sum = 0;
+            for (int i = 0; i < splatTexture.Length; i++)
+                sum += splatTexture[i];
+
+            displayBitmap = new Bitmap(displayWidth, displayHeight, PixelFormat.Format32bppArgb);
+
+            parameterBuffer = new float[bufferHeight * bufferWidth];
             #region Dev Graphics
-            this.Paint += new PaintEventHandler(PaintParticles);
+            this.Paint += new PaintEventHandler(PaintFluid);
             this.SetStyle(
                 ControlStyles.OptimizedDoubleBuffer |
                 ControlStyles.AllPaintingInWmPaint |
@@ -91,8 +128,8 @@ namespace Fluid_Sim_0._5
             #endregion
             #region Simulation
             #region Simulation Settings
-            this.smoothingRadius = smoothingRadius;
-            sqrSmoothingRad = smoothingRadius * smoothingRadius;
+            // smoothing radius
+            // sqr smoothing radius
 
             SimulationClock.Interval = simulationFrameInterval;
             dt = simulationFrameInterval / 1000f;
@@ -100,12 +137,14 @@ namespace Fluid_Sim_0._5
             #endregion
             #region Particles
             particles = new Particle[particleCount];
+            this.particleMass = particleMass;
             Random rng = new Random();
             for (int i = 0; i < particles.Length; i++)
             {
                 particles[i] = new Particle(particleMass, 
-                    new Vector2(rng.Next(0, this.Width), rng.Next(0, this.Height)), 
-                    Vector2.Zero);
+                    new Vector2(rng.Next(displayWidth / 2 - displayWidth / 4, displayWidth / 2 + displayWidth / 4)
+                    , rng.Next(0, displayHeight / 2)), 
+                    new Vector2(rng.Next(0, 3), rng.Next(0, 3)));
             }
             newVelocities = new Vector2[particleCount];
             #endregion
@@ -132,7 +171,7 @@ namespace Fluid_Sim_0._5
             // save previous position then update pos using velocity (predicted position)
             Parallel.For(0, particles.Length, i =>
             {
-                particles[i].predictPosition(dt, g);
+                particles[i].predictPosition(dt);
                 wallCollisionCorrection(particles[i]);
             });
 
@@ -178,11 +217,34 @@ namespace Fluid_Sim_0._5
         #region Graphics Loop
         private void GraphicsClock_Tick(object sender, EventArgs e)
         {
-            this.Refresh();
-            graphicsFrameCount++;
+            clearParameterBuffer();
 
+            for (int i = 0; i < particles.Length; i++)
+            {
+                overlaySplatOnBuffer(particles[i].Pos());
+            }
+
+            displayData = displayBitmap.LockBits(new Rectangle(0, 0, displayWidth, displayHeight),
+                ImageLockMode.WriteOnly,
+                displayBitmap.PixelFormat);
+            stride = displayData.Stride;
+            if (pixelBuffer == null || pixelBuffer.Length != bufferHeight * stride)
+            {
+                pixelBuffer = new byte[bufferHeight * stride];
+            }
+
+            parameterBufferToPixelBuffer();
+
+            Marshal.Copy(pixelBuffer, 0, displayData.Scan0, pixelBuffer.Length);
+            displayBitmap.UnlockBits(displayData);
+
+            #region GUI
+            graphicsFrameCount++;
             txb_D_SimulationFrameCount.Text = Convert.ToString(simulationFrameCount);
             txb_D_GraphicsFrameCount.Text = Convert.ToString(graphicsFrameCount);
+            #endregion
+
+            this.Refresh();
         }
         #endregion
 
@@ -191,15 +253,17 @@ namespace Fluid_Sim_0._5
         public float W(float r)
         {
             float q = r / smoothingRadius;
-            float sig = 1f / (pi * sqrSmoothingRad);
+            float sig = 10f / (7f * pi * sqrSmoothingRad);
+            // Debug.WriteLine($"q: {q}");
+            // Debug.WriteLine($"sig: {sig}");
 
             if (q < 1)
             {
-                return sig * (1 - 3 / 2 * (q * q) + 3 / 4 * (q * q * q));
+                return sig * (1 - 1.5f * (q * q) + 0.75f * (q * q * q));
             }
             else if (q < 2)
             {
-                return sig * (1 / 4 * (2 - q) * (2 - q) * (2 - q));
+                return sig * (0.25f * (2 - q) * (2 - q) * (2 - q));
             }
             return 0;
         }
@@ -212,7 +276,8 @@ namespace Fluid_Sim_0._5
             if (r == 0) return Vector2.Zero;
 
             float q = r / smoothingRadius;
-            float sig = 1f / (pi * sqrSmoothingRad);
+            float sig = 10f / (7f * pi * sqrSmoothingRad);
+
 
             float grad;
             if (q < 1)
@@ -242,7 +307,8 @@ namespace Fluid_Sim_0._5
         {
             float r = Rij.Length();
             float q = r / smoothingRadius;
-            float sig = 1f / (pi * sqrSmoothingRad);
+            float sig = 10f / (7f * pi * sqrSmoothingRad);
+
 
             // Debug.WriteLine($"Laplac r = {r}");
 
@@ -355,7 +421,7 @@ namespace Fluid_Sim_0._5
                     + nearbyParticles[i].Pressure() / nearbyParticles[i].SqrDensity();
                 acceleration += nearbyParticles[i].Mass() * symPressureForce * pressureGrad;
             }
-            return acceleration;
+            return -acceleration;
         }
 
         public Vector2 computeViscosityAccel(Particle particle)
@@ -422,22 +488,124 @@ namespace Fluid_Sim_0._5
         #endregion
 
         #region Graphics
-        private void PaintParticles(object sender, PaintEventArgs e)
+        #region Bitmap Handling
+        public void overlaySplatOnBuffer(Vector2 pos)
         {
-            // graphics settings
-            e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
-
-            // wipe previous frame
-            e.Graphics.Clear(this.BackColor);
-
-            // draw new frame
-
-            for (int i = 0; i < particles.Length; i++)
+            (int cxG, int cyG) = ((int)(pos.X / pixelsPerSamplePixel), (int)(pos.Y / pixelsPerSamplePixel));
+            (int sxG, int syG) = (cxG - textureWidth / 2, cyG - textureWidth / 2);
+            for (int y = syG; y < syG + textureWidth; y++)
             {
-                e.Graphics.FillEllipse(colours[i % 6], particles[i].Pos().X - (rad * 2), particles[i].Pos().Y - (rad * 2), rad * 2, rad * 2);
-                // e.Graphics.FillEllipse(semiTra, particles[i].Pos().X - (rad * 2), particles[i].Pos().Y - (rad * 2), smoothingRadius * 2, smoothingRadius * 2);
+                if (y < 0 || y >= bufferHeight) continue;
+                for (int x = sxG; x < sxG + textureWidth; x++)
+                {
+                    if (x < 0 || x >= bufferWidth) continue;
+                    parameterBuffer[x + y * bufferWidth] += particleMass * 
+                        splatTexture[(x - sxG) + (y - syG) * textureWidth];
+                }
             }
         }
+
+        public float[] calculateSplatTexture()
+        // uses original W kernel so works with density & pressure not sure about forces / velocity
+        {
+            float[] flatTexture = new float[textureWidth * textureWidth];
+            (float cx, float cy) = ((textureWidth - 1) * 0.5f, (textureWidth - 1) * 0.5f);
+            for (int i = 0; i < textureWidth; i++)
+            {
+                for (int j = 0; j < textureWidth; j++)
+                {
+                    float bx = i - cx;
+                    float by = j - cy;
+                    float sqrDist = bx * bx + by * by;
+                    float dist = (float)Math.Sqrt(sqrDist) * pixelsPerSamplePixel;
+                    flatTexture[i + j * textureWidth] = W(dist); 
+                }
+            }
+            return flatTexture;
+        }
+
+        public void parameterBufferToPixelBuffer()
+        {
+            float minD = float.MaxValue;
+            float maxD = float.MinValue;
+
+            for (int i = 0; i < parameterBuffer.Length; i++)
+            {
+                float d = parameterBuffer[i];
+                if (d < minD) minD = d;
+                if (d > maxD) maxD = d;
+            }
+
+            float invRange = 1.0f / (maxD - minD + 1e-6f);
+
+            for (int y = 0; y < bufferHeight; y++)
+            {
+                int densityRow = y * bufferWidth;
+                int pixelRow = y * stride;
+
+                for (int x = 0; x < bufferWidth; x++)
+                {
+                    float d = parameterBuffer[densityRow + x];
+                    float n = (d - minD) * invRange;
+                    n = Math.Min(Math.Max(0, n), 1);
+
+                    byte v = (byte)(n * 255f);
+
+                    int i = pixelRow + x * 4;
+                    pixelBuffer[i + 0] = v;   // B
+                    pixelBuffer[i + 1] = v;   // G
+                    pixelBuffer[i + 2] = v;   // R
+                    pixelBuffer[i + 3] = 255; // A
+                }
+            }
+        }
+
+        public void clearParameterBuffer()
+        {
+            for (int i = 0; i < parameterBuffer.Length; i++)
+            {
+                parameterBuffer[i] = 0;
+            }
+        }
+        #endregion
+        #region Particles
+        private void PaintFluid(object sender, PaintEventArgs e)
+        {
+            e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+
+            e.Graphics.Clear(this.BackColor);
+
+            #region Draw Bitmap
+            e.Graphics.DrawImage(displayBitmap, 0, 0);
+            #endregion
+            #region Draw Particles
+            bool showParticles = cb_showParticles.Checked;
+            bool showInfluence = cb_showInfluence.Checked;
+            if (showParticles & !showInfluence)
+            {
+                for (int i = 0; i < particles.Length; i++)
+                {
+                    e.Graphics.FillEllipse(colours[i % 6], particles[i].Pos().X - rad, particles[i].Pos().Y - rad, rad * 2, rad * 2);
+                }
+            }
+            else if (!showParticles & showInfluence)
+            {
+                for (int i = 0; i < particles.Length; i++)
+                {
+                    e.Graphics.FillEllipse(semiTra, particles[i].Pos().X - rad * 4, particles[i].Pos().Y - rad * 4, smoothingRadius * 2, smoothingRadius * 2);
+                }
+            }
+            else if (showParticles & showInfluence)
+            {
+                for (int i = 0; i < particles.Length; i++)
+                {
+                    e.Graphics.FillEllipse(colours[i % 6], particles[i].Pos().X - rad, particles[i].Pos().Y - rad, rad * 2, rad * 2);
+                    e.Graphics.FillEllipse(semiTra, particles[i].Pos().X - rad * 4, particles[i].Pos().Y - rad * 4, smoothingRadius * 2, smoothingRadius * 2);
+                }
+            }
+            #endregion
+        }
+        #endregion
         #endregion
         #region GUI
         private void PauseSim_btn_Click(object sender, EventArgs e)
