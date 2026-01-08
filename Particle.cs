@@ -65,6 +65,18 @@ namespace Fluid_Sim_0._5
         {
             this.vel = vel;
         }
+        public void appendPos(Vector2 append)
+        {
+            pos += append;
+        }
+        public void zeroVelX()
+        {
+            vel.X = 0;
+        }
+        public void zeroVelY()
+        {
+            vel.Y = 0;
+        }
 
         public Vector2 Pos() => pos;
         public Vector2 Vel() => vel;
