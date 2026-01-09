@@ -40,6 +40,7 @@
             this.txb_D_GraphicsFrameCount = new System.Windows.Forms.TextBox();
             this.cb_showParticles = new System.Windows.Forms.CheckBox();
             this.cb_showInfluence = new System.Windows.Forms.CheckBox();
+            this.cb_showObjects = new System.Windows.Forms.CheckBox();
             this.SuspendLayout();
             // 
             // PauseSim_btn
@@ -138,11 +139,22 @@
             this.cb_showInfluence.Text = "Show Influence ";
             this.cb_showInfluence.UseVisualStyleBackColor = true;
             // 
+            // cb_showObjects
+            // 
+            this.cb_showObjects.AutoSize = true;
+            this.cb_showObjects.Location = new System.Drawing.Point(22, 171);
+            this.cb_showObjects.Name = "cb_showObjects";
+            this.cb_showObjects.Size = new System.Drawing.Size(133, 24);
+            this.cb_showObjects.TabIndex = 9;
+            this.cb_showObjects.Text = "Show Objects";
+            this.cb_showObjects.UseVisualStyleBackColor = true;
+            // 
             // Simulation
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(144F, 144F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.ClientSize = new System.Drawing.Size(1778, 944);
+            this.Controls.Add(this.cb_showObjects);
             this.Controls.Add(this.cb_showInfluence);
             this.Controls.Add(this.cb_showParticles);
             this.Controls.Add(this.txb_D_GraphicsFrameCount);
@@ -174,5 +186,6 @@
         private System.Windows.Forms.TextBox txb_D_GraphicsFrameCount;
         private System.Windows.Forms.CheckBox cb_showParticles;
         private System.Windows.Forms.CheckBox cb_showInfluence;
+        private System.Windows.Forms.CheckBox cb_showObjects;
     }
 }

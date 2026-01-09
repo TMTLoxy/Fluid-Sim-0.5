@@ -64,7 +64,7 @@ namespace Fluid_Sim_0._4
     #endregion
 
     #region Bezier Curve
-    class SDFBezier : SDFObject
+    public class SDFBezier : SDFObject
     {
         private int degree;
         private Vector2 middle; // average of start and end points used to find closest edges to d
@@ -154,12 +154,13 @@ namespace Fluid_Sim_0._4
     #endregion
 
     #region Bezier Shape
-    public class SDF_BezierShape : SDFObject, estNormal
+    public class SDFBezierShape : SDFObject, estNormal
     {
-        private List<SDFBezier> lineSegments = new List<SDFBezier>();
-        public SDF_BezierShape(Vector2 centre) : base(centre)
+        private List<SDFBezier> edges;
+        public SDFBezierShape(Vector2 centre, List<SDFBezier> edges) : base(centre)
         {
             boundaryRadius = calculateBoundaryRadius(centre);
+            this.edges = edges;
         }
         public override (Vector2 correctionVector, float SDF) SDF(Vector2 d)
         {
@@ -168,7 +169,7 @@ namespace Fluid_Sim_0._4
 
             // returns the mid distance to the shape from d, negative means inside shape, positive means outside
             float sdf = float.MaxValue;
-            foreach (var segment in lineSegments)
+            foreach (var segment in edges)
             {
                 sdf = (float)Math.Min(sdf, segment.SDF(d).SDF);
             }
@@ -187,7 +188,7 @@ namespace Fluid_Sim_0._4
         public override float calculateBoundaryRadius(Vector2 centre)
         {
             float maxDist = 0;
-            foreach (var segment in lineSegments)
+            foreach (var segment in edges)
             {
                 maxDist = (float)Math.Max(maxDist, segment.calculateBoundaryRadius(centre));
             }
@@ -195,7 +196,7 @@ namespace Fluid_Sim_0._4
             return maxDist + 20;
         }
     }
-#endregion
+    #endregion
 
     #region Box
     public class SDFBox : SDFObject
@@ -277,10 +278,44 @@ namespace Fluid_Sim_0._4
 
         public Vector2 getCorrectionVector(int minI, float minDist)
         {
-            if (minI == 0) return new Vector2(minDist, 0);
-            else if (minI == 1) return new Vector2(-minDist, 0);
-            else if (minI == 2) return new Vector2(0, minDist);
-            else return new Vector2(0, -minDist);
+            if (minI == 0) return new Vector2(minDist, 0); // right
+            else if (minI == 1) return new Vector2(minDist, 0); // left
+            else if (minI == 2) return new Vector2(0, minDist); // bottom
+            else return new Vector2(0, -minDist); // top
+        }
+    }
+    #endregion
+
+    #region Circle
+    public class SDFCircle : SDFObject
+    {
+        private float radius;
+
+        public SDFCircle(Vector2 centre, float radius) : base(centre)
+        {
+            this.centre = centre;
+            this.radius = radius;
+            boundaryRadius = calculateBoundaryRadius(centre);
+        }
+
+        public override (Vector2 correctionVector, float SDF) SDF(Vector2 d)
+        {
+            Vector2 toCentre = d - centre;
+            float sqrDist = toCentre.X * toCentre.X + toCentre.Y * toCentre.Y;
+            float dist = (float)Math.Sqrt(sqrDist);
+            float SDF = dist - radius;
+            if (SDF < 0)
+            {
+                Vector2 n = Vector2.Normalize(toCentre);
+                Vector2 correctionVector = n * -SDF;
+                return (correctionVector, SDF);
+            }
+            return (Vector2.Zero, 1f);
+        }
+
+        public override float calculateBoundaryRadius(Vector2 centre)
+        {
+            return radius + radius / 4; 
         }
     }
     #endregion

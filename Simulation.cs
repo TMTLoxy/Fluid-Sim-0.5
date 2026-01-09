@@ -16,6 +16,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Windows.Forms.VisualStyles;
 
 namespace Fluid_Sim_0._5
 {
@@ -167,7 +168,9 @@ namespace Fluid_Sim_0._5
             
             #endregion
             #region Objects
-            objects.Add(new SDFBox(new Vector2(displayWidth / 2, displayHeight - displayHeight / 4), 150, 150));
+            objects.Add(new SDFCircle(new Vector2(displayWidth / 2, displayHeight - displayHeight / 4), 25));
+            // SDFBezier[] edges = getEdges();
+            // objects.Add(new SDFBezierShape(Vector2.Zero, edges));
             #endregion
             #region Constants
             this.SOS = SOS;
@@ -413,27 +416,6 @@ namespace Fluid_Sim_0._5
             particle.setPos(pos);
             particle.setVel(vel);
         }
-
-        public void SDFObjectCollisionCorrection(Particle particle)
-        {
-            for (int i = 0; i < objects.Count; i++)
-            {
-                (Vector2 correctionVector, float SDF) = objects[i].SDF(particle.Pos());
-                if (SDF < 0)
-                {
-                    particle.appendPos(correctionVector);
-                    appendVelocity(particle, correctionVector);
-                }
-            }
-        }
-        public void appendVelocity(Particle particle, Vector2 correctionVector)
-        {
-            if (correctionVector.X > 0)
-            {
-                particle.zeroVelX();
-            }
-            else particle.zeroVelY();
-        }
         #endregion
         #region Physics
         public void computeDensity(Particle particle)
@@ -531,6 +513,33 @@ namespace Fluid_Sim_0._5
         {
             cellKeys = new (int pIndex, int cellKey)[particles.Length];
             for (int i = 0; i < cellCount; i++) startIndexes[i] = -1;
+        }
+        #endregion
+        #region Objects
+        public void SDFObjectCollisionCorrection(Particle particle)
+        {
+            for (int i = 0; i < objects.Count; i++)
+            {
+                float dist = (particle.Pos() - objects[i].getCentre()).Length();
+                if (dist < objects[i].getBoundaryRadius())
+                {
+                    (Vector2 correctionVector, float SDF) = objects[i].SDF(particle.Pos());
+                    if (SDF < 0)
+                    {
+                        particle.appendPos(correctionVector);
+                        appendVelocity(particle, correctionVector);
+                    }
+                }
+                
+            }
+        }
+        public void appendVelocity(Particle particle, Vector2 correctionVector)
+        {
+            Vector2 vel = particle.Vel();
+            Vector2 n = Vector2.Normalize(correctionVector);
+            Vector2 velN = Vector2.Dot(vel, n) * n;
+            Vector2 velT = vel - velN;
+            particle.setVel(velT);
         }
         #endregion
 
@@ -652,7 +661,12 @@ namespace Fluid_Sim_0._5
             #region Draw Bitmap
             e.Graphics.DrawImage(displayBitmap, 0, 0);
             #endregion
-            e.Graphics.FillRectangle(semiTra, displayWidth / 2 - 75, displayHeight - displayHeight / 4 - 75, 150, 150);
+            #region Draw Objects
+            if (cb_showObjects.Checked)
+            {
+                e.Graphics.FillEllipse(Brushes.Blue, displayWidth / 2 - 25, displayHeight - displayHeight / 4 - 25, 50, 50);
+            }
+            #endregion
             #region Draw Particles
             bool showParticles = cb_showParticles.Checked;
             bool showInfluence = cb_showInfluence.Checked;
@@ -678,9 +692,6 @@ namespace Fluid_Sim_0._5
                     e.Graphics.FillEllipse(semiTra, particles[i].Pos().X - rad * 4, particles[i].Pos().Y - rad * 4, smoothingRadius * 2, smoothingRadius * 2);
                 }
             }
-            #endregion
-            #region Draw Objects
-            
             #endregion
         }
         #endregion
