@@ -50,9 +50,10 @@ namespace Fluid_Sim_0._5
         private int displayHeight;
         private float gSmoothingRad;
 
-        #region Particle Drawing
+        #region Drawing
         private Brush[] colours = { Brushes.Red, Brushes.Orange, Brushes.Yellow, Brushes.Green, Brushes.Blue, Brushes.Purple };
         private Brush semiTra = new SolidBrush(Color.FromArgb(128, 0, 0, 255));
+        private Brush objectBrush = new SolidBrush(Color.Blue);
         private float rad = 2f;
         #endregion
         #endregion
@@ -131,7 +132,7 @@ namespace Fluid_Sim_0._5
 
             parameterBuffer = new float[bufferHeight * bufferWidth];
             #region Dev Graphics
-            this.Paint += new PaintEventHandler(PaintFluid);
+            this.Paint += new PaintEventHandler(displaySimulation);
             this.SetStyle(
                 ControlStyles.OptimizedDoubleBuffer |
                 ControlStyles.AllPaintingInWmPaint |
@@ -169,8 +170,7 @@ namespace Fluid_Sim_0._5
             #endregion
             #region Objects
             objects.Add(new SDFCircle(new Vector2(displayWidth / 2, displayHeight - displayHeight / 4), 25));
-            // SDFBezier[] edges = getEdges();
-            // objects.Add(new SDFBezierShape(Vector2.Zero, edges));
+            objects.Add(new SDFBox(new Vector2(displayWidth / 2, displayHeight / 2), 200, 20));
             #endregion
             #region Constants
             this.SOS = SOS;
@@ -650,8 +650,8 @@ namespace Fluid_Sim_0._5
                 parameterBuffer[i] *= 0.5f;
         }
         #endregion
-        #region Particles
-        private void PaintFluid(object sender, PaintEventArgs e)
+        #region Display
+        private void displaySimulation(object sender, PaintEventArgs e)
         {
             e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
 
@@ -664,7 +664,24 @@ namespace Fluid_Sim_0._5
             #region Draw Objects
             if (cb_showObjects.Checked)
             {
-                e.Graphics.FillEllipse(Brushes.Blue, displayWidth / 2 - 25, displayHeight - displayHeight / 4 - 25, 50, 50);
+                for (int i = 0; i < objects.Count; i++)
+                {
+                    if (objects[i].getType() == 3)
+                    {
+                        SDFCircle circle = (SDFCircle)objects[i];
+                        float radius = circle.getRadius();
+                        Vector2 centre = circle.getCentre();
+                        e.Graphics.FillEllipse(objectBrush, centre.X - radius, centre.Y - radius, radius * 2, radius * 2);
+                    }
+                    else if (objects[i].getType() == 2)
+                    {
+                        SDFBox box = (SDFBox)objects[i];
+                        float height = box.getHeight();
+                        float width = box.getWidth();
+                        Vector2 centre = box.getCentre();
+                        e.Graphics.FillRectangle(objectBrush, centre.X - width / 2, centre.Y - height / 2, width, height);
+                    }
+                }
             }
             #endregion
             #region Draw Particles

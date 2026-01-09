@@ -45,5 +45,14 @@ namespace Fluid_Sim_0._5
             SimulationWindow.Show();
             this.Hide();
         }
+
+        #region GUI
+        #region Preview Panel
+        //private void pnl_SimulationPreview_Paint(object sender, PaintEventArgs e)
+        //{
+
+        //}
+        #endregion
+        #endregion
     }
 }

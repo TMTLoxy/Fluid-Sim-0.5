@@ -21,15 +21,15 @@ namespace Fluid_Sim_0._4
     // TO-DO list in Program.cs
     interface estNormal
     {
-
-        Vector2 estimateNormal(Vector2 p);
-        // estimates the normal at point p
+        Vector2 estimateNormal(Vector2 d);
+        // estimates the normal at point d
     }
     #region Main Object
     public abstract class SDFObject
     {
         protected float boundaryRadius;
         protected Vector2 centre;
+        protected int type;
         public SDFObject(Vector2 centre)
         {
             this.centre = centre;
@@ -60,6 +60,7 @@ namespace Fluid_Sim_0._4
         #endregion
         public Vector2 getCentre() => centre;
         public float getBoundaryRadius() => boundaryRadius;
+        public int getType() => type;
     }
     #endregion
 
@@ -75,6 +76,7 @@ namespace Fluid_Sim_0._4
 
         public SDFBezier(Vector2 centre, int degree, List<Vector2> referancePoints) : base(centre)
         {
+            type = 0;
             this.degree = degree;
             this.referancePoints = referancePoints;
             generateSegments();
@@ -161,6 +163,7 @@ namespace Fluid_Sim_0._4
         {
             boundaryRadius = calculateBoundaryRadius(centre);
             this.edges = edges;
+            type = 1;
         }
         public override (Vector2 correctionVector, float SDF) SDF(Vector2 d)
         {
@@ -212,6 +215,7 @@ namespace Fluid_Sim_0._4
 
         public SDFBox(Vector2 centre, float width, float height) : base(centre)
         {
+            type = 2;
             this.centre = centre;
             this.width = width;
             this.height = height;
@@ -283,6 +287,9 @@ namespace Fluid_Sim_0._4
             else if (minI == 2) return new Vector2(0, minDist); // bottom
             else return new Vector2(0, -minDist); // top
         }
+
+        public float getWidth() => width;
+        public float getHeight() => height;
     }
     #endregion
 
@@ -290,9 +297,10 @@ namespace Fluid_Sim_0._4
     public class SDFCircle : SDFObject
     {
         private float radius;
-
+        
         public SDFCircle(Vector2 centre, float radius) : base(centre)
         {
+            type = 3;
             this.centre = centre;
             this.radius = radius;
             boundaryRadius = calculateBoundaryRadius(centre);
@@ -317,6 +325,8 @@ namespace Fluid_Sim_0._4
         {
             return radius + radius / 4; 
         }
+
+        public float getRadius() => radius;
     }
     #endregion
 }
