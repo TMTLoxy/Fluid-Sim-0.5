@@ -41,7 +41,7 @@ namespace Fluid_Sim_0._5
         private BitmapData displayData;
         private int stride;
 
-        private int pixelsPerSamplePixel = 8; // ratio between buffer res and pixel res, figure out getting it later
+        private int pixelsPerSamplePixel; // ratio between buffer res and pixel res, figure out getting it later
         private int textureWidth;
         #endregion
 
@@ -101,7 +101,7 @@ namespace Fluid_Sim_0._5
 
         // Constructor
         public Simulation(MainMenu mainMenu,
-            int graphicsFrameInterval, float gSmoothingRad,
+            int graphicsFrameInterval, float gSmoothingRad, int resolution,
             float smoothingRadius, int simulationFrameInterval, float viscosityMultiplier,
             int particleCount, float particleMass,
             float SOS, float restDensity, float g)
@@ -114,6 +114,7 @@ namespace Fluid_Sim_0._5
             #region Graphics
             GraphicsClock.Interval = graphicsFrameInterval;
             graphicsRefreshRate = graphicsFrameInterval / 1000;
+            pixelsPerSamplePixel = resolution;
             this.gSmoothingRad = gSmoothingRad;
             displayWidth = this.ClientSize.Width;
             displayHeight = this.ClientSize.Height;
@@ -264,8 +265,8 @@ namespace Fluid_Sim_0._5
 
             #region GUI
             graphicsFrameCount++;
-            txb_D_SimulationFrameCount.Text = Convert.ToString(simulationFrameCount);
-            txb_D_GraphicsFrameCount.Text = Convert.ToString(graphicsFrameCount);
+            txbD_SimulationFrameCount.Text = Convert.ToString(simulationFrameCount);
+            txbD_GraphicsFrameCount.Text = Convert.ToString(graphicsFrameCount);
             #endregion
 
             this.Refresh();
@@ -537,9 +538,13 @@ namespace Fluid_Sim_0._5
         {
             Vector2 vel = particle.Vel();
             Vector2 n = Vector2.Normalize(correctionVector);
-            Vector2 velN = Vector2.Dot(vel, n) * n;
-            Vector2 velT = vel - velN;
-            particle.setVel(velT);
+            float vn = Vector2.Dot(vel, n);
+
+            if (vn < 0)
+            {
+                vel -= vn * n;
+                particle.setVel(vel);
+            }
         }
         #endregion
 

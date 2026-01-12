@@ -21,6 +21,7 @@ namespace Fluid_Sim_0._5
 {
     public class Preview
     {
+        // size = main sim size / 2.25
         private List<PreviewObject> objects = new List<PreviewObject>();
         public Preview()
         {

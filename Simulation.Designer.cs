@@ -34,10 +34,10 @@
             this.SimulationClock = new System.Windows.Forms.Timer(this.components);
             this.GraphicsClock = new System.Windows.Forms.Timer(this.components);
             this.txb_FrameCount = new System.Windows.Forms.TextBox();
-            this.txb_D_SimulationFrameCount = new System.Windows.Forms.TextBox();
+            this.txbD_SimulationFrameCount = new System.Windows.Forms.TextBox();
             this.txb_SimulationFrameCount = new System.Windows.Forms.TextBox();
             this.txb_GraphicsFrameCount = new System.Windows.Forms.TextBox();
-            this.txb_D_GraphicsFrameCount = new System.Windows.Forms.TextBox();
+            this.txbD_GraphicsFrameCount = new System.Windows.Forms.TextBox();
             this.cb_showParticles = new System.Windows.Forms.CheckBox();
             this.cb_showInfluence = new System.Windows.Forms.CheckBox();
             this.cb_showObjects = new System.Windows.Forms.CheckBox();
@@ -85,12 +85,12 @@
             this.txb_FrameCount.TabIndex = 2;
             this.txb_FrameCount.Text = "Frame Count:";
             // 
-            // txb_D_SimulationFrameCount
+            // txbD_SimulationFrameCount
             // 
-            this.txb_D_SimulationFrameCount.Location = new System.Drawing.Point(100, 44);
-            this.txb_D_SimulationFrameCount.Name = "txb_D_SimulationFrameCount";
-            this.txb_D_SimulationFrameCount.Size = new System.Drawing.Size(61, 26);
-            this.txb_D_SimulationFrameCount.TabIndex = 3;
+            this.txbD_SimulationFrameCount.Location = new System.Drawing.Point(100, 44);
+            this.txbD_SimulationFrameCount.Name = "txbD_SimulationFrameCount";
+            this.txbD_SimulationFrameCount.Size = new System.Drawing.Size(61, 26);
+            this.txbD_SimulationFrameCount.TabIndex = 3;
             // 
             // txb_SimulationFrameCount
             // 
@@ -112,12 +112,12 @@
             this.txb_GraphicsFrameCount.TabIndex = 5;
             this.txb_GraphicsFrameCount.Text = "Graphics";
             // 
-            // txb_D_GraphicsFrameCount
+            // txbD_GraphicsFrameCount
             // 
-            this.txb_D_GraphicsFrameCount.Location = new System.Drawing.Point(100, 79);
-            this.txb_D_GraphicsFrameCount.Name = "txb_D_GraphicsFrameCount";
-            this.txb_D_GraphicsFrameCount.Size = new System.Drawing.Size(61, 26);
-            this.txb_D_GraphicsFrameCount.TabIndex = 6;
+            this.txbD_GraphicsFrameCount.Location = new System.Drawing.Point(100, 79);
+            this.txbD_GraphicsFrameCount.Name = "txbD_GraphicsFrameCount";
+            this.txbD_GraphicsFrameCount.Size = new System.Drawing.Size(61, 26);
+            this.txbD_GraphicsFrameCount.TabIndex = 6;
             // 
             // cb_showParticles
             // 
@@ -157,10 +157,10 @@
             this.Controls.Add(this.cb_showObjects);
             this.Controls.Add(this.cb_showInfluence);
             this.Controls.Add(this.cb_showParticles);
-            this.Controls.Add(this.txb_D_GraphicsFrameCount);
+            this.Controls.Add(this.txbD_GraphicsFrameCount);
             this.Controls.Add(this.txb_GraphicsFrameCount);
             this.Controls.Add(this.txb_SimulationFrameCount);
-            this.Controls.Add(this.txb_D_SimulationFrameCount);
+            this.Controls.Add(this.txbD_SimulationFrameCount);
             this.Controls.Add(this.txb_FrameCount);
             this.Controls.Add(this.EndSim_btn);
             this.Controls.Add(this.PauseSim_btn);
@@ -180,10 +180,10 @@
         private System.Windows.Forms.Timer SimulationClock;
         private System.Windows.Forms.Timer GraphicsClock;
         private System.Windows.Forms.TextBox txb_FrameCount;
-        private System.Windows.Forms.TextBox txb_D_SimulationFrameCount;
+        private System.Windows.Forms.TextBox txbD_SimulationFrameCount;
         private System.Windows.Forms.TextBox txb_SimulationFrameCount;
         private System.Windows.Forms.TextBox txb_GraphicsFrameCount;
-        private System.Windows.Forms.TextBox txb_D_GraphicsFrameCount;
+        private System.Windows.Forms.TextBox txbD_GraphicsFrameCount;
         private System.Windows.Forms.CheckBox cb_showParticles;
         private System.Windows.Forms.CheckBox cb_showInfluence;
         private System.Windows.Forms.CheckBox cb_showObjects;
