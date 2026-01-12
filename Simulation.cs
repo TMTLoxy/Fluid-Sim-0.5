@@ -101,18 +101,19 @@ namespace Fluid_Sim_0._5
 
         // Constructor
         public Simulation(MainMenu mainMenu,
-            int graphicsFrameInterval, float gSmoothingRad, int resolution,
-            float smoothingRadius, int simulationFrameInterval, float viscosityMultiplier,
+            float graphicsFrameInterval, float gSmoothingRad, int resolution,
+            float smoothingRadius, float simulationFrameInterval, float viscosityMultiplier,
             int particleCount, float particleMass,
             float SOS, float restDensity, float g)
         {
+            MessageBox.Show($"GFI: {graphicsFrameInterval}, GSR: {gSmoothingRad}, Res: {resolution}, SR: {smoothingRadius}, SFI: {simulationFrameInterval}, VM: {viscosityMultiplier}, PC: {particleCount}, PM: {particleMass}, SOS: {SOS}, RD: {restDensity}, g: {g}");
             this.smoothingRadius = smoothingRadius;
             sqrSmoothingRad = smoothingRadius * smoothingRadius;
 
             this.mainMenu = mainMenu;
             InitializeComponent();
             #region Graphics
-            GraphicsClock.Interval = graphicsFrameInterval;
+            GraphicsClock.Interval = (int)(graphicsFrameInterval * 1000);
             graphicsRefreshRate = graphicsFrameInterval / 1000;
             pixelsPerSamplePixel = resolution;
             this.gSmoothingRad = gSmoothingRad;
@@ -146,7 +147,7 @@ namespace Fluid_Sim_0._5
             // smoothing radius
             // sqr smoothing radius
 
-            SimulationClock.Interval = simulationFrameInterval;
+            SimulationClock.Interval = (int)(simulationFrameInterval * 1000);
             dt = simulationFrameInterval / 1000f;
             this.viscosityMultiplier = viscosityMultiplier;
             #endregion

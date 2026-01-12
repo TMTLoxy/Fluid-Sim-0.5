@@ -156,7 +156,6 @@
             this.txbR_GraphicsResolution.Name = "txbR_GraphicsResolution";
             this.txbR_GraphicsResolution.Size = new System.Drawing.Size(62, 26);
             this.txbR_GraphicsResolution.TabIndex = 34;
-            this.txbR_GraphicsResolution.TextChanged += new System.EventHandler(this.txbR_GraphicsResolution_TextChanged);
             // 
             // tkb_GraphicsResolution
             // 
@@ -186,7 +185,6 @@
             this.txbR_GraphicsSmoothingRadius.Name = "txbR_GraphicsSmoothingRadius";
             this.txbR_GraphicsSmoothingRadius.Size = new System.Drawing.Size(62, 26);
             this.txbR_GraphicsSmoothingRadius.TabIndex = 31;
-            this.txbR_GraphicsSmoothingRadius.TextChanged += new System.EventHandler(this.txbR_GraphicsSmoothingRadius_TextChanged);
             // 
             // tkb_GraphicsSmoothingRadius
             // 
@@ -217,7 +215,6 @@
             this.txbR_GraphicsRefreshRate.Name = "txbR_GraphicsRefreshRate";
             this.txbR_GraphicsRefreshRate.Size = new System.Drawing.Size(62, 26);
             this.txbR_GraphicsRefreshRate.TabIndex = 28;
-            this.txbR_GraphicsRefreshRate.TextChanged += new System.EventHandler(this.txbR_GraphicsRefreshRate_TextChanged);
             // 
             // tkb_GraphicsRefreshRate
             // 
@@ -247,7 +244,6 @@
             this.txbR_SimRefreshRate.Name = "txbR_SimRefreshRate";
             this.txbR_SimRefreshRate.Size = new System.Drawing.Size(62, 26);
             this.txbR_SimRefreshRate.TabIndex = 25;
-            this.txbR_SimRefreshRate.TextChanged += new System.EventHandler(this.txbR_SimRefreshRate_TextChanged);
             // 
             // tkb_SimRefreshRate
             // 
@@ -277,7 +273,6 @@
             this.txbR_SmoothingRadius.Name = "txbR_SmoothingRadius";
             this.txbR_SmoothingRadius.Size = new System.Drawing.Size(62, 26);
             this.txbR_SmoothingRadius.TabIndex = 22;
-            this.txbR_SmoothingRadius.TextChanged += new System.EventHandler(this.txbR_SmoothingRadius_TextChanged);
             // 
             // tkb_SmoothingRadius
             // 
@@ -318,7 +313,6 @@
             this.txbR_ParticleMass.Name = "txbR_ParticleMass";
             this.txbR_ParticleMass.Size = new System.Drawing.Size(62, 26);
             this.txbR_ParticleMass.TabIndex = 18;
-            this.txbR_ParticleMass.TextChanged += new System.EventHandler(this.txbR_ParticleMass_TextChanged);
             this.txbR_ParticleMass.Enter += new System.EventHandler(this.txbR_ParticleMass_Enter);
             // 
             // tkb_ParticleMass
@@ -349,7 +343,6 @@
             this.txbR_ViscosityMultiplier.Name = "txbR_ViscosityMultiplier";
             this.txbR_ViscosityMultiplier.Size = new System.Drawing.Size(62, 26);
             this.txbR_ViscosityMultiplier.TabIndex = 15;
-            this.txbR_ViscosityMultiplier.TextChanged += new System.EventHandler(this.txbR_ViscosityMultiplier_TextChanged);
             // 
             // tkb_ViscosityMultiplier
             // 
@@ -379,7 +372,6 @@
             this.txbR_RestDensity.Name = "txbR_RestDensity";
             this.txbR_RestDensity.Size = new System.Drawing.Size(62, 26);
             this.txbR_RestDensity.TabIndex = 12;
-            this.txbR_RestDensity.TextChanged += new System.EventHandler(this.txbR_RestDensity_TextChanged);
             // 
             // tkb_RestDensity
             // 
@@ -409,7 +401,6 @@
             this.txbR_SOS.Name = "txbR_SOS";
             this.txbR_SOS.Size = new System.Drawing.Size(62, 26);
             this.txbR_SOS.TabIndex = 9;
-            this.txbR_SOS.TextChanged += new System.EventHandler(this.txbR_SOS_TextChanged);
             // 
             // tkb_SOS
             // 
@@ -439,7 +430,6 @@
             this.txbR_Gravity.Name = "txbR_Gravity";
             this.txbR_Gravity.Size = new System.Drawing.Size(62, 26);
             this.txbR_Gravity.TabIndex = 6;
-            this.txbR_Gravity.TextChanged += new System.EventHandler(this.txbR_Gravity_TextChanged);
             // 
             // tkb_Gravity
             // 
