@@ -71,6 +71,11 @@ namespace Fluid_Sim_0._5
 
         private void StartSim_btn_Click(object sender, EventArgs e)
         {
+            manualSettings();
+        }
+
+        public void manualSettings()
+        {
             string particleCountS = txbR_ParticleCount.Text;
             if (int.TryParse(particleCountS, NumberStyles.Float, CultureInfo.InvariantCulture, out int parsed))
             {
@@ -86,17 +91,17 @@ namespace Fluid_Sim_0._5
                 particleMass = restDensity * idealParticleDistance * idealParticleDistance;
             }
             else particleMass = tkb_ParticleMass.Value / particleMassScale;
-                float graphicsFrameInterval = 1f / graphicsRefreshRate;
+            float graphicsFrameInterval = 1f / graphicsRefreshRate;
             int resolution = (int)Math.Pow(2, 4 - graphicsResolution);
 
             float simulationFrameInterval = 1f / simRefreshRate;
 
-                Simulation SimulationWindow = new Simulation(
-                    this,
-                    graphicsFrameInterval, graphicsSmoothingRadius, resolution,
-                    smoothingRadius, simulationFrameInterval, viscosityMultiplier,
-                    particleCount, particleMass,
-                    SOS, restDensity, gravity);
+            Simulation SimulationWindow = new Simulation(
+                this,
+                graphicsFrameInterval, graphicsSmoothingRadius, resolution,
+                smoothingRadius, simulationFrameInterval, viscosityMultiplier,
+                particleCount, particleMass,
+                SOS, restDensity, gravity);
             SimulationWindow.Show();
             this.Hide();
         }
