@@ -18,7 +18,6 @@ namespace Fluid_Sim_0._5
     }
     public class SimulationSettings
     {
-        public int particleCount { get; set; }
         public float particleMass { get; set; }
 
         public float gravity { get; set; }
@@ -26,7 +25,7 @@ namespace Fluid_Sim_0._5
         public float restDensity { get; set; }
         public float viscosityMultiplier { get; set; }
         public float smoothingRadius { get; set; }
-        public float simRefreshRate { get; set; }
+        public float refreshRate { get; set; }
 
         public SimulationMode Mode { get; set; }
     }
@@ -37,14 +36,13 @@ namespace Fluid_Sim_0._5
         {
             return new SimulationSettings
             {
-                particleCount = 2000,
                 particleMass = 1.115f,
                 gravity = 9.81f,
                 SOS = 25f,
                 restDensity = 0.5f,
                 viscosityMultiplier = 0.25f,
                 smoothingRadius = 20f,
-                simRefreshRate = 60f,
+                refreshRate = 60f,
                 Mode = SimulationMode.WindTunnel
             };
         }
@@ -52,15 +50,58 @@ namespace Fluid_Sim_0._5
         {
             return new SimulationSettings
             {
-                particleCount = 1500,
                 particleMass = 1.115f,
                 gravity = 9.81f,
                 SOS = 15f,
                 restDensity = 0.5f,
                 viscosityMultiplier = 0.25f,
                 smoothingRadius = 20f,
-                simRefreshRate = 60f,
+                refreshRate = 60f,
                 Mode = SimulationMode.FreePlay
+            };
+        }
+    }
+
+    public class GraphicsSettings
+    {
+        public int particleCount { get; set; }
+        public float smoothingRadius { get; set; }
+        public float refreshRate { get; set; }
+        public int resolution { get; set; }
+    }
+
+    public static class GraphicsPresets
+    {
+        public static GraphicsSettings high()
+        {
+            return new GraphicsSettings
+            {
+                particleCount = 3000,   
+                smoothingRadius = 40f,
+                refreshRate = 30f,
+                resolution = 0
+            };
+        }
+
+        public static GraphicsSettings medium()
+        {
+            return new GraphicsSettings
+            {
+                particleCount = 2000,
+                smoothingRadius = 30f,
+                refreshRate = 20f,
+                resolution = 1
+            };
+        }
+
+        public static GraphicsSettings low()
+        {
+            return new GraphicsSettings
+            {
+                particleCount = 1500,
+                smoothingRadius = 30f,
+                refreshRate = 10f,
+                resolution = 2
             };
         }
     }

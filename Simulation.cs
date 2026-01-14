@@ -100,23 +100,18 @@ namespace Fluid_Sim_0._5
         #endregion
 
         // Constructor
-        public Simulation(MainMenu mainMenu,
-            float graphicsFrameInterval, float gSmoothingRad, int resolution,
-            float smoothingRadius, float simulationFrameInterval, float viscosityMultiplier,
-            int particleCount, float particleMass,
-            float SOS, float restDensity, float g)
+        public Simulation(MainMenu mainMenu, SimulationSettings settings, GraphicsSettings gSettings)
         {
-            MessageBox.Show($"GFI: {graphicsFrameInterval}, GSR: {gSmoothingRad}, Res: {resolution}, SR: {smoothingRadius}, SFI: {simulationFrameInterval}, VM: {viscosityMultiplier}, PC: {particleCount}, PM: {particleMass}, SOS: {SOS}, RD: {restDensity}, g: {g}");
-            this.smoothingRadius = smoothingRadius;
+            this.smoothingRadius = settings.smoothingRadius;
             sqrSmoothingRad = smoothingRadius * smoothingRadius;
 
             this.mainMenu = mainMenu;
             InitializeComponent();
             #region Graphics
-            GraphicsClock.Interval = (int)(graphicsFrameInterval * 1000);
-            graphicsRefreshRate = graphicsFrameInterval / 1000;
-            pixelsPerSamplePixel = resolution;
-            this.gSmoothingRad = gSmoothingRad;
+            graphicsRefreshRate = gSettings.refreshRate;
+            GraphicsClock.Interval = (int)((1 / gSettings.refreshRate) * 1000);
+            pixelsPerSamplePixel = (int)Math.Pow(2, 4 - gSettings.resolution);
+            this.gSmoothingRad = gSettings.smoothingRadius;
             displayWidth = this.ClientSize.Width;
             displayHeight = this.ClientSize.Height;
             bufferWidth = (int)(displayWidth / pixelsPerSamplePixel);
@@ -147,13 +142,13 @@ namespace Fluid_Sim_0._5
             // smoothing radius
             // sqr smoothing radius
 
-            SimulationClock.Interval = (int)(simulationFrameInterval * 1000);
-            dt = simulationFrameInterval / 1000f;
-            this.viscosityMultiplier = viscosityMultiplier;
+            SimulationClock.Interval = (int)((1 / settings.refreshRate) * 1000);
+            dt = 1 / settings.refreshRate;
+            viscosityMultiplier = settings.viscosityMultiplier;
             #endregion
             #region Particles
-            particles = new Particle[particleCount];
-            this.particleMass = particleMass;
+            particles = new Particle[gSettings.particleCount];
+            particleMass = settings.particleMass;
             for (int i = 0; i < particles.Length; i++)
             {
                 particles[i] = new Particle(particleMass,
@@ -161,12 +156,12 @@ namespace Fluid_Sim_0._5
                     , rng.Next(0, displayHeight /4)),
                     new Vector2(rng.Next(0, 3), rng.Next(0, 3)));
             }
-            newVelocities = new Vector2[particleCount];
+            newVelocities = new Vector2[gSettings.particleCount];
             #endregion
             #region Cells & Walls
             cellWidth = smoothingRadius;
             cellCount = (this.ClientSize.Width / (int)cellWidth + 1) * (this.ClientSize.Height / (int)cellWidth + 1);
-            cellKeys = new (int pIndex, int cellKey)[particleCount];
+            cellKeys = new (int pIndex, int cellKey)[settings.particleCount];
             startIndexes = new int[cellCount];
             
             #endregion
@@ -175,9 +170,9 @@ namespace Fluid_Sim_0._5
             objects.Add(new SDFBox(new Vector2(displayWidth / 2, displayHeight / 2), 200, 20));
             #endregion
             #region Constants
-            this.SOS = SOS;
-            this.restDensity = restDensity;
-            this.g = g;
+            SOS = settings.SOS;
+            restDensity = settings.restDensity;
+            g = settings.gravity;
             #endregion
             #endregion
         }
