@@ -32,9 +32,11 @@
             this.StartSim_btn = new System.Windows.Forms.Button();
             this.pnl_SimulationPreview = new System.Windows.Forms.Panel();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.txb_SimTitle = new System.Windows.Forms.TextBox();
+            this.txb_GraphicsTitle = new System.Windows.Forms.TextBox();
             this.txbR_GraphicsResolution = new System.Windows.Forms.TextBox();
             this.tkb_GraphicsResolution = new System.Windows.Forms.TrackBar();
-            this.textBox1 = new System.Windows.Forms.TextBox();
+            this.txb_GraphicsResolution = new System.Windows.Forms.TextBox();
             this.txbR_GraphicsSmoothingRadius = new System.Windows.Forms.TextBox();
             this.tkb_GraphicsSmoothingRadius = new System.Windows.Forms.TrackBar();
             this.txb_GraphicsSmoothingRadius = new System.Windows.Forms.TextBox();
@@ -79,8 +81,10 @@
             this.btn_WindTunnelPreset = new System.Windows.Forms.Button();
             this.btn_FreePlayPreset = new System.Windows.Forms.Button();
             this.btn_EditSettings = new System.Windows.Forms.Button();
-            this.txb_GraphicsTitle = new System.Windows.Forms.TextBox();
-            this.txb_SimTitle = new System.Windows.Forms.TextBox();
+            this.btn_MediumGraphics = new System.Windows.Forms.Button();
+            this.btn_LowGraphics = new System.Windows.Forms.Button();
+            this.btn_HighGraphics = new System.Windows.Forms.Button();
+            this.btn_CustomGraphics = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.tkb_GraphicsResolution)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tkb_GraphicsSmoothingRadius)).BeginInit();
@@ -115,11 +119,15 @@
             // panel1
             // 
             this.panel1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panel1.Controls.Add(this.btn_CustomGraphics);
+            this.panel1.Controls.Add(this.btn_HighGraphics);
+            this.panel1.Controls.Add(this.btn_LowGraphics);
+            this.panel1.Controls.Add(this.btn_MediumGraphics);
             this.panel1.Controls.Add(this.txb_SimTitle);
             this.panel1.Controls.Add(this.txb_GraphicsTitle);
             this.panel1.Controls.Add(this.txbR_GraphicsResolution);
             this.panel1.Controls.Add(this.tkb_GraphicsResolution);
-            this.panel1.Controls.Add(this.textBox1);
+            this.panel1.Controls.Add(this.txb_GraphicsResolution);
             this.panel1.Controls.Add(this.txbR_GraphicsSmoothingRadius);
             this.panel1.Controls.Add(this.tkb_GraphicsSmoothingRadius);
             this.panel1.Controls.Add(this.txb_GraphicsSmoothingRadius);
@@ -156,6 +164,28 @@
             this.panel1.Size = new System.Drawing.Size(378, 682);
             this.panel1.TabIndex = 2;
             // 
+            // txb_SimTitle
+            // 
+            this.txb_SimTitle.BackColor = System.Drawing.SystemColors.Menu;
+            this.txb_SimTitle.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.txb_SimTitle.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txb_SimTitle.Location = new System.Drawing.Point(13, 7);
+            this.txb_SimTitle.Name = "txb_SimTitle";
+            this.txb_SimTitle.Size = new System.Drawing.Size(174, 23);
+            this.txb_SimTitle.TabIndex = 36;
+            this.txb_SimTitle.Text = "Simulation Settings";
+            // 
+            // txb_GraphicsTitle
+            // 
+            this.txb_GraphicsTitle.BackColor = System.Drawing.SystemColors.Menu;
+            this.txb_GraphicsTitle.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.txb_GraphicsTitle.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txb_GraphicsTitle.Location = new System.Drawing.Point(13, 335);
+            this.txb_GraphicsTitle.Name = "txb_GraphicsTitle";
+            this.txb_GraphicsTitle.Size = new System.Drawing.Size(174, 23);
+            this.txb_GraphicsTitle.TabIndex = 35;
+            this.txb_GraphicsTitle.Text = "Graphics Settings";
+            // 
             // txbR_GraphicsResolution
             // 
             this.txbR_GraphicsResolution.BackColor = System.Drawing.SystemColors.Window;
@@ -175,15 +205,15 @@
             this.tkb_GraphicsResolution.TickFrequency = 0;
             this.tkb_GraphicsResolution.Scroll += new System.EventHandler(this.tkb_GraphicsResolution_Scroll);
             // 
-            // textBox1
+            // txb_GraphicsResolution
             // 
-            this.textBox1.BackColor = System.Drawing.SystemColors.Menu;
-            this.textBox1.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.textBox1.Location = new System.Drawing.Point(13, 435);
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(109, 19);
-            this.textBox1.TabIndex = 32;
-            this.textBox1.Text = "Resolution";
+            this.txb_GraphicsResolution.BackColor = System.Drawing.SystemColors.Menu;
+            this.txb_GraphicsResolution.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.txb_GraphicsResolution.Location = new System.Drawing.Point(13, 435);
+            this.txb_GraphicsResolution.Name = "txb_GraphicsResolution";
+            this.txb_GraphicsResolution.Size = new System.Drawing.Size(109, 19);
+            this.txb_GraphicsResolution.TabIndex = 32;
+            this.txb_GraphicsResolution.Text = "Resolution";
             // 
             // txbR_GraphicsSmoothingRadius
             // 
@@ -251,6 +281,7 @@
             this.txbR_SimRefreshRate.Name = "txbR_SimRefreshRate";
             this.txbR_SimRefreshRate.Size = new System.Drawing.Size(62, 26);
             this.txbR_SimRefreshRate.TabIndex = 25;
+            this.txbR_SimRefreshRate.TextChanged += new System.EventHandler(this.txbR_SimRefreshRate_TextChanged);
             // 
             // tkb_SimRefreshRate
             // 
@@ -261,6 +292,7 @@
             this.tkb_SimRefreshRate.Size = new System.Drawing.Size(170, 30);
             this.tkb_SimRefreshRate.TabIndex = 24;
             this.tkb_SimRefreshRate.TickFrequency = 0;
+            this.tkb_SimRefreshRate.Scroll += new System.EventHandler(this.tkb_SimRefreshRate_Scroll);
             // 
             // txb_SimRefreshRate
             // 
@@ -279,6 +311,7 @@
             this.txbR_SmoothingRadius.Name = "txbR_SmoothingRadius";
             this.txbR_SmoothingRadius.Size = new System.Drawing.Size(62, 26);
             this.txbR_SmoothingRadius.TabIndex = 22;
+            this.txbR_SmoothingRadius.TextChanged += new System.EventHandler(this.txbR_SmoothingRadius_TextChanged);
             // 
             // tkb_SmoothingRadius
             // 
@@ -289,6 +322,7 @@
             this.tkb_SmoothingRadius.Size = new System.Drawing.Size(170, 30);
             this.tkb_SmoothingRadius.TabIndex = 21;
             this.tkb_SmoothingRadius.TickFrequency = 0;
+            this.tkb_SmoothingRadius.Scroll += new System.EventHandler(this.tkb_SmoothingRadius_Scroll);
             // 
             // txb_SmoothingRadius
             // 
@@ -319,6 +353,7 @@
             this.txbR_ParticleMass.Name = "txbR_ParticleMass";
             this.txbR_ParticleMass.Size = new System.Drawing.Size(62, 26);
             this.txbR_ParticleMass.TabIndex = 18;
+            this.txbR_ParticleMass.TextChanged += new System.EventHandler(this.txbR_ParticleMass_TextChanged);
             this.txbR_ParticleMass.Enter += new System.EventHandler(this.txbR_ParticleMass_Enter);
             // 
             // tkb_ParticleMass
@@ -351,6 +386,7 @@
             this.txbR_ViscosityMultiplier.Name = "txbR_ViscosityMultiplier";
             this.txbR_ViscosityMultiplier.Size = new System.Drawing.Size(62, 26);
             this.txbR_ViscosityMultiplier.TabIndex = 15;
+            this.txbR_ViscosityMultiplier.TextChanged += new System.EventHandler(this.txbR_ViscosityMultiplier_TextChanged);
             // 
             // tkb_ViscosityMultiplier
             // 
@@ -361,6 +397,7 @@
             this.tkb_ViscosityMultiplier.Size = new System.Drawing.Size(170, 30);
             this.tkb_ViscosityMultiplier.TabIndex = 14;
             this.tkb_ViscosityMultiplier.TickFrequency = 0;
+            this.tkb_ViscosityMultiplier.Scroll += new System.EventHandler(this.tkb_ViscosityMultiplier_Scroll);
             // 
             // txb_ViscosityMultiplier
             // 
@@ -379,6 +416,7 @@
             this.txbR_RestDensity.Name = "txbR_RestDensity";
             this.txbR_RestDensity.Size = new System.Drawing.Size(62, 26);
             this.txbR_RestDensity.TabIndex = 12;
+            this.txbR_RestDensity.TextChanged += new System.EventHandler(this.txbR_RestDensity_TextChanged);
             // 
             // tkb_RestDensity
             // 
@@ -389,6 +427,7 @@
             this.tkb_RestDensity.Size = new System.Drawing.Size(170, 30);
             this.tkb_RestDensity.TabIndex = 11;
             this.tkb_RestDensity.TickFrequency = 0;
+            this.tkb_RestDensity.Scroll += new System.EventHandler(this.tkb_RestDensity_Scroll);
             // 
             // txb_RestDensity
             // 
@@ -407,6 +446,7 @@
             this.txbR_SOS.Name = "txbR_SOS";
             this.txbR_SOS.Size = new System.Drawing.Size(62, 26);
             this.txbR_SOS.TabIndex = 9;
+            this.txbR_SOS.TextChanged += new System.EventHandler(this.txbR_SOS_TextChanged);
             // 
             // tkb_SOS
             // 
@@ -417,6 +457,7 @@
             this.tkb_SOS.Size = new System.Drawing.Size(170, 30);
             this.tkb_SOS.TabIndex = 8;
             this.tkb_SOS.TickFrequency = 0;
+            this.tkb_SOS.Scroll += new System.EventHandler(this.tkb_SOS_Scroll);
             // 
             // txb_SOS
             // 
@@ -435,6 +476,7 @@
             this.txbR_Gravity.Name = "txbR_Gravity";
             this.txbR_Gravity.Size = new System.Drawing.Size(62, 26);
             this.txbR_Gravity.TabIndex = 6;
+            this.txbR_Gravity.TextChanged += new System.EventHandler(this.txbR_Gravity_TextChanged);
             // 
             // tkb_Gravity
             // 
@@ -446,6 +488,7 @@
             this.tkb_Gravity.Size = new System.Drawing.Size(170, 30);
             this.tkb_Gravity.TabIndex = 5;
             this.tkb_Gravity.TickFrequency = 0;
+            this.tkb_Gravity.Scroll += new System.EventHandler(this.tkb_Gravity_Scroll);
             // 
             // txb_Gravity
             // 
@@ -504,27 +547,45 @@
             this.btn_EditSettings.UseVisualStyleBackColor = true;
             this.btn_EditSettings.Click += new System.EventHandler(this.btn_EditSettings_Click);
             // 
-            // txb_GraphicsTitle
+            // btn_MediumGraphics
             // 
-            this.txb_GraphicsTitle.BackColor = System.Drawing.SystemColors.Menu;
-            this.txb_GraphicsTitle.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.txb_GraphicsTitle.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txb_GraphicsTitle.Location = new System.Drawing.Point(13, 335);
-            this.txb_GraphicsTitle.Name = "txb_GraphicsTitle";
-            this.txb_GraphicsTitle.Size = new System.Drawing.Size(174, 23);
-            this.txb_GraphicsTitle.TabIndex = 35;
-            this.txb_GraphicsTitle.Text = "Graphics Settings";
+            this.btn_MediumGraphics.Location = new System.Drawing.Point(4, 539);
+            this.btn_MediumGraphics.Name = "btn_MediumGraphics";
+            this.btn_MediumGraphics.Size = new System.Drawing.Size(184, 41);
+            this.btn_MediumGraphics.TabIndex = 37;
+            this.btn_MediumGraphics.Text = "Medium";
+            this.btn_MediumGraphics.UseVisualStyleBackColor = true;
+            this.btn_MediumGraphics.Click += new System.EventHandler(this.btn_MediumGraphics_Click);
             // 
-            // txb_SimTitle
+            // btn_LowGraphics
             // 
-            this.txb_SimTitle.BackColor = System.Drawing.SystemColors.Menu;
-            this.txb_SimTitle.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.txb_SimTitle.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txb_SimTitle.Location = new System.Drawing.Point(13, 7);
-            this.txb_SimTitle.Name = "txb_SimTitle";
-            this.txb_SimTitle.Size = new System.Drawing.Size(174, 23);
-            this.txb_SimTitle.TabIndex = 36;
-            this.txb_SimTitle.Text = "Simulation Settings";
+            this.btn_LowGraphics.Location = new System.Drawing.Point(4, 492);
+            this.btn_LowGraphics.Name = "btn_LowGraphics";
+            this.btn_LowGraphics.Size = new System.Drawing.Size(183, 41);
+            this.btn_LowGraphics.TabIndex = 38;
+            this.btn_LowGraphics.Text = "Low";
+            this.btn_LowGraphics.UseVisualStyleBackColor = true;
+            this.btn_LowGraphics.Click += new System.EventHandler(this.btn_LowGraphics_Click);
+            // 
+            // btn_HighGraphics
+            // 
+            this.btn_HighGraphics.Location = new System.Drawing.Point(189, 492);
+            this.btn_HighGraphics.Name = "btn_HighGraphics";
+            this.btn_HighGraphics.Size = new System.Drawing.Size(184, 41);
+            this.btn_HighGraphics.TabIndex = 39;
+            this.btn_HighGraphics.Text = "High";
+            this.btn_HighGraphics.UseVisualStyleBackColor = true;
+            this.btn_HighGraphics.Click += new System.EventHandler(this.btn_HighGraphics_Click);
+            // 
+            // btn_CustomGraphics
+            // 
+            this.btn_CustomGraphics.Location = new System.Drawing.Point(189, 539);
+            this.btn_CustomGraphics.Name = "btn_CustomGraphics";
+            this.btn_CustomGraphics.Size = new System.Drawing.Size(184, 41);
+            this.btn_CustomGraphics.TabIndex = 40;
+            this.btn_CustomGraphics.Text = "Custom";
+            this.btn_CustomGraphics.UseVisualStyleBackColor = true;
+            this.btn_CustomGraphics.Click += new System.EventHandler(this.btn_CustomGraphics_Click);
             // 
             // MainMenu
             // 
@@ -592,7 +653,7 @@
         private System.Windows.Forms.TrackBar tkb_GraphicsSmoothingRadius;
         private System.Windows.Forms.TextBox txbR_GraphicsResolution;
         private System.Windows.Forms.TrackBar tkb_GraphicsResolution;
-        private System.Windows.Forms.TextBox textBox1;
+        private System.Windows.Forms.TextBox txb_GraphicsResolution;
         private System.Windows.Forms.ToolTip tt_ParticleCount;
         private System.Windows.Forms.ToolTip tt_ParticleMass;
         private System.Windows.Forms.ToolTip tt_Gravity;
@@ -609,5 +670,9 @@
         private System.Windows.Forms.Button btn_EditSettings;
         private System.Windows.Forms.TextBox txb_SimTitle;
         private System.Windows.Forms.TextBox txb_GraphicsTitle;
+        private System.Windows.Forms.Button btn_MediumGraphics;
+        private System.Windows.Forms.Button btn_HighGraphics;
+        private System.Windows.Forms.Button btn_LowGraphics;
+        private System.Windows.Forms.Button btn_CustomGraphics;
     }
 }

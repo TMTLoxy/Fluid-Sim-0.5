@@ -22,6 +22,19 @@ namespace Fluid_Sim_0._5
         private bool updatingGUI = false;
 
         private float idealParticleDistance = 1.5f;
+
+        #region scales
+        private float particleMassScale = 100f;
+        private float gravityScale = 10f;
+        private float SOSScale = 10f;
+        private float restDensityScale = 250f;
+        private float viscosityMultiplierScale = 250f;
+        private float smoothingRadiusScale = 10f;
+        private float simulationRefreshRateScale = 4f;
+
+        private float graphicsSmoothingRadiusScale = 10f;
+        private float graphicsRefreshRateScale = 4f;
+        #endregion
         public MainMenu()
         {
             InitializeComponent();
@@ -34,7 +47,10 @@ namespace Fluid_Sim_0._5
 
         private void StartSim_btn_Click(object sender, EventArgs e)
         {
-
+            if (manualEdit) manualSettings();
+            Simulation simulation = new Simulation(this, settings, gSettings);
+            simulation.Show();
+            this.Hide();
         }
 
         public void manualSettings()
@@ -55,16 +71,6 @@ namespace Fluid_Sim_0._5
             }
             else settings.particleMass = float.Parse(txbR_ParticleMass.Text, CultureInfo.InvariantCulture); 
         }
-
-        //Simulation SimulationWindow = new Simulation(
-        //        this,
-        //        graphicsFrameInterval, graphicsSmoothingRadius, resolution,
-        //        smoothingRadius, simulationFrameInterval, viscosityMultiplier,
-        //        particleCount, particleMass,
-        //        SOS, restDensity, gravity);
-        //SimulationWindow.Show();
-        //    this.Hide();
-
         #region GUI
         #region Preview Panel
         //private void pnl_SimulationPreview_Paint(object sender, PaintEventArgs e)
@@ -73,12 +79,59 @@ namespace Fluid_Sim_0._5
         //}
         #endregion
 
+        public float trackBarToTXB(int input, TrackBar tkb, TextBox txbR, float scale)
+        {
+            updatingGUI = true;
+            float value = input / scale;
+            txbR.Text = value.ToString();
+            updatingGUI = false;
+            return value;
+        }
+        public float txbToTrackBar(string input, TrackBar tkb, float scale)
+        {
+            updatingGUI = true;
+
+            if (float.TryParse(input, NumberStyles.Float,
+                               CultureInfo.InvariantCulture, out float parsed))
+            {
+                int trackValue = (int)(parsed * scale);
+                tkb.Value = Math.Min(Math.Max(trackValue, tkb.Minimum), tkb.Maximum);
+
+                updatingGUI = false;
+                return parsed; 
+            }
+
+            updatingGUI = false;
+            return parsed;
+        }
+
+        //public int txbToTrackBar(string input, TrackBar tkb, TextBox txbR, float scale)
+        //{
+        //    updatingGUI = true;
+        //    if (float.TryParse(input, NumberStyles.Float, CultureInfo.InvariantCulture, out float parsed))
+        //    {
+        //        int value = (int)(parsed * scale);
+        //        tkb.Value = value;
+        //        updatingGUI = false;
+        //        return value;
+        //    }
+        //    else
+        //    {
+        //        updatingGUI = false;
+        //        return tkb.Value;
+        //    }
+        //}
+
         #region Particle Mass
         private void tkb_ParticleMass_Scroll(object sender, EventArgs e)
         {
-            float value = tkb_ParticleMass.Value / particleMassScale;
-            txbR_ParticleMass.Text = value.ToString();
-            particleMass = value;
+            if (updatingGUI) return;
+            settings.particleMass = trackBarToTXB(tkb_ParticleMass.Value, tkb_ParticleMass, txbR_ParticleMass, particleMassScale);
+        }
+        private void txbR_ParticleMass_TextChanged(object sender, EventArgs e)
+        {
+            if (updatingGUI) return;
+            settings.particleMass = txbToTrackBar(txbR_ParticleMass.Text, tkb_ParticleMass, particleMassScale);
         }
         private void txbR_ParticleMass_Enter(object sender, EventArgs e)
         {
@@ -106,40 +159,130 @@ namespace Fluid_Sim_0._5
         }
 
         #endregion
+        #region Gravity
+        private void tkb_Gravity_Scroll(object sender, EventArgs e)
+        {
+            if (updatingGUI) return;
+            settings.gravity = trackBarToTXB(tkb_Gravity.Value, tkb_Gravity, txbR_Gravity, gravityScale);
+        }
+        private void txbR_Gravity_TextChanged(object sender, EventArgs e)
+        {
+            if (updatingGUI) return;
+            settings.gravity = txbToTrackBar(txbR_Gravity.Text, tkb_Gravity, gravityScale);
+        }
+        #endregion
+        #region Speed of Sound
+        private void tkb_SOS_Scroll(object sender, EventArgs e)
+        {
+            if (updatingGUI) return;
+            settings.SOS = trackBarToTXB(tkb_SOS.Value, tkb_SOS, txbR_SOS, SOSScale);
+        }
+        private void txbR_SOS_TextChanged(object sender, EventArgs e)
+        {
+            if (updatingGUI) return;
+            settings.SOS = txbToTrackBar(txbR_SOS.Text, tkb_SOS, SOSScale);
+        }
+        #endregion
+        #region Rest Density
+        private void tkb_RestDensity_Scroll(object sender, EventArgs e)
+        {
+            if (updatingGUI) return;
+            settings.restDensity = trackBarToTXB(tkb_RestDensity.Value, tkb_RestDensity, txbR_RestDensity, restDensityScale);
+        }
+        private void txbR_RestDensity_TextChanged(object sender, EventArgs e)
+        {
+            if (updatingGUI) return;
+            settings.restDensity = txbToTrackBar(txbR_RestDensity.Text, tkb_RestDensity, restDensityScale);
+        }
+        #endregion
+        #region Viscosity Multiplier
+        private void tkb_ViscosityMultiplier_Scroll(object sender, EventArgs e)
+        {
+            if (updatingGUI) return;
+            settings.viscosityMultiplier = trackBarToTXB(tkb_ViscosityMultiplier.Value, tkb_ViscosityMultiplier, txbR_ViscosityMultiplier, viscosityMultiplierScale);
+        }
+        private void txbR_ViscosityMultiplier_TextChanged(object sender, EventArgs e)
+        {
+            if (updatingGUI) return;
+            settings.viscosityMultiplier = txbToTrackBar(txbR_ViscosityMultiplier.Text, tkb_ViscosityMultiplier, viscosityMultiplierScale);
+        }
 
+        #endregion
+        #region smoothing radius
+        private void tkb_SmoothingRadius_Scroll(object sender, EventArgs e)
+        {
+            if (updatingGUI) return;
+            settings.smoothingRadius = trackBarToTXB(tkb_SmoothingRadius.Value, tkb_SmoothingRadius, txbR_SmoothingRadius, smoothingRadiusScale);
+        }
+        private void txbR_SmoothingRadius_TextChanged(object sender, EventArgs e)
+        {
+            if (updatingGUI) return;
+            settings.smoothingRadius = txbToTrackBar(txbR_SmoothingRadius.Text, tkb_SmoothingRadius, smoothingRadiusScale);
+        }
+        #endregion
+        #region Simulation Refresh Rate
+        private void tkb_SimRefreshRate_Scroll(object sender, EventArgs e)
+        {
+            if (updatingGUI) return;
+            settings.refreshRate = trackBarToTXB(tkb_SimRefreshRate.Value, tkb_SimRefreshRate, txbR_SimRefreshRate, simulationRefreshRateScale);
+        }
+        private void txbR_SimRefreshRate_TextChanged(object sender, EventArgs e)
+        {
+            if (updatingGUI) return;
+            settings.refreshRate = txbToTrackBar(txbR_SimRefreshRate.Text, tkb_SimRefreshRate, simulationRefreshRateScale);
+        }
+        #endregion
 
         #region Graphics Smoothing Radius
         private void tkb_GraphicsSmoothingRadius_Scroll(object sender, EventArgs e)
         {
-            float i = tkb_GraphicsSmoothingRadius.Value / graphicsSmoothingRadiusScale;
-            txbR_GraphicsSmoothingRadius.Text = i.ToString();
-            graphicsSmoothingRadius = i;
+            if (updatingGUI) return;
+            gSettings.smoothingRadius = trackBarToTXB(tkb_GraphicsSmoothingRadius.Value, tkb_GraphicsSmoothingRadius, txbR_GraphicsSmoothingRadius, graphicsSmoothingRadiusScale);
+        }
+        private void txbR_GraphicsSmoothingRadius_TextChanged(object sender, EventArgs e)
+        {
+            if (updatingGUI) return;
+            gSettings.smoothingRadius = txbToTrackBar(txbR_GraphicsSmoothingRadius.Text, tkb_GraphicsSmoothingRadius, graphicsSmoothingRadiusScale);
         }
         #endregion
         #region Graphics Refresh Rate
         private void tkb_GraphicsRefreshRate_Scroll(object sender, EventArgs e)
         {
-            float i = tkb_GraphicsRefreshRate.Value / graphicsRefreshRateScale;
-            txbR_GraphicsRefreshRate.Text = i.ToString();
-            graphicsRefreshRate = i;
+            if (updatingGUI) return;
+            gSettings.refreshRate = trackBarToTXB(tkb_GraphicsRefreshRate.Value, tkb_GraphicsRefreshRate, txbR_GraphicsRefreshRate, graphicsRefreshRateScale);
+        }
+        private void txbR_GraphicsRefreshRate_TextChanged(object sender, EventArgs e)
+        {
+            if (updatingGUI) return;
+            gSettings.refreshRate = txbToTrackBar(txbR_GraphicsRefreshRate.Text, tkb_GraphicsRefreshRate, graphicsRefreshRateScale);
         }
         #endregion
         #region Graphics Resolution
         private void tkb_GraphicsResolution_Scroll(object sender, EventArgs e)
         {
-            int i = tkb_GraphicsResolution.Value / graphicsResolutionScale;
-            txbR_GraphicsResolution.Text = i.ToString();
-            graphicsResolution = i;
+            int value = tkb_GraphicsResolution.Value;
+            txbR_GraphicsResolution.Text = value.ToString();
+            gSettings.resolution = value;
+        }
+        private void txbR_GraphicsResolution_TextChanged(object sender, EventArgs e)
+        {
+            string input = tkb_GraphicsResolution.Text;
+            if (int.TryParse(input, NumberStyles.Float, CultureInfo.InvariantCulture, out int parsed))
+            {
+                gSettings.resolution = parsed;
+                tkb_GraphicsResolution.Value = parsed;
+            }
         }
         #endregion
 
         #endregion
 
+        #region presets
         private void btn_WindTunnelPreset_Click(object sender, EventArgs e)
         {
             simMode = SimulationMode.WindTunnel;
-            loadPreset();
-
+            loadSimPreset();
+            updateSettingstxbR();
             btn_WindTunnelPreset.BackColor = Color.LightBlue;
             btn_FreePlayPreset.BackColor = Color.White;
         }
@@ -147,13 +290,13 @@ namespace Fluid_Sim_0._5
         private void btn_FreePlayPreset_Click(object sender, EventArgs e)
         {
             simMode = SimulationMode.FreePlay;
-            loadPreset();
-
+            loadSimPreset();
+            updateSettingstxbR();
             btn_FreePlayPreset.BackColor = Color.LightBlue;
             btn_WindTunnelPreset.BackColor = Color.White;
         }
 
-        private void loadPreset()
+        private void loadSimPreset()
         {
             if (simMode == SimulationMode.FreePlay)
             {
@@ -166,7 +309,6 @@ namespace Fluid_Sim_0._5
                 tkb_ViscosityMultiplier.Value = 25;
                 tkb_SmoothingRadius.Value = 400;
                 #endregion
-                disableManualSettings();
             }
             else if (simMode == SimulationMode.WindTunnel)
             {
@@ -179,30 +321,50 @@ namespace Fluid_Sim_0._5
                 tkb_ViscosityMultiplier.Value = 10;
                 tkb_SmoothingRadius.Value = 300;
                 #endregion
-                disableManualSettings();
             }
+            disableManualSettings();
         }
 
         private void btn_EditSettings_Click(object sender, EventArgs e)
         {
             enableManualSettings();
         }
-
-        private void enableManualSettings()
+        #endregion
+        #region setting changes handling
+        public void enableManualSettings()
         {
             whiteSettings();
             manualEdit = true;
-            unlockTrackbars();
+            unlockSettingsTrackbars();
             unlockAutoMass();
         }
-        private void disableManualSettings()
+        public void disableManualSettings()
         {
             graySettings();
             manualEdit = false;
-            lockTrackbars();
+            lockSettingsTrackbars();
             lockAutoMass();
         }
 
+        public void updateSettingstxbR()
+        {
+            txbR_ParticleMass.Text = settings.particleMass.ToString();
+            txbR_Gravity.Text = settings.gravity.ToString();
+            txbR_SOS.Text = settings.SOS.ToString();
+            txbR_RestDensity.Text = settings.restDensity.ToString();
+            txbR_ViscosityMultiplier.Text = settings.viscosityMultiplier.ToString();
+            txbR_SmoothingRadius.Text = settings.smoothingRadius.ToString();
+            txbR_SimRefreshRate.Text = settings.refreshRate.ToString();
+        }
+        public void updateGraphicstxbR()
+        {
+            txbR_GraphicsSmoothingRadius.Text = gSettings.smoothingRadius.ToString();
+            txbR_GraphicsRefreshRate.Text = gSettings.refreshRate.ToString();
+            txbR_GraphicsResolution.Text = gSettings.resolution.ToString();
+        }
+        #endregion
+
+        #region setting presets
         public void whiteSettings()
         {
             #region txb
@@ -259,7 +421,7 @@ namespace Fluid_Sim_0._5
         }
 
         #region locks
-        public void lockTrackbars()
+        public void lockSettingsTrackbars()
         {
             tkb_ParticleMass.Enabled = false;
             tkb_Gravity.Enabled = false;
@@ -269,7 +431,7 @@ namespace Fluid_Sim_0._5
             tkb_SmoothingRadius.Enabled = false;
             tkb_SimRefreshRate.Enabled = false;
         }
-        public void unlockTrackbars()
+        public void unlockSettingsTrackbars()
         {
             tkb_ParticleMass.Enabled = true;
             tkb_Gravity.Enabled = true;
@@ -290,6 +452,104 @@ namespace Fluid_Sim_0._5
         {
             cb_AutoParticleMass.Enabled = true;
             cb_AutoParticleMass.ForeColor = SystemColors.WindowText;
+        }
+        #endregion
+        #endregion
+        #region graphics presets
+        private void btn_LowGraphics_Click(object sender, EventArgs e)
+        {
+            loadGraphicsPreset(1);
+            updateGraphicstxbR();
+        }
+
+        private void btn_MediumGraphics_Click(object sender, EventArgs e)
+        {
+            loadGraphicsPreset(2);
+            updateGraphicstxbR();
+            
+        }
+
+        private void btn_HighGraphics_Click(object sender, EventArgs e)
+        {
+            loadGraphicsPreset(3);
+            updateGraphicstxbR();
+        }
+        public void loadGraphicsPreset(int level)
+        {
+            if (level == 3)
+            {
+                gSettings = GraphicsPresets.high();
+            }
+            else if (level == 2)
+            {
+                gSettings = GraphicsPresets.medium();
+            }
+            else if (level == 1)
+            {
+                gSettings = GraphicsPresets.low();
+            }
+            updateGraphicstxbR();
+            disableManualGraphicsSettings();
+            setGraphicsTrackbars();
+        }
+
+        public void disableManualGraphicsSettings()
+        {
+            grayGraphicsSettings();
+            manualEdit = false;
+            lockGraphicsTrackbars();
+        }
+
+        public void grayGraphicsSettings()
+        {
+            #region txb
+            txb_GraphicsSmoothingRadius.ForeColor = SystemColors.WindowFrame;
+            txb_GraphicsRefreshRate.ForeColor = SystemColors.WindowFrame;
+            txb_GraphicsResolution.ForeColor = SystemColors.WindowFrame;
+            #endregion
+            #region txbR
+            txbR_GraphicsSmoothingRadius.BackColor = SystemColors.ScrollBar;
+            txbR_GraphicsRefreshRate.BackColor = SystemColors.ScrollBar;
+            txbR_GraphicsResolution.BackColor = SystemColors.ScrollBar;
+            #endregion
+        }
+        public void lockGraphicsTrackbars()
+        {
+            tkb_GraphicsSmoothingRadius.Enabled = false;
+            tkb_GraphicsRefreshRate.Enabled = false;
+            tkb_GraphicsResolution.Enabled = false;
+        }
+        public void unlockGraphicsTrackbars()
+        {
+            tkb_GraphicsRefreshRate.Enabled = true;
+            tkb_GraphicsSmoothingRadius.Enabled = true;
+            tkb_GraphicsResolution.Enabled = true;
+        }
+        private void btn_CustomGraphics_Click(object sender, EventArgs e)
+        {
+            whiteGraphicsSettings();
+            unlockGraphicsTrackbars();
+        }
+
+        public void whiteGraphicsSettings()
+        {
+            #region txb
+            txb_GraphicsSmoothingRadius.ForeColor = SystemColors.WindowText;
+            txb_GraphicsRefreshRate.ForeColor = SystemColors.WindowText;
+            txb_GraphicsResolution.ForeColor = SystemColors.WindowText;
+            #endregion
+            #region txbR
+            txbR_GraphicsSmoothingRadius.BackColor = Color.White;
+            txbR_GraphicsRefreshRate.BackColor = Color.White;
+            txbR_GraphicsResolution.BackColor = Color.White;
+            #endregion
+        }
+
+        public void setGraphicsTrackbars()
+        {
+            tkb_GraphicsSmoothingRadius.Value = (int)(gSettings.smoothingRadius * graphicsSmoothingRadiusScale);
+            tkb_GraphicsRefreshRate.Value = (int)(gSettings.refreshRate * graphicsRefreshRateScale);
+            tkb_GraphicsResolution.Value = gSettings.resolution;
         }
         #endregion
     }

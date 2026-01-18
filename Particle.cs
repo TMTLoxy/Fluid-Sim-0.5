@@ -16,6 +16,7 @@ namespace Fluid_Sim_0._5
         private Vector2 vel;
         private float mass;
         private List<Particle> neighbours;
+        private bool needsRecycle = false;
 
         private float density;
         private float sqrDensity;
@@ -77,6 +78,14 @@ namespace Fluid_Sim_0._5
         {
             vel.Y = 0;
         }
+        public void markForRecycle()
+        {
+            needsRecycle = true;
+        }
+        public void unmarkForRecycle()
+        {
+            needsRecycle = false;
+        }
 
         public Vector2 Pos() => pos;
         public Vector2 Vel() => vel;
@@ -85,5 +94,6 @@ namespace Fluid_Sim_0._5
         public float SqrDensity() => sqrDensity;
         public float Pressure() => pressure;
         public List<Particle> getNeighbours() => neighbours;
+        public bool NeedsRecycle() => needsRecycle;
     }
 }

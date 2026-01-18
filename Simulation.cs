@@ -59,6 +59,10 @@ namespace Fluid_Sim_0._5
         #endregion
         #region Simulation
         #region Simulation Settings
+        private SimulationMode simMode;
+        private List<Particle> particlesToRecycle = new List<Particle>();
+        private float windSpeed = 20f;
+
         private float smoothingRadius;
         private float sqrSmoothingRad;
         private float dt; // time interval between frames
@@ -145,6 +149,8 @@ namespace Fluid_Sim_0._5
             SimulationClock.Interval = (int)((1 / settings.refreshRate) * 1000);
             dt = 1 / settings.refreshRate;
             viscosityMultiplier = settings.viscosityMultiplier;
+
+            simMode = settings.Mode;
             #endregion
             #region Particles
             particles = new Particle[gSettings.particleCount];
@@ -161,7 +167,7 @@ namespace Fluid_Sim_0._5
             #region Cells & Walls
             cellWidth = smoothingRadius;
             cellCount = (this.ClientSize.Width / (int)cellWidth + 1) * (this.ClientSize.Height / (int)cellWidth + 1);
-            cellKeys = new (int pIndex, int cellKey)[settings.particleCount];
+            cellKeys = new (int pIndex, int cellKey)[gSettings.particleCount];
             startIndexes = new int[cellCount];
             
             #endregion
@@ -183,6 +189,10 @@ namespace Fluid_Sim_0._5
         {
             simulationFrameCount++;
             clearNewVelocities();
+            clearParticlesToRecycle();
+
+
+
             // save previous position then update pos using velocity (predicted position)
             Parallel.For(0, particles.Length, i =>
             {
@@ -191,11 +201,14 @@ namespace Fluid_Sim_0._5
                 // SDFObjectCollisionCorrection(particles[i]);
             });
 
+
+
             clearCellInfo();
             updateCellInfo();
-
             // writeCellKeys();
             // hashUsedCheck();
+
+
 
             // find neighbours, density, pressure
             Parallel.For(0, particles.Length, i =>
@@ -210,6 +223,8 @@ namespace Fluid_Sim_0._5
                 // densityPressureCheck(i);
             });
 
+
+
             // pressure force, viscosity
             Parallel.For(0, particles.Length, i =>
             {
@@ -222,6 +237,8 @@ namespace Fluid_Sim_0._5
                 // pressureViscosityAccelCheck(i, pressureAccel, ViscosityAccel);
             });
 
+
+
             // apply velocities & calculate new positions
             Parallel.For(0, particles.Length, i =>
             {
@@ -233,6 +250,8 @@ namespace Fluid_Sim_0._5
 
                 particles[i].calculateNewPos(dt);
             });
+
+            recycleParticles();
         }
         #endregion
         #region Graphics Loop
@@ -388,6 +407,12 @@ namespace Fluid_Sim_0._5
         }
         public void wallCollisionCorrection(Particle particle)
         {
+            if (simMode == SimulationMode.FreePlay) freePlayWallCollision(particle);
+            else if (simMode == SimulationMode.WindTunnel) windTunnelWallCollision(particle);
+        }
+
+        public void freePlayWallCollision(Particle particle)
+        {
             Vector2 pos = particle.Pos();
             Vector2 vel = particle.Vel();
             if (pos.X < 0)
@@ -412,6 +437,48 @@ namespace Fluid_Sim_0._5
             }
             particle.setPos(pos);
             particle.setVel(vel);
+        }
+        public void windTunnelWallCollision(Particle particle)
+        {
+            Vector2 pos = particle.Pos();
+            Vector2 vel = particle.Vel();
+            if (pos.X < 0)
+            {
+                pos.X = 5;
+                if (vel.X < 0) vel.X = -vel.X * wallBouncyness;
+            }
+            else if (pos.X > displayWidth)
+            {
+                particle.markForRecycle();
+            }
+            if (pos.Y < 0)
+            {
+                pos.Y = 5;
+                if (vel.Y < 0) vel.Y = -vel.Y * wallBouncyness;
+            }
+            else if (pos.Y > displayHeight)
+            {
+                pos.Y = displayHeight - 5;
+                if (vel.Y > 0) vel.Y = -vel.Y * wallBouncyness;
+            }
+            particle.setPos(pos);
+            particle.setVel(vel);
+        }
+        public void recycleParticles()
+        {
+            for (int i = 0; i < particles.Length; i++)
+            {
+                if (particles[i].NeedsRecycle())
+                {
+                    particles[i].setPos(new Vector2(5, rng.Next(0, displayHeight)));
+                    particles[i].setVel(new Vector2(windSpeed, 0));
+                    particles[i].unmarkForRecycle();
+                }
+            }
+        }
+        public void clearParticlesToRecycle()
+        {
+            particlesToRecycle = new List<Particle>();
         }
         #endregion
         #region Physics
