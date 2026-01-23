@@ -31,8 +31,16 @@ namespace Fluid_Sim_0._5
         #endregion
         #region Graphics
         #region BitMap Data
+        private int displayType; // 0 - density, 1 - velocity
+
         private float[] splatTexture;
-        private float[] parameterBuffer;
+        private float[] densityBuffer;
+        private float densityFloor;
+
+        private float[] speedBuffer;
+        private float[] weightBuffer;
+        private float maxExpectedSpeed = 200f;
+
         private int bufferWidth;
         private int bufferHeight;
         private byte[] pixelBuffer;
@@ -48,12 +56,12 @@ namespace Fluid_Sim_0._5
         private float graphicsRefreshRate;
         private int displayWidth;
         private int displayHeight;
-        private float gSmoothingRad;
+        private float gSmoothingRad_Cells;
 
         #region Drawing
         private Brush[] colours = { Brushes.Red, Brushes.Orange, Brushes.Yellow, Brushes.Green, Brushes.Blue, Brushes.Purple };
         private Brush semiTra = new SolidBrush(Color.FromArgb(128, 0, 0, 255));
-        private Brush objectBrush = new SolidBrush(Color.Blue);
+        private Brush objectBrush = new SolidBrush(Color.Gray);
         private float rad = 2f;
         #endregion
         #endregion
@@ -88,8 +96,6 @@ namespace Fluid_Sim_0._5
 
         private (int pIndex, int cellKey)[] cellKeys;
         private int[] startIndexes;
-
-        private float wallBouncyness = 0;
         #endregion
         #region Objects
         List<SDFObject> objects = new List<SDFObject>();
@@ -114,15 +120,18 @@ namespace Fluid_Sim_0._5
             #region Graphics
             graphicsRefreshRate = gSettings.refreshRate;
             GraphicsClock.Interval = (int)((1 / gSettings.refreshRate) * 1000);
+
             pixelsPerSamplePixel = (int)Math.Pow(2, 4 - gSettings.resolution);
-            this.gSmoothingRad = gSettings.smoothingRadius;
+            gSmoothingRad_Cells = gSettings.smoothingRadius / pixelsPerSamplePixel;
+            int kernelRadius = (int)Math.Ceiling(2f * gSmoothingRad_Cells);
+            textureWidth = 2 * kernelRadius + 1;
+
             displayWidth = this.ClientSize.Width;
             displayHeight = this.ClientSize.Height;
             bufferWidth = (int)(displayWidth / pixelsPerSamplePixel);
             bufferHeight = (int)(displayHeight / pixelsPerSamplePixel);
 
-            int kernelRadius = (int)Math.Ceiling(2f * gSmoothingRad);
-            textureWidth = 2 * kernelRadius + 1;
+            
 
             splatTexture = calculateSplatTexture();
             float sum = 0;
@@ -131,7 +140,10 @@ namespace Fluid_Sim_0._5
 
             displayBitmap = new Bitmap(displayWidth, displayHeight, PixelFormat.Format32bppArgb);
 
-            parameterBuffer = new float[bufferHeight * bufferWidth];
+            densityBuffer = new float[bufferHeight * bufferWidth];
+
+            speedBuffer = new float[bufferHeight * bufferWidth];
+            weightBuffer = new float[bufferHeight * bufferWidth];
             #region Dev Graphics
             this.Paint += new PaintEventHandler(displaySimulation);
             this.SetStyle(
@@ -155,13 +167,9 @@ namespace Fluid_Sim_0._5
             #region Particles
             particles = new Particle[gSettings.particleCount];
             particleMass = settings.particleMass;
-            for (int i = 0; i < particles.Length; i++)
-            {
-                particles[i] = new Particle(particleMass,
-                    new Vector2(rng.Next(displayWidth / 4, displayWidth - displayWidth / 4)
-                    , rng.Next(0, displayHeight /4)),
-                    new Vector2(rng.Next(0, 3), rng.Next(0, 3)));
-            }
+
+            initializeParticlePositions();
+
             newVelocities = new Vector2[gSettings.particleCount];
             #endregion
             #region Cells & Walls
@@ -169,15 +177,18 @@ namespace Fluid_Sim_0._5
             cellCount = (this.ClientSize.Width / (int)cellWidth + 1) * (this.ClientSize.Height / (int)cellWidth + 1);
             cellKeys = new (int pIndex, int cellKey)[gSettings.particleCount];
             startIndexes = new int[cellCount];
-            
+
             #endregion
             #region Objects
-            objects.Add(new SDFCircle(new Vector2(displayWidth / 2, displayHeight - displayHeight / 4), 25));
-            objects.Add(new SDFBox(new Vector2(displayWidth / 2, displayHeight / 2), 200, 20));
+            objects.Add(new SDFCircle(new Vector2(displayWidth / 2, displayHeight / 2), 50));
+            // objects.Add(new SDFBox(new Vector2(displayWidth / 4 + 100, displayHeight / 2), 50, 250));
+            // objects.Add(new SDFCircle(new Vector2(displayWidth / 2, displayHeight - displayHeight / 4), 25));
+            // objects.Add(new SDFBox(new Vector2(displayWidth / 2, displayHeight / 2), 200, 20));
             #endregion
             #region Constants
             SOS = settings.SOS;
             restDensity = settings.restDensity;
+            densityFloor = restDensity * 0.07f;
             g = settings.gravity;
             #endregion
             #endregion
@@ -221,6 +232,8 @@ namespace Fluid_Sim_0._5
                 computeDensity(particles[i]);
                 computePressure(particles[i]);
                 // densityPressureCheck(i);
+                calculateSpeed(particles[i]);
+                
             });
 
 
@@ -228,6 +241,7 @@ namespace Fluid_Sim_0._5
             // pressure force, viscosity
             Parallel.For(0, particles.Length, i =>
             {
+                //calculateRelativeVelocity(particles[i]);
                 Vector2 acceleration = Vector2.Zero;
                 Vector2 pressureAccel = computePressureAccel(particles[i]);
                 Vector2 ViscosityAccel = computeViscosityAccel(particles[i]);
@@ -259,10 +273,7 @@ namespace Fluid_Sim_0._5
         {
             clearParameterBuffer();
 
-            for (int i = 0; i < particles.Length; i++)
-            {
-                overlaySplatOnBuffer(particles[i].Pos());
-            }
+            computeFields();
 
             displayData = displayBitmap.LockBits(new Rectangle(0, 0, displayWidth, displayHeight),
                 ImageLockMode.WriteOnly,
@@ -273,7 +284,8 @@ namespace Fluid_Sim_0._5
                 pixelBuffer = new byte[bufferHeight * stride * pixelsPerSamplePixel];
             }
 
-            parameterBufferToPixelBuffer();
+            if (displayType < 1) densityBufferToPixelBuffer();
+            else if (displayType < 2) speedBufferToPixelBuffer();
 
             Marshal.Copy(pixelBuffer, 0, displayData.Scan0, pixelBuffer.Length);
             displayBitmap.UnlockBits(displayData);
@@ -418,22 +430,22 @@ namespace Fluid_Sim_0._5
             if (pos.X < 0)
             {
                 pos.X = 5;
-                if (vel.X < 0) vel.X = -vel.X * wallBouncyness;
+                if (vel.X < 0) vel.X = 0;
             }
             else if (pos.X > displayWidth)
             {
                 pos.X = displayWidth - 5;
-                if (vel.X > 0) vel.X = -vel.X * wallBouncyness;
+                if (vel.X > 0) vel.X = 0;
             }
             if (pos.Y < 0)
             {
                 pos.Y = 5;
-                if (vel.Y < 0) vel.Y = -vel.Y * wallBouncyness;
+                if (vel.Y < 0) vel.Y = 0;
             }
             else if (pos.Y > displayHeight)
             {
                 pos.Y = displayHeight - 5;
-                if (vel.Y > 0) vel.Y = -vel.Y * wallBouncyness;
+                if (vel.Y > 0) vel.Y = 0;
             }
             particle.setPos(pos);
             particle.setVel(vel);
@@ -445,7 +457,7 @@ namespace Fluid_Sim_0._5
             if (pos.X < 0)
             {
                 pos.X = 5;
-                if (vel.X < 0) vel.X = -vel.X * wallBouncyness;
+                if (vel.X < 0) vel.X = 0;
             }
             else if (pos.X > displayWidth)
             {
@@ -454,12 +466,17 @@ namespace Fluid_Sim_0._5
             if (pos.Y < 0)
             {
                 pos.Y = 5;
-                if (vel.Y < 0) vel.Y = -vel.Y * wallBouncyness;
+                if (vel.Y < 0) vel.Y = 0;
             }
             else if (pos.Y > displayHeight)
             {
                 pos.Y = displayHeight - 5;
-                if (vel.Y > 0) vel.Y = -vel.Y * wallBouncyness;
+                if (vel.Y > 0) vel.Y = 0;
+            }
+
+            if (pos.X < 20)
+            {
+                vel.X = windSpeed;
             }
             particle.setPos(pos);
             particle.setVel(vel);
@@ -480,15 +497,48 @@ namespace Fluid_Sim_0._5
         {
             particlesToRecycle = new List<Particle>();
         }
+
+        public void initializeParticlePositions()
+        {
+            if (simMode == SimulationMode.WindTunnel)
+            {
+                for (int i = 0; i < particles.Length; i++)
+                {
+                    float x = rng.Next(0, displayWidth);
+                    float y = rng.Next(0, displayHeight);
+
+                    float vx = windSpeed;
+                    float vy = rng.Next(-5, 5);
+
+                    particles[i] = new Particle(particleMass, new Vector2(x, y), new Vector2(vx, vy));
+                }
+            }
+            else if (simMode == SimulationMode.FreePlay)
+            {
+                for (int i = 0; i < particles.Length; i++)
+                {
+                    float x = rng.Next(displayWidth / 4, (displayWidth * 3) / 4);
+                    float y = rng.Next(0, displayHeight / 4);
+
+                    float vx = rng.Next(-5, 5);
+                    float vy = rng.Next(-5, 5);
+
+                    particles[i] = new Particle(particleMass, new Vector2(x, y), new Vector2(vx, vy));
+                }
+            }
+        }
         #endregion
         #region Physics
         public void computeDensity(Particle particle)
         {
+            Vector2 pos = particle.Pos();
             float density = 0f;
             List<Particle> neighbours = particle.getNeighbours();
             for (int i = 0; i < neighbours.Count; i++)
             {
-                float r = Vector2.Distance(particle.Pos(), neighbours[i].Pos());
+                Vector2 d = pos - neighbours[i].Pos();
+                float r = d.Length();
+                if (r < 2f) particle.setPos(pos - d * 2);
                 float Inf = W(r);
                 density += neighbours[i].Mass() * Inf;
             }
@@ -612,19 +662,49 @@ namespace Fluid_Sim_0._5
         #endregion
 
         #region Graphics
-        #region Bitmap Handling
-        public float graphicsKernel(float r)
+
+        #region compute fields
+        public void computeFields()
         {
-            float x = r / gSmoothingRad;
+            if (displayType < 1) computeDensityField();
+            else if (displayType < 2) computeSpeedField();
+        }
+
+        public void computeDensityField()
+        {
+            for (int i = 0; i < particles.Length; i++)
+            {
+                overlayDensitySplatOnBuffer(particles[i]);
+            }
+        }
+        public void computeSpeedField()
+        {
+            for (int i = 0; i < particles.Length; i++)
+            {
+                overlaySpeedSplatOnBuffer(particles[i]);
+            }
+
+
+            for (int i = 0; i < speedBuffer.Length; i++)
+            {
+                if (weightBuffer[i] > 0) speedBuffer[i] /= weightBuffer[i];
+            }
+        }
+        #endregion
+        #region Bitmap Handling
+        public float graphicsKernel(float r_Cells)
+        {
+            float x = r_Cells / gSmoothingRad_Cells;
             if (x < 2)
             {
                 return (float)Math.Exp(-x * x);
             }
             else return 0;
         }
-
-        public void overlaySplatOnBuffer(Vector2 pos)
+        #region Density
+        public void overlayDensitySplatOnBuffer(Particle particle)
         {
+            Vector2 pos = particle.Pos();
             (int cxG, int cyG) = ((int)(pos.X / pixelsPerSamplePixel), (int)(pos.Y / pixelsPerSamplePixel));
             (int sxG, int syG) = (cxG - textureWidth / 2, cyG - textureWidth / 2);
 
@@ -637,44 +717,16 @@ namespace Fluid_Sim_0._5
             {
                 for (int x = xMin; x < xMax; x++)
                 {
-                    parameterBuffer[x + y * bufferWidth] += particleMass *
-                        splatTexture[(x - sxG) + (y - syG) * textureWidth];
+                    densityBuffer[x + y * bufferWidth] += particleMass * splatTexture[(x - sxG) + (y - syG) * textureWidth];
                 }
             }
         }
-
-        public float[] calculateSplatTexture()
-        // uses original W kernel so works with density & pressure not sure about forces / velocity
+        public void densityBufferToPixelBuffer()
         {
-            float[] flatTexture = new float[textureWidth * textureWidth];
-            (float cx, float cy) = ((textureWidth - 1) * 0.5f, (textureWidth - 1) * 0.5f);
-            for (int i = 0; i < textureWidth; i++)
-            {
-                for (int j = 0; j < textureWidth; j++)
-                {
-                    float bx = i - cx;
-                    float by = j - cy;
-                    float sqrDist = bx * bx + by * by;
-                    float dist = (float)Math.Sqrt(sqrDist) * pixelsPerSamplePixel;
-                    flatTexture[i + j * textureWidth] = graphicsKernel(dist);
-                }
-            }
-            return flatTexture;
-        }
+            float minD = densityFloor;
+            float maxD = restDensity * 3f;
 
-        public void parameterBufferToPixelBuffer()
-        {
-            float minD = float.MaxValue;
-            float maxD = float.MinValue;
-
-            for (int i = 0; i < parameterBuffer.Length; i++)
-            {
-                float d = parameterBuffer[i];
-                if (d < minD) minD = d;
-                if (d > maxD) maxD = d;
-            }
-
-            float invRange = 1.0f / (maxD - minD + 1e-6f);
+            float invRange = 1.0f / (maxD - minD);
 
             for (int by = 0; by < bufferHeight; by++)
             {
@@ -685,8 +737,11 @@ namespace Fluid_Sim_0._5
                 {
                     int pxMin = bx * pixelsPerSamplePixel;
 
-                    float d = parameterBuffer[densityRow + bx];
+                    float d = densityBuffer[densityRow + bx];
                     float n = (d - minD) * invRange;
+                    
+                    n = (float)Math.Pow(n, 0.5f);
+                    //n = Math.Min(Math.Max(0f, n), 1f);
 
                     byte v = (byte)(n * 255f);
 
@@ -711,11 +766,129 @@ namespace Fluid_Sim_0._5
                 }
             }
         }
+        #endregion
+        #region Velocity
+        public void calculateSpeed(Particle particle)
+        {
+            particle.setSpeed(particle.Vel().Length());
+        }
+        public void calculateRelativeVelocity(Particle particle)
+        {
+            List<Particle> neighbours = particle.getNeighbours();
+            float speed = particle.Speed();
+            float avgSpeed = 0;
+
+            for (int i = 0; i < neighbours.Count; i++)
+            {
+                avgSpeed += neighbours[i].Speed();
+            }
+            avgSpeed /= neighbours.Count;
+            particle.setRelativeSpeed(speed - avgSpeed);
+        }
+
+        public void overlaySpeedSplatOnBuffer(Particle particle)
+        {
+            Vector2 pos = particle.Pos();
+            //float relativeSpeed = particle.RelativeSpeed();
+            float speed = particle.Speed();
+            (int cxG, int cyG) = ((int)(pos.X / pixelsPerSamplePixel), (int)(pos.Y / pixelsPerSamplePixel));
+            (int sxG, int syG) = (cxG - textureWidth / 2, cyG - textureWidth / 2);
+
+            int xMin = Math.Max(0, sxG);
+            int xMax = Math.Min(bufferWidth, sxG + textureWidth);
+            int yMin = Math.Max(0, syG);
+            int yMax = Math.Min(bufferHeight, syG + textureWidth);
+
+            for (int y = yMin; y < yMax; y++)
+            {
+                for (int x = xMin; x < xMax; x++)
+                {
+                    float weight = splatTexture[(x - sxG) + (y - syG) * textureWidth];
+                    speedBuffer[x + y * bufferWidth] += speed * weight;
+                    weightBuffer[x + y * bufferWidth] += weight;
+                }
+            }
+        }
+        public void speedBufferToPixelBuffer()
+        {
+            for (int by = 0; by < bufferHeight; by++)
+            {
+                int speedBufferRow = by * bufferWidth;
+                int pyMin = by * pixelsPerSamplePixel;
+
+                for (int bx = 0; bx < bufferWidth; bx++)
+                {
+                    int pxMin = bx * pixelsPerSamplePixel;
+                    int idx = speedBufferRow + bx;
+
+                    float speed = speedBuffer[idx];
+                    float n = speed / maxExpectedSpeed;
+                    //n = Math.Min(Math.Max(0f, n), 1f);
+
+                    // gamma
+                    n = (float)Math.Sqrt(n);
+
+                    byte b = (byte)(255f * n);
+                    byte g = (byte)(255f * (1f - Math.Abs(n - 0.5f) * 2f));
+                    //byte g = (byte)(255f * (1f - n));
+                    byte r = (byte)(255f * (1f - n));
+
+                    for (int dy = 0; dy < pixelsPerSamplePixel; dy++)
+                    {
+                        int py = pyMin + dy;
+                        if (py >= displayHeight) continue;
+                        int pixelRow = py * stride;
+
+                        for (int dx = 0; dx < pixelsPerSamplePixel; dx++)
+                        {
+                            int px = pxMin + dx;
+                            if (px >= displayWidth) continue;
+
+                            int i = pixelRow + px * 4;
+                            pixelBuffer[i + 0] = b;   // B
+                            pixelBuffer[i + 1] = g;   // G
+                            pixelBuffer[i + 2] = r;   // R
+                            pixelBuffer[i + 3] = 255; // A
+                        }
+                    }
+                }
+            }
+        }
+        #endregion
+        public float[] calculateSplatTexture()
+        {
+            float[] texture = new float[textureWidth * textureWidth];
+            float c = (textureWidth - 1) * 0.5f;
+
+            for (int y = 0; y < textureWidth; y++)
+            {
+                for (int x = 0; x < textureWidth; x++)
+                {
+                    float dx = x - c;
+                    float dy = y - c;
+                    float r_Cells = (float)Math.Sqrt(dx * dx + dy * dy);
+
+                    texture[x + y * textureWidth] = graphicsKernel(r_Cells);
+                }
+            }
+            return texture;
+        }
+
 
         public void clearParameterBuffer()
         {
-            for (int i = 0; i < parameterBuffer.Length; i++)
-                parameterBuffer[i] *= 0.5f;
+            if (displayType < 1)
+            {
+               for (int i = 0; i < densityBuffer.Length; i++) densityBuffer[i] *= 0f;
+            }
+            else if (displayType < 2)
+            {
+                for (int i = 0; i < speedBuffer.Length; i++)
+                {
+                    weightBuffer[i] = 0f;
+                    speedBuffer[i] = 0f;
+                }
+            }
         }
         #endregion
         #region Display
@@ -804,6 +977,22 @@ namespace Fluid_Sim_0._5
             this.Close();
         }
 
+        private void cb_DisplayDensity_CheckedChanged(object sender, EventArgs e)
+        {
+            if (cb_DisplayDensity.Checked)
+            {
+                cb_DisplayVelocity.Checked = false;
+                displayType = 0;
+            }
+        }
+        private void cb_DisplayVelocity_CheckedChanged(object sender, EventArgs e)
+        {
+            if (cb_DisplayVelocity.Checked)
+            {
+                cb_DisplayDensity.Checked = false;
+                displayType = 1;
+            }
+        }
         #endregion
         #region Debug
         public void hashUsedCheck()
@@ -842,6 +1031,7 @@ namespace Fluid_Sim_0._5
             Debug.WriteLine($"P {i} PresA: {pres}");
             Debug.WriteLine($"P {i} ViscA: {visc}");
         }
+
         #endregion
     }
 }

@@ -337,6 +337,7 @@ namespace Fluid_Sim_0._5
             manualEdit = true;
             unlockSettingsTrackbars();
             unlockAutoMass();
+            unlockSimModeSelection();
         }
         public void disableManualSettings()
         {
@@ -344,6 +345,7 @@ namespace Fluid_Sim_0._5
             manualEdit = false;
             lockSettingsTrackbars();
             lockAutoMass();
+            lockSimModeSelection();
         }
 
         public void updateSettingstxbR()
@@ -361,6 +363,7 @@ namespace Fluid_Sim_0._5
             txbR_GraphicsSmoothingRadius.Text = gSettings.smoothingRadius.ToString();
             txbR_GraphicsRefreshRate.Text = gSettings.refreshRate.ToString();
             txbR_GraphicsResolution.Text = gSettings.resolution.ToString();
+            txbR_ParticleCount.Text = gSettings.particleCount.ToString();
         }
         #endregion
 
@@ -421,6 +424,16 @@ namespace Fluid_Sim_0._5
         }
 
         #region locks
+        public void lockSimModeSelection()
+        {
+            rb_FreePlay.Enabled = false;
+            rb_WindTunnel.Enabled = false;
+        }
+        public void unlockSimModeSelection()
+        {
+            rb_FreePlay.Enabled = true;
+            rb_WindTunnel.Enabled = true;
+        }
         public void lockSettingsTrackbars()
         {
             tkb_ParticleMass.Enabled = false;
@@ -460,19 +473,27 @@ namespace Fluid_Sim_0._5
         {
             loadGraphicsPreset(1);
             updateGraphicstxbR();
+            btn_LowGraphics.BackColor = Color.LightBlue;
+            btn_MediumGraphics.BackColor = Color.White;
+            btn_HighGraphics.BackColor = Color.White;
         }
 
         private void btn_MediumGraphics_Click(object sender, EventArgs e)
         {
             loadGraphicsPreset(2);
             updateGraphicstxbR();
-            
+            btn_LowGraphics.BackColor = Color.White;
+            btn_MediumGraphics.BackColor = Color.LightBlue;
+            btn_HighGraphics.BackColor = Color.White;
         }
 
         private void btn_HighGraphics_Click(object sender, EventArgs e)
         {
             loadGraphicsPreset(3);
             updateGraphicstxbR();
+            btn_LowGraphics.BackColor = Color.White;
+            btn_MediumGraphics.BackColor = Color.White;
+            btn_HighGraphics.BackColor = Color.LightBlue;
         }
         public void loadGraphicsPreset(int level)
         {
@@ -498,6 +519,7 @@ namespace Fluid_Sim_0._5
             grayGraphicsSettings();
             manualEdit = false;
             lockGraphicsTrackbars();
+            txbR_ParticleCount.Enabled = false;
         }
 
         public void grayGraphicsSettings()
@@ -506,11 +528,13 @@ namespace Fluid_Sim_0._5
             txb_GraphicsSmoothingRadius.ForeColor = SystemColors.WindowFrame;
             txb_GraphicsRefreshRate.ForeColor = SystemColors.WindowFrame;
             txb_GraphicsResolution.ForeColor = SystemColors.WindowFrame;
+            txb_ParticleCount.ForeColor = SystemColors.WindowFrame;
             #endregion
             #region txbR
             txbR_GraphicsSmoothingRadius.BackColor = SystemColors.ScrollBar;
             txbR_GraphicsRefreshRate.BackColor = SystemColors.ScrollBar;
             txbR_GraphicsResolution.BackColor = SystemColors.ScrollBar;
+            txbR_ParticleCount.BackColor = SystemColors.ScrollBar;
             #endregion
         }
         public void lockGraphicsTrackbars()
@@ -529,6 +553,7 @@ namespace Fluid_Sim_0._5
         {
             whiteGraphicsSettings();
             unlockGraphicsTrackbars();
+            txbR_ParticleCount.Enabled = true;
         }
 
         public void whiteGraphicsSettings()
@@ -537,11 +562,13 @@ namespace Fluid_Sim_0._5
             txb_GraphicsSmoothingRadius.ForeColor = SystemColors.WindowText;
             txb_GraphicsRefreshRate.ForeColor = SystemColors.WindowText;
             txb_GraphicsResolution.ForeColor = SystemColors.WindowText;
+            txb_ParticleCount.ForeColor = SystemColors.WindowText;
             #endregion
             #region txbR
             txbR_GraphicsSmoothingRadius.BackColor = Color.White;
             txbR_GraphicsRefreshRate.BackColor = Color.White;
             txbR_GraphicsResolution.BackColor = Color.White;
+            txbR_ParticleCount.BackColor = Color.White;
             #endregion
         }
 
@@ -552,5 +579,15 @@ namespace Fluid_Sim_0._5
             tkb_GraphicsResolution.Value = gSettings.resolution;
         }
         #endregion
+
+        private void rb_WindTunnel_CheckedChanged(object sender, EventArgs e)
+        {
+            if (rb_WindTunnel.Checked) settings.Mode = SimulationMode.WindTunnel;
+        }
+
+        private void rb_FreePlay_CheckedChanged(object sender, EventArgs e)
+        {
+            if (rb_FreePlay.Checked) settings.Mode = SimulationMode.FreePlay;
+        }
     }
 }

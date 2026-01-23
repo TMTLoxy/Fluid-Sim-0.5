@@ -37,9 +37,9 @@ namespace Fluid_Sim_0._5
             return new SimulationSettings
             {
                 particleMass = 1.115f,
-                gravity = 9.81f,
+                gravity = 2.5f,
                 SOS = 25f,
-                restDensity = 0.5f,
+                restDensity = 0.45f,
                 viscosityMultiplier = 0.25f,
                 smoothingRadius = 20f,
                 refreshRate = 60f,
@@ -76,10 +76,10 @@ namespace Fluid_Sim_0._5
         {
             return new GraphicsSettings
             {
-                particleCount = 3000,   
+                particleCount = 3000,
                 smoothingRadius = 40f,
                 refreshRate = 30f,
-                resolution = 0
+                resolution = 4
             };
         }
 
@@ -90,7 +90,7 @@ namespace Fluid_Sim_0._5
                 particleCount = 2000,
                 smoothingRadius = 30f,
                 refreshRate = 20f,
-                resolution = 1
+                resolution = 2
             };
         }
 
@@ -101,7 +101,7 @@ namespace Fluid_Sim_0._5
                 particleCount = 1500,
                 smoothingRadius = 30f,
                 refreshRate = 10f,
-                resolution = 2
+                resolution = 0
             };
         }
     }

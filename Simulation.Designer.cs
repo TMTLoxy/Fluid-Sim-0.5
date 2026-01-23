@@ -41,11 +41,13 @@
             this.cb_showParticles = new System.Windows.Forms.CheckBox();
             this.cb_showInfluence = new System.Windows.Forms.CheckBox();
             this.cb_showObjects = new System.Windows.Forms.CheckBox();
+            this.cb_DisplayDensity = new System.Windows.Forms.CheckBox();
+            this.cb_DisplayVelocity = new System.Windows.Forms.CheckBox();
             this.SuspendLayout();
             // 
             // PauseSim_btn
             // 
-            this.PauseSim_btn.Location = new System.Drawing.Point(1070, 18);
+            this.PauseSim_btn.Location = new System.Drawing.Point(1653, 14);
             this.PauseSim_btn.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.PauseSim_btn.Name = "PauseSim_btn";
             this.PauseSim_btn.Size = new System.Drawing.Size(112, 35);
@@ -56,7 +58,7 @@
             // 
             // EndSim_btn
             // 
-            this.EndSim_btn.Location = new System.Drawing.Point(1070, 63);
+            this.EndSim_btn.Location = new System.Drawing.Point(1653, 59);
             this.EndSim_btn.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.EndSim_btn.Name = "EndSim_btn";
             this.EndSim_btn.Size = new System.Drawing.Size(112, 35);
@@ -142,6 +144,8 @@
             // cb_showObjects
             // 
             this.cb_showObjects.AutoSize = true;
+            this.cb_showObjects.Checked = true;
+            this.cb_showObjects.CheckState = System.Windows.Forms.CheckState.Checked;
             this.cb_showObjects.Location = new System.Drawing.Point(22, 171);
             this.cb_showObjects.Name = "cb_showObjects";
             this.cb_showObjects.Size = new System.Drawing.Size(133, 24);
@@ -149,11 +153,37 @@
             this.cb_showObjects.Text = "Show Objects";
             this.cb_showObjects.UseVisualStyleBackColor = true;
             // 
+            // cb_DisplayDensity
+            // 
+            this.cb_DisplayDensity.AutoSize = true;
+            this.cb_DisplayDensity.Checked = true;
+            this.cb_DisplayDensity.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.cb_DisplayDensity.Location = new System.Drawing.Point(1662, 102);
+            this.cb_DisplayDensity.Name = "cb_DisplayDensity";
+            this.cb_DisplayDensity.Size = new System.Drawing.Size(88, 24);
+            this.cb_DisplayDensity.TabIndex = 10;
+            this.cb_DisplayDensity.Text = "Density";
+            this.cb_DisplayDensity.UseVisualStyleBackColor = true;
+            this.cb_DisplayDensity.CheckedChanged += new System.EventHandler(this.cb_DisplayDensity_CheckedChanged);
+            // 
+            // cb_DisplayVelocity
+            // 
+            this.cb_DisplayVelocity.AutoSize = true;
+            this.cb_DisplayVelocity.Location = new System.Drawing.Point(1662, 132);
+            this.cb_DisplayVelocity.Name = "cb_DisplayVelocity";
+            this.cb_DisplayVelocity.Size = new System.Drawing.Size(90, 24);
+            this.cb_DisplayVelocity.TabIndex = 11;
+            this.cb_DisplayVelocity.Text = "Velocity";
+            this.cb_DisplayVelocity.UseVisualStyleBackColor = true;
+            this.cb_DisplayVelocity.CheckedChanged += new System.EventHandler(this.cb_DisplayVelocity_CheckedChanged);
+            // 
             // Simulation
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(144F, 144F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.ClientSize = new System.Drawing.Size(1778, 944);
+            this.Controls.Add(this.cb_DisplayVelocity);
+            this.Controls.Add(this.cb_DisplayDensity);
             this.Controls.Add(this.cb_showObjects);
             this.Controls.Add(this.cb_showInfluence);
             this.Controls.Add(this.cb_showParticles);
@@ -187,5 +217,7 @@
         private System.Windows.Forms.CheckBox cb_showParticles;
         private System.Windows.Forms.CheckBox cb_showInfluence;
         private System.Windows.Forms.CheckBox cb_showObjects;
+        private System.Windows.Forms.CheckBox cb_DisplayDensity;
+        private System.Windows.Forms.CheckBox cb_DisplayVelocity;
     }
 }

@@ -32,6 +32,10 @@
             this.StartSim_btn = new System.Windows.Forms.Button();
             this.pnl_SimulationPreview = new System.Windows.Forms.Panel();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.btn_CustomGraphics = new System.Windows.Forms.Button();
+            this.btn_HighGraphics = new System.Windows.Forms.Button();
+            this.btn_LowGraphics = new System.Windows.Forms.Button();
+            this.btn_MediumGraphics = new System.Windows.Forms.Button();
             this.txb_SimTitle = new System.Windows.Forms.TextBox();
             this.txb_GraphicsTitle = new System.Windows.Forms.TextBox();
             this.txbR_GraphicsResolution = new System.Windows.Forms.TextBox();
@@ -81,10 +85,10 @@
             this.btn_WindTunnelPreset = new System.Windows.Forms.Button();
             this.btn_FreePlayPreset = new System.Windows.Forms.Button();
             this.btn_EditSettings = new System.Windows.Forms.Button();
-            this.btn_MediumGraphics = new System.Windows.Forms.Button();
-            this.btn_LowGraphics = new System.Windows.Forms.Button();
-            this.btn_HighGraphics = new System.Windows.Forms.Button();
-            this.btn_CustomGraphics = new System.Windows.Forms.Button();
+            this.txb_Presets = new System.Windows.Forms.TextBox();
+            this.rb_WindTunnel = new System.Windows.Forms.RadioButton();
+            this.rb_FreePlay = new System.Windows.Forms.RadioButton();
+            this.txb_ManualSimulationMode = new System.Windows.Forms.TextBox();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.tkb_GraphicsResolution)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tkb_GraphicsSmoothingRadius)).BeginInit();
@@ -163,6 +167,46 @@
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(378, 682);
             this.panel1.TabIndex = 2;
+            // 
+            // btn_CustomGraphics
+            // 
+            this.btn_CustomGraphics.Location = new System.Drawing.Point(189, 539);
+            this.btn_CustomGraphics.Name = "btn_CustomGraphics";
+            this.btn_CustomGraphics.Size = new System.Drawing.Size(184, 41);
+            this.btn_CustomGraphics.TabIndex = 40;
+            this.btn_CustomGraphics.Text = "Custom";
+            this.btn_CustomGraphics.UseVisualStyleBackColor = true;
+            this.btn_CustomGraphics.Click += new System.EventHandler(this.btn_CustomGraphics_Click);
+            // 
+            // btn_HighGraphics
+            // 
+            this.btn_HighGraphics.Location = new System.Drawing.Point(189, 492);
+            this.btn_HighGraphics.Name = "btn_HighGraphics";
+            this.btn_HighGraphics.Size = new System.Drawing.Size(184, 41);
+            this.btn_HighGraphics.TabIndex = 39;
+            this.btn_HighGraphics.Text = "High";
+            this.btn_HighGraphics.UseVisualStyleBackColor = true;
+            this.btn_HighGraphics.Click += new System.EventHandler(this.btn_HighGraphics_Click);
+            // 
+            // btn_LowGraphics
+            // 
+            this.btn_LowGraphics.Location = new System.Drawing.Point(4, 492);
+            this.btn_LowGraphics.Name = "btn_LowGraphics";
+            this.btn_LowGraphics.Size = new System.Drawing.Size(183, 41);
+            this.btn_LowGraphics.TabIndex = 38;
+            this.btn_LowGraphics.Text = "Low";
+            this.btn_LowGraphics.UseVisualStyleBackColor = true;
+            this.btn_LowGraphics.Click += new System.EventHandler(this.btn_LowGraphics_Click);
+            // 
+            // btn_MediumGraphics
+            // 
+            this.btn_MediumGraphics.Location = new System.Drawing.Point(4, 539);
+            this.btn_MediumGraphics.Name = "btn_MediumGraphics";
+            this.btn_MediumGraphics.Size = new System.Drawing.Size(184, 41);
+            this.btn_MediumGraphics.TabIndex = 37;
+            this.btn_MediumGraphics.Text = "Medium";
+            this.btn_MediumGraphics.UseVisualStyleBackColor = true;
+            this.btn_MediumGraphics.Click += new System.EventHandler(this.btn_MediumGraphics_Click);
             // 
             // txb_SimTitle
             // 
@@ -519,7 +563,7 @@
             // 
             // btn_WindTunnelPreset
             // 
-            this.btn_WindTunnelPreset.Location = new System.Drawing.Point(12, 455);
+            this.btn_WindTunnelPreset.Location = new System.Drawing.Point(119, 480);
             this.btn_WindTunnelPreset.Name = "btn_WindTunnelPreset";
             this.btn_WindTunnelPreset.Size = new System.Drawing.Size(101, 93);
             this.btn_WindTunnelPreset.TabIndex = 3;
@@ -529,7 +573,7 @@
             // 
             // btn_FreePlayPreset
             // 
-            this.btn_FreePlayPreset.Location = new System.Drawing.Point(12, 554);
+            this.btn_FreePlayPreset.Location = new System.Drawing.Point(12, 480);
             this.btn_FreePlayPreset.Name = "btn_FreePlayPreset";
             this.btn_FreePlayPreset.Size = new System.Drawing.Size(101, 93);
             this.btn_FreePlayPreset.TabIndex = 4;
@@ -539,59 +583,67 @@
             // 
             // btn_EditSettings
             // 
-            this.btn_EditSettings.Location = new System.Drawing.Point(12, 653);
+            this.btn_EditSettings.Location = new System.Drawing.Point(12, 596);
             this.btn_EditSettings.Name = "btn_EditSettings";
-            this.btn_EditSettings.Size = new System.Drawing.Size(115, 32);
+            this.btn_EditSettings.Size = new System.Drawing.Size(101, 90);
             this.btn_EditSettings.TabIndex = 5;
-            this.btn_EditSettings.Text = "Edit Settings";
+            this.btn_EditSettings.Text = "Custom Settings";
             this.btn_EditSettings.UseVisualStyleBackColor = true;
             this.btn_EditSettings.Click += new System.EventHandler(this.btn_EditSettings_Click);
             // 
-            // btn_MediumGraphics
+            // txb_Presets
             // 
-            this.btn_MediumGraphics.Location = new System.Drawing.Point(4, 539);
-            this.btn_MediumGraphics.Name = "btn_MediumGraphics";
-            this.btn_MediumGraphics.Size = new System.Drawing.Size(184, 41);
-            this.btn_MediumGraphics.TabIndex = 37;
-            this.btn_MediumGraphics.Text = "Medium";
-            this.btn_MediumGraphics.UseVisualStyleBackColor = true;
-            this.btn_MediumGraphics.Click += new System.EventHandler(this.btn_MediumGraphics_Click);
+            this.txb_Presets.BackColor = System.Drawing.SystemColors.Menu;
+            this.txb_Presets.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.txb_Presets.Location = new System.Drawing.Point(12, 455);
+            this.txb_Presets.Name = "txb_Presets";
+            this.txb_Presets.Size = new System.Drawing.Size(64, 19);
+            this.txb_Presets.TabIndex = 24;
+            this.txb_Presets.Text = "Presets";
             // 
-            // btn_LowGraphics
+            // rb_WindTunnel
             // 
-            this.btn_LowGraphics.Location = new System.Drawing.Point(4, 492);
-            this.btn_LowGraphics.Name = "btn_LowGraphics";
-            this.btn_LowGraphics.Size = new System.Drawing.Size(183, 41);
-            this.btn_LowGraphics.TabIndex = 38;
-            this.btn_LowGraphics.Text = "Low";
-            this.btn_LowGraphics.UseVisualStyleBackColor = true;
-            this.btn_LowGraphics.Click += new System.EventHandler(this.btn_LowGraphics_Click);
+            this.rb_WindTunnel.AutoSize = true;
+            this.rb_WindTunnel.Location = new System.Drawing.Point(119, 626);
+            this.rb_WindTunnel.Name = "rb_WindTunnel";
+            this.rb_WindTunnel.Size = new System.Drawing.Size(122, 24);
+            this.rb_WindTunnel.TabIndex = 25;
+            this.rb_WindTunnel.TabStop = true;
+            this.rb_WindTunnel.Text = "Wind Tunnel";
+            this.rb_WindTunnel.UseVisualStyleBackColor = true;
+            this.rb_WindTunnel.CheckedChanged += new System.EventHandler(this.rb_WindTunnel_CheckedChanged);
             // 
-            // btn_HighGraphics
+            // rb_FreePlay
             // 
-            this.btn_HighGraphics.Location = new System.Drawing.Point(189, 492);
-            this.btn_HighGraphics.Name = "btn_HighGraphics";
-            this.btn_HighGraphics.Size = new System.Drawing.Size(184, 41);
-            this.btn_HighGraphics.TabIndex = 39;
-            this.btn_HighGraphics.Text = "High";
-            this.btn_HighGraphics.UseVisualStyleBackColor = true;
-            this.btn_HighGraphics.Click += new System.EventHandler(this.btn_HighGraphics_Click);
+            this.rb_FreePlay.AutoSize = true;
+            this.rb_FreePlay.Location = new System.Drawing.Point(119, 656);
+            this.rb_FreePlay.Name = "rb_FreePlay";
+            this.rb_FreePlay.Size = new System.Drawing.Size(100, 24);
+            this.rb_FreePlay.TabIndex = 26;
+            this.rb_FreePlay.TabStop = true;
+            this.rb_FreePlay.Text = "Free Play";
+            this.rb_FreePlay.UseVisualStyleBackColor = true;
+            this.rb_FreePlay.CheckedChanged += new System.EventHandler(this.rb_FreePlay_CheckedChanged);
             // 
-            // btn_CustomGraphics
+            // txb_ManualSimulationMode
             // 
-            this.btn_CustomGraphics.Location = new System.Drawing.Point(189, 539);
-            this.btn_CustomGraphics.Name = "btn_CustomGraphics";
-            this.btn_CustomGraphics.Size = new System.Drawing.Size(184, 41);
-            this.btn_CustomGraphics.TabIndex = 40;
-            this.btn_CustomGraphics.Text = "Custom";
-            this.btn_CustomGraphics.UseVisualStyleBackColor = true;
-            this.btn_CustomGraphics.Click += new System.EventHandler(this.btn_CustomGraphics_Click);
+            this.txb_ManualSimulationMode.BackColor = System.Drawing.SystemColors.Menu;
+            this.txb_ManualSimulationMode.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.txb_ManualSimulationMode.Location = new System.Drawing.Point(119, 601);
+            this.txb_ManualSimulationMode.Name = "txb_ManualSimulationMode";
+            this.txb_ManualSimulationMode.Size = new System.Drawing.Size(129, 19);
+            this.txb_ManualSimulationMode.TabIndex = 27;
+            this.txb_ManualSimulationMode.Text = "Simulation Mode";
             // 
             // MainMenu
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(144F, 144F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.ClientSize = new System.Drawing.Size(1200, 692);
+            this.Controls.Add(this.txb_ManualSimulationMode);
+            this.Controls.Add(this.rb_FreePlay);
+            this.Controls.Add(this.rb_WindTunnel);
+            this.Controls.Add(this.txb_Presets);
             this.Controls.Add(this.btn_EditSettings);
             this.Controls.Add(this.btn_FreePlayPreset);
             this.Controls.Add(this.btn_WindTunnelPreset);
@@ -613,6 +665,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.tkb_SOS)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tkb_Gravity)).EndInit();
             this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 
@@ -674,5 +727,9 @@
         private System.Windows.Forms.Button btn_HighGraphics;
         private System.Windows.Forms.Button btn_LowGraphics;
         private System.Windows.Forms.Button btn_CustomGraphics;
+        private System.Windows.Forms.TextBox txb_Presets;
+        private System.Windows.Forms.RadioButton rb_WindTunnel;
+        private System.Windows.Forms.RadioButton rb_FreePlay;
+        private System.Windows.Forms.TextBox txb_ManualSimulationMode;
     }
 }

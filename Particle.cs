@@ -22,6 +22,9 @@ namespace Fluid_Sim_0._5
         private float sqrDensity;
         private float pressure;
 
+        private float relativeSpeed;
+        private float speed;
+
         public Particle(float mass, Vector2 initialPos, Vector2 initialVel)
         {
             this.mass = mass;
@@ -86,6 +89,14 @@ namespace Fluid_Sim_0._5
         {
             needsRecycle = false;
         }
+        public void setRelativeSpeed(float relSpeed)
+        {
+            relativeSpeed = relSpeed;
+        }
+        public void setSpeed(float speed)
+        {
+            this.speed = speed;
+        }
 
         public Vector2 Pos() => pos;
         public Vector2 Vel() => vel;
@@ -95,5 +106,7 @@ namespace Fluid_Sim_0._5
         public float Pressure() => pressure;
         public List<Particle> getNeighbours() => neighbours;
         public bool NeedsRecycle() => needsRecycle;
+        public float RelativeSpeed() => relativeSpeed;
+        public float Speed() => speed;
     }
 }
