@@ -26,6 +26,7 @@ namespace Fluid_Sim_0._5
         public float viscosityMultiplier { get; set; }
         public float smoothingRadius { get; set; }
         public float refreshRate { get; set; }
+        public float windSpeed { get; set; }
 
         public SimulationMode Mode { get; set; }
     }
@@ -36,12 +37,12 @@ namespace Fluid_Sim_0._5
         {
             return new SimulationSettings
             {
-                particleMass = 1.115f,
-                gravity = 2.5f,
-                SOS = 25f,
-                restDensity = 0.45f,
+                particleMass = 2.25f,
+                gravity = 0f,
+                SOS = 200f,
+                restDensity = 0.005f,
                 viscosityMultiplier = 0.25f,
-                smoothingRadius = 20f,
+                smoothingRadius = 15f,
                 refreshRate = 60f,
                 Mode = SimulationMode.WindTunnel
             };

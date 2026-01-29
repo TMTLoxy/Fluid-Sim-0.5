@@ -41,8 +41,9 @@
             this.cb_showParticles = new System.Windows.Forms.CheckBox();
             this.cb_showInfluence = new System.Windows.Forms.CheckBox();
             this.cb_showObjects = new System.Windows.Forms.CheckBox();
-            this.cb_DisplayDensity = new System.Windows.Forms.CheckBox();
-            this.cb_DisplayVelocity = new System.Windows.Forms.CheckBox();
+            this.rb_DisplayDensity = new System.Windows.Forms.RadioButton();
+            this.rb_DisplayPressure = new System.Windows.Forms.RadioButton();
+            this.rb_DisplaySpeed = new System.Windows.Forms.RadioButton();
             this.SuspendLayout();
             // 
             // PauseSim_btn
@@ -153,37 +154,49 @@
             this.cb_showObjects.Text = "Show Objects";
             this.cb_showObjects.UseVisualStyleBackColor = true;
             // 
-            // cb_DisplayDensity
+            // rb_DisplayDensity
             // 
-            this.cb_DisplayDensity.AutoSize = true;
-            this.cb_DisplayDensity.Checked = true;
-            this.cb_DisplayDensity.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.cb_DisplayDensity.Location = new System.Drawing.Point(1662, 102);
-            this.cb_DisplayDensity.Name = "cb_DisplayDensity";
-            this.cb_DisplayDensity.Size = new System.Drawing.Size(88, 24);
-            this.cb_DisplayDensity.TabIndex = 10;
-            this.cb_DisplayDensity.Text = "Density";
-            this.cb_DisplayDensity.UseVisualStyleBackColor = true;
-            this.cb_DisplayDensity.CheckedChanged += new System.EventHandler(this.cb_DisplayDensity_CheckedChanged);
+            this.rb_DisplayDensity.AutoSize = true;
+            this.rb_DisplayDensity.Checked = true;
+            this.rb_DisplayDensity.Location = new System.Drawing.Point(1666, 102);
+            this.rb_DisplayDensity.Name = "rb_DisplayDensity";
+            this.rb_DisplayDensity.Size = new System.Drawing.Size(87, 24);
+            this.rb_DisplayDensity.TabIndex = 10;
+            this.rb_DisplayDensity.TabStop = true;
+            this.rb_DisplayDensity.Text = "Density";
+            this.rb_DisplayDensity.UseVisualStyleBackColor = true;
+            this.rb_DisplayDensity.CheckedChanged += new System.EventHandler(this.rb_DisplayDensity_CheckedChanged);
             // 
-            // cb_DisplayVelocity
+            // rb_DisplayPressure
             // 
-            this.cb_DisplayVelocity.AutoSize = true;
-            this.cb_DisplayVelocity.Location = new System.Drawing.Point(1662, 132);
-            this.cb_DisplayVelocity.Name = "cb_DisplayVelocity";
-            this.cb_DisplayVelocity.Size = new System.Drawing.Size(90, 24);
-            this.cb_DisplayVelocity.TabIndex = 11;
-            this.cb_DisplayVelocity.Text = "Velocity";
-            this.cb_DisplayVelocity.UseVisualStyleBackColor = true;
-            this.cb_DisplayVelocity.CheckedChanged += new System.EventHandler(this.cb_DisplayVelocity_CheckedChanged);
+            this.rb_DisplayPressure.AutoSize = true;
+            this.rb_DisplayPressure.Location = new System.Drawing.Point(1668, 132);
+            this.rb_DisplayPressure.Name = "rb_DisplayPressure";
+            this.rb_DisplayPressure.Size = new System.Drawing.Size(97, 24);
+            this.rb_DisplayPressure.TabIndex = 11;
+            this.rb_DisplayPressure.Text = "Pressure";
+            this.rb_DisplayPressure.UseVisualStyleBackColor = true;
+            this.rb_DisplayPressure.CheckedChanged += new System.EventHandler(this.rb_DisplayPressure_CheckedChanged);
+            // 
+            // rb_DisplaySpeed
+            // 
+            this.rb_DisplaySpeed.AutoSize = true;
+            this.rb_DisplaySpeed.Location = new System.Drawing.Point(1668, 162);
+            this.rb_DisplaySpeed.Name = "rb_DisplaySpeed";
+            this.rb_DisplaySpeed.Size = new System.Drawing.Size(81, 24);
+            this.rb_DisplaySpeed.TabIndex = 12;
+            this.rb_DisplaySpeed.Text = "Speed";
+            this.rb_DisplaySpeed.UseVisualStyleBackColor = true;
+            this.rb_DisplaySpeed.CheckedChanged += new System.EventHandler(this.rb_DisplaySpeed_CheckedChanged);
             // 
             // Simulation
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(144F, 144F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.ClientSize = new System.Drawing.Size(1778, 944);
-            this.Controls.Add(this.cb_DisplayVelocity);
-            this.Controls.Add(this.cb_DisplayDensity);
+            this.Controls.Add(this.rb_DisplaySpeed);
+            this.Controls.Add(this.rb_DisplayPressure);
+            this.Controls.Add(this.rb_DisplayDensity);
             this.Controls.Add(this.cb_showObjects);
             this.Controls.Add(this.cb_showInfluence);
             this.Controls.Add(this.cb_showParticles);
@@ -198,6 +211,7 @@
             this.Name = "Simulation";
             this.Text = "Simulation";
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
+            this.KeyDown += new System.Windows.Forms.KeyEventHandler(this.Simulation_KeyDown);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -217,7 +231,8 @@
         private System.Windows.Forms.CheckBox cb_showParticles;
         private System.Windows.Forms.CheckBox cb_showInfluence;
         private System.Windows.Forms.CheckBox cb_showObjects;
-        private System.Windows.Forms.CheckBox cb_DisplayDensity;
-        private System.Windows.Forms.CheckBox cb_DisplayVelocity;
+        private System.Windows.Forms.RadioButton rb_DisplayDensity;
+        private System.Windows.Forms.RadioButton rb_DisplayPressure;
+        private System.Windows.Forms.RadioButton rb_DisplaySpeed;
     }
 }

@@ -2,9 +2,12 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Diagnostics;
 using System.Drawing;
 using System.Globalization;
 using System.Linq;
+using System.Numerics;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -14,6 +17,8 @@ namespace Fluid_Sim_0._5
 {
     public partial class MainMenu : Form
     {
+        private Preview preview;
+
         private SimulationMode simMode = SimulationMode.FreePlay;
         private SimulationSettings settings = new SimulationSettings();
         private GraphicsSettings gSettings = new GraphicsSettings();
@@ -21,16 +26,15 @@ namespace Fluid_Sim_0._5
 
         private bool updatingGUI = false;
 
-        private float idealParticleDistance = 1.5f;
-
         #region scales
         private float particleMassScale = 100f;
         private float gravityScale = 10f;
-        private float SOSScale = 10f;
-        private float restDensityScale = 250f;
+        private float SOSScale = 2f;
+        private float restDensityScale = 1000f;
         private float viscosityMultiplierScale = 250f;
         private float smoothingRadiusScale = 10f;
         private float simulationRefreshRateScale = 4f;
+        private float windSpeedScale = 4f;
 
         private float graphicsSmoothingRadiusScale = 10f;
         private float graphicsRefreshRateScale = 4f;
@@ -39,20 +43,63 @@ namespace Fluid_Sim_0._5
         {
             InitializeComponent();
             #region Tooltips
+            tt_ParticleMass.SetToolTip(txb_ParticleMass,
+                "Mass of the particles\nRecommend auto for best results");
+            tt_Gravity.SetToolTip(txb_Gravity,
+                "Strength of gravity in the sim");
+            tt_SOS.SetToolTip(txb_SOS,
+                "This controls the strength of the pressure\nforce between particles");
+            tt_RestDensity.SetToolTip(txb_RestDensity,
+                "How close particles are to each other\nwhen at rest");
+            tt_ViscosityMultiplier.SetToolTip(txb_ViscosityMultiplier,
+                "Controls the strength of viscosity");
+            tt_SmoothingRadius.SetToolTip(txb_SmoothingRadius,
+                "The max distance one particle\ncan affect another");
+            tt_SimRefreshRate.SetToolTip(txb_SimRefreshRate,
+                "Timestep of the simulation,\nsmaller = more accurate");
+
+            tt_GraphicsSmoothingRadius.SetToolTip(txb_GraphicsSmoothingRadius,
+                "The radius of influence a particle\nhas on the display");
+            tt_GraphicsRefreshRate.SetToolTip(txb_GraphicsRefreshRate,
+                "How many frames displayed per second");
+            tt_GraphicsResolution.SetToolTip(txb_GraphicsResolution,
+                "Controls display resolution\n!!High res very taxing!!");
             tt_ParticleCount.SetToolTip(txb_ParticleCount,
                 "Number of particles in sim\nRecommended 1-3k");
-
             #endregion
+            preview = new Preview(pnl_SimulationPreview.Width, pnl_SimulationPreview.Height);
+            pnl_SimulationPreview.Paint += new PaintEventHandler(pnl_SimulationPreview_Paint);
+            this.SetStyle(
+                ControlStyles.OptimizedDoubleBuffer |
+                ControlStyles.AllPaintingInWmPaint |
+                ControlStyles.UserPaint,
+                true);
         }
 
+        #region start
         private void StartSim_btn_Click(object sender, EventArgs e)
         {
+            checkParameters();
             if (manualEdit) manualSettings();
-            Simulation simulation = new Simulation(this, settings, gSettings);
+            checkWindSpeed();
+            Simulation simulation = new Simulation(this, settings, gSettings, preview.Objects());
             simulation.Show();
             this.Hide();
         }
+        public void checkParameters()
+        {
+            bool nullDetected = false;
+            //if (settings.particleMass is null) nullDetected = true;
 
+        }
+
+        public void checkWindSpeed()
+        {
+            if (settings.Mode == SimulationMode.WindTunnel)
+            {
+                settings.windSpeed = tkb_WindSpeed.Value / windSpeedScale;
+            }
+        }
         public void manualSettings()
         {
             string particleCountS = txbR_ParticleCount.Text;
@@ -67,18 +114,90 @@ namespace Fluid_Sim_0._5
             }
             if (cb_AutoParticleMass.Checked)
             {
-                settings.particleMass = settings.restDensity * idealParticleDistance * idealParticleDistance;
+                settings.particleMass = settings.restDensity * 2.25f;
             }
             else settings.particleMass = float.Parse(txbR_ParticleMass.Text, CultureInfo.InvariantCulture); 
         }
-        #region GUI
-        #region Preview Panel
-        //private void pnl_SimulationPreview_Paint(object sender, PaintEventArgs e)
-        //{
-
-        //}
         #endregion
 
+        #region GUI
+        #region Preview Panel
+        private void pnl_SimulationPreview_Paint(object sender, PaintEventArgs e)
+        {
+            e.Graphics.DrawImage(preview.Bitmap(), 0, 0);
+        }
+        #region mice interactions
+        private void pnl_SimulationPreview_MouseDown(object sender, MouseEventArgs e)
+        {
+            //Debug.WriteLine("Mouse Down");
+            Vector2 pos = new Vector2(e.Location.X, e.Location.Y);
+            preview.mouseDown(pos);
+            pnl_SimulationPreview.Refresh();
+        }
+        private void pnl_SimulationPreview_MouseMove(object sender, MouseEventArgs e)
+        {
+            //Debug.WriteLine("Mouse Move");
+            Vector2 pos = new Vector2(e.Location.X, e.Location.Y);
+            preview.mouseMove(pos);
+            pnl_SimulationPreview.Refresh();
+        }
+        private void pnl_SimulationPreview_MouseUp(object sender, MouseEventArgs e)
+        {
+            //Debug.WriteLine("Mouse Up");
+            preview.mouseUp();
+            pnl_SimulationPreview.Refresh();
+        }
+        #endregion
+
+        #region object controls
+        private void btn_AddBox_Click(object sender, EventArgs e)
+        {
+            preview.addBox();
+            pnl_SimulationPreview.Refresh();
+        }
+        private void btn_AddCircle_Click(object sender, EventArgs e)
+        {
+            preview.addCircle();
+            pnl_SimulationPreview.Refresh();
+        }
+        private void btn_DeleteObject_Click(object sender, EventArgs e)
+        {
+            preview.deleteObject();
+            pnl_SimulationPreview.Refresh();
+        }
+
+
+        private void tkb_ObjectScale_Scroll(object sender, EventArgs e)
+        {
+            int value = tkb_ObjectScale.Value;
+            float scale = (float)(value / 100f);
+            preview.scaleObject(scale);
+            pnl_SimulationPreview.Refresh();
+        }
+
+
+        private void tkb_CircleRadius_Scroll(object sender, EventArgs e)
+        {
+            int value = tkb_CircleRadius.Value;
+            preview.circleRadiusScroll(value);
+            pnl_SimulationPreview.Refresh();
+        }
+        private void tkb_BoxWidth_Scroll(object sender, EventArgs e)
+        {
+            int value = tkb_BoxWidth.Value;
+            preview.boxWidthScroll(value);
+            pnl_SimulationPreview.Refresh();
+        }
+        private void tkb_BoxHeight_Scroll(object sender, EventArgs e)
+        {
+            int value = tkb_BoxHeight.Value;
+            preview.boxHeightScroll(value);
+            pnl_SimulationPreview.Refresh();
+        }
+        #endregion
+        #endregion
+
+        #region tkb txb conversion
         public float trackBarToTXB(int input, TrackBar tkb, TextBox txbR, float scale)
         {
             updatingGUI = true;
@@ -104,24 +223,9 @@ namespace Fluid_Sim_0._5
             updatingGUI = false;
             return parsed;
         }
+        #endregion
 
-        //public int txbToTrackBar(string input, TrackBar tkb, TextBox txbR, float scale)
-        //{
-        //    updatingGUI = true;
-        //    if (float.TryParse(input, NumberStyles.Float, CultureInfo.InvariantCulture, out float parsed))
-        //    {
-        //        int value = (int)(parsed * scale);
-        //        tkb.Value = value;
-        //        updatingGUI = false;
-        //        return value;
-        //    }
-        //    else
-        //    {
-        //        updatingGUI = false;
-        //        return tkb.Value;
-        //    }
-        //}
-
+        #region setting inputs
         #region Particle Mass
         private void tkb_ParticleMass_Scroll(object sender, EventArgs e)
         {
@@ -232,6 +336,18 @@ namespace Fluid_Sim_0._5
             settings.refreshRate = txbToTrackBar(txbR_SimRefreshRate.Text, tkb_SimRefreshRate, simulationRefreshRateScale);
         }
         #endregion
+        #region Wind Speed
+        private void tkb_WindSpeed_Scroll(object sender, EventArgs e)
+        {
+            if (updatingGUI) return;
+            settings.windSpeed = trackBarToTXB(tkb_WindSpeed.Value, tkb_WindSpeed, txbR_WindSpeed, windSpeedScale);
+        }
+        private void txbR_WindSpeed_TextChanged(object sender, EventArgs e)
+        {
+            if (updatingGUI) return;
+            settings.windSpeed = txbToTrackBar(txbR_WindSpeed.Text, tkb_WindSpeed, windSpeedScale);
+        }
+        #endregion
 
         #region Graphics Smoothing Radius
         private void tkb_GraphicsSmoothingRadius_Scroll(object sender, EventArgs e)
@@ -275,6 +391,18 @@ namespace Fluid_Sim_0._5
         }
         #endregion
 
+        #region Sim Mode
+        private void rb_WindTunnel_CheckedChanged(object sender, EventArgs e)
+        {
+            if (rb_WindTunnel.Checked) settings.Mode = SimulationMode.WindTunnel;
+        }
+
+        private void rb_FreePlay_CheckedChanged(object sender, EventArgs e)
+        {
+            if (rb_FreePlay.Checked) settings.Mode = SimulationMode.FreePlay;
+        }
+        #endregion
+        #endregion
         #endregion
 
         #region presets
@@ -301,28 +429,22 @@ namespace Fluid_Sim_0._5
             if (simMode == SimulationMode.FreePlay)
             {
                 settings = SimulationPresets.FreePlay();
-
-                #region set trackbars
-                tkb_Gravity.Value = 0;
-                tkb_SOS.Value = 300;
-                tkb_RestDensity.Value = 100;
-                tkb_ViscosityMultiplier.Value = 25;
-                tkb_SmoothingRadius.Value = 400;
-                #endregion
+                setTrackBars();
             }
             else if (simMode == SimulationMode.WindTunnel)
             {
                 settings = SimulationPresets.WindTunnel();
-
-                #region set trackbars
-                tkb_Gravity.Value = 0;
-                tkb_SOS.Value = 500;
-                tkb_RestDensity.Value = 200;
-                tkb_ViscosityMultiplier.Value = 10;
-                tkb_SmoothingRadius.Value = 300;
-                #endregion
+                setTrackBars();
             }
             disableManualSettings();
+        }
+        public void setTrackBars()
+        {
+            tkb_Gravity.Value = (int)(settings.gravity * gravityScale);
+            tkb_SOS.Value = (int)(settings.SOS * SOSScale);
+            tkb_RestDensity.Value = (int)(settings.restDensity * restDensityScale);
+            tkb_ViscosityMultiplier.Value = (int)(settings.viscosityMultiplier * viscosityMultiplierScale);
+            tkb_SmoothingRadius.Value = (int)(settings.smoothingRadius * smoothingRadiusScale);
         }
 
         private void btn_EditSettings_Click(object sender, EventArgs e)
@@ -579,15 +701,5 @@ namespace Fluid_Sim_0._5
             tkb_GraphicsResolution.Value = gSettings.resolution;
         }
         #endregion
-
-        private void rb_WindTunnel_CheckedChanged(object sender, EventArgs e)
-        {
-            if (rb_WindTunnel.Checked) settings.Mode = SimulationMode.WindTunnel;
-        }
-
-        private void rb_FreePlay_CheckedChanged(object sender, EventArgs e)
-        {
-            if (rb_FreePlay.Checked) settings.Mode = SimulationMode.FreePlay;
-        }
     }
 }

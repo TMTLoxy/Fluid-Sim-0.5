@@ -30,9 +30,11 @@ namespace Fluid_Sim_0._4
         protected float boundaryRadius;
         protected Vector2 centre;
         protected int type;
+        protected ObjectType objectType;
         public SDFObject(Vector2 centre)
         {
             this.centre = centre;
+            objectType = new ObjectType();
             boundaryRadius = calculateBoundaryRadius(centre);
         }
         public abstract (Vector2 correctionVector, float SDF) SDF(Vector2 d);
@@ -220,6 +222,7 @@ namespace Fluid_Sim_0._4
             this.width = width;
             this.height = height;
             boundaryRadius = calculateBoundaryRadius(centre);
+            objectType = ObjectType.Box;
 
             Ux = centre.X + width / 2;
             Lx = centre.X - width / 2;
@@ -283,7 +286,7 @@ namespace Fluid_Sim_0._4
         public Vector2 getCorrectionVector(int minI, float minDist)
         {
             if (minI == 0) return new Vector2(minDist, 0); // right
-            else if (minI == 1) return new Vector2(minDist, 0); // left
+            else if (minI == 1) return new Vector2(-minDist, 0); // left
             else if (minI == 2) return new Vector2(0, minDist); // bottom
             else return new Vector2(0, -minDist); // top
         }
@@ -304,6 +307,7 @@ namespace Fluid_Sim_0._4
             this.centre = centre;
             this.radius = radius;
             boundaryRadius = calculateBoundaryRadius(centre);
+            objectType = ObjectType.Circle;
         }
 
         public override (Vector2 correctionVector, float SDF) SDF(Vector2 d)
