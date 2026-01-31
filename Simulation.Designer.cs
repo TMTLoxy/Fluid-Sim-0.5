@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Simulation));
             this.PauseSim_btn = new System.Windows.Forms.Button();
             this.EndSim_btn = new System.Windows.Forms.Button();
             this.SimulationClock = new System.Windows.Forms.Timer(this.components);
@@ -48,23 +49,15 @@
             // 
             // PauseSim_btn
             // 
-            this.PauseSim_btn.Location = new System.Drawing.Point(1653, 14);
-            this.PauseSim_btn.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            resources.ApplyResources(this.PauseSim_btn, "PauseSim_btn");
             this.PauseSim_btn.Name = "PauseSim_btn";
-            this.PauseSim_btn.Size = new System.Drawing.Size(112, 35);
-            this.PauseSim_btn.TabIndex = 0;
-            this.PauseSim_btn.Text = "Pause";
             this.PauseSim_btn.UseVisualStyleBackColor = true;
             this.PauseSim_btn.Click += new System.EventHandler(this.PauseSim_btn_Click);
             // 
             // EndSim_btn
             // 
-            this.EndSim_btn.Location = new System.Drawing.Point(1653, 59);
-            this.EndSim_btn.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            resources.ApplyResources(this.EndSim_btn, "EndSim_btn");
             this.EndSim_btn.Name = "EndSim_btn";
-            this.EndSim_btn.Size = new System.Drawing.Size(112, 35);
-            this.EndSim_btn.TabIndex = 1;
-            this.EndSim_btn.Text = "End";
             this.EndSim_btn.UseVisualStyleBackColor = true;
             this.EndSim_btn.Click += new System.EventHandler(this.EndSim_btn_Click);
             // 
@@ -82,118 +75,80 @@
             // 
             this.txb_FrameCount.BackColor = System.Drawing.SystemColors.Menu;
             this.txb_FrameCount.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.txb_FrameCount.Location = new System.Drawing.Point(12, 12);
+            resources.ApplyResources(this.txb_FrameCount, "txb_FrameCount");
             this.txb_FrameCount.Name = "txb_FrameCount";
-            this.txb_FrameCount.Size = new System.Drawing.Size(100, 19);
-            this.txb_FrameCount.TabIndex = 2;
-            this.txb_FrameCount.Text = "Frame Count:";
             // 
             // txbD_SimulationFrameCount
             // 
-            this.txbD_SimulationFrameCount.Location = new System.Drawing.Point(100, 44);
+            resources.ApplyResources(this.txbD_SimulationFrameCount, "txbD_SimulationFrameCount");
             this.txbD_SimulationFrameCount.Name = "txbD_SimulationFrameCount";
-            this.txbD_SimulationFrameCount.Size = new System.Drawing.Size(61, 26);
-            this.txbD_SimulationFrameCount.TabIndex = 3;
             // 
             // txb_SimulationFrameCount
             // 
             this.txb_SimulationFrameCount.BackColor = System.Drawing.SystemColors.Menu;
             this.txb_SimulationFrameCount.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.txb_SimulationFrameCount.Location = new System.Drawing.Point(12, 44);
+            resources.ApplyResources(this.txb_SimulationFrameCount, "txb_SimulationFrameCount");
             this.txb_SimulationFrameCount.Name = "txb_SimulationFrameCount";
-            this.txb_SimulationFrameCount.Size = new System.Drawing.Size(82, 19);
-            this.txb_SimulationFrameCount.TabIndex = 4;
-            this.txb_SimulationFrameCount.Text = "Simulation";
             // 
             // txb_GraphicsFrameCount
             // 
             this.txb_GraphicsFrameCount.BackColor = System.Drawing.SystemColors.Menu;
             this.txb_GraphicsFrameCount.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.txb_GraphicsFrameCount.Location = new System.Drawing.Point(12, 79);
+            resources.ApplyResources(this.txb_GraphicsFrameCount, "txb_GraphicsFrameCount");
             this.txb_GraphicsFrameCount.Name = "txb_GraphicsFrameCount";
-            this.txb_GraphicsFrameCount.Size = new System.Drawing.Size(100, 19);
-            this.txb_GraphicsFrameCount.TabIndex = 5;
-            this.txb_GraphicsFrameCount.Text = "Graphics";
             // 
             // txbD_GraphicsFrameCount
             // 
-            this.txbD_GraphicsFrameCount.Location = new System.Drawing.Point(100, 79);
+            resources.ApplyResources(this.txbD_GraphicsFrameCount, "txbD_GraphicsFrameCount");
             this.txbD_GraphicsFrameCount.Name = "txbD_GraphicsFrameCount";
-            this.txbD_GraphicsFrameCount.Size = new System.Drawing.Size(61, 26);
-            this.txbD_GraphicsFrameCount.TabIndex = 6;
             // 
             // cb_showParticles
             // 
-            this.cb_showParticles.AutoSize = true;
-            this.cb_showParticles.Location = new System.Drawing.Point(22, 111);
+            resources.ApplyResources(this.cb_showParticles, "cb_showParticles");
             this.cb_showParticles.Name = "cb_showParticles";
-            this.cb_showParticles.Size = new System.Drawing.Size(139, 24);
-            this.cb_showParticles.TabIndex = 7;
-            this.cb_showParticles.Text = "Show Particles";
             this.cb_showParticles.UseVisualStyleBackColor = true;
             // 
             // cb_showInfluence
             // 
-            this.cb_showInfluence.AutoSize = true;
-            this.cb_showInfluence.Location = new System.Drawing.Point(22, 141);
+            resources.ApplyResources(this.cb_showInfluence, "cb_showInfluence");
             this.cb_showInfluence.Name = "cb_showInfluence";
-            this.cb_showInfluence.Size = new System.Drawing.Size(149, 24);
-            this.cb_showInfluence.TabIndex = 8;
-            this.cb_showInfluence.Text = "Show Influence ";
             this.cb_showInfluence.UseVisualStyleBackColor = true;
             // 
             // cb_showObjects
             // 
-            this.cb_showObjects.AutoSize = true;
+            resources.ApplyResources(this.cb_showObjects, "cb_showObjects");
             this.cb_showObjects.Checked = true;
             this.cb_showObjects.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.cb_showObjects.Location = new System.Drawing.Point(22, 171);
             this.cb_showObjects.Name = "cb_showObjects";
-            this.cb_showObjects.Size = new System.Drawing.Size(133, 24);
-            this.cb_showObjects.TabIndex = 9;
-            this.cb_showObjects.Text = "Show Objects";
             this.cb_showObjects.UseVisualStyleBackColor = true;
             // 
             // rb_DisplayDensity
             // 
-            this.rb_DisplayDensity.AutoSize = true;
+            resources.ApplyResources(this.rb_DisplayDensity, "rb_DisplayDensity");
             this.rb_DisplayDensity.Checked = true;
-            this.rb_DisplayDensity.Location = new System.Drawing.Point(1666, 102);
             this.rb_DisplayDensity.Name = "rb_DisplayDensity";
-            this.rb_DisplayDensity.Size = new System.Drawing.Size(87, 24);
-            this.rb_DisplayDensity.TabIndex = 10;
             this.rb_DisplayDensity.TabStop = true;
-            this.rb_DisplayDensity.Text = "Density";
             this.rb_DisplayDensity.UseVisualStyleBackColor = true;
             this.rb_DisplayDensity.CheckedChanged += new System.EventHandler(this.rb_DisplayDensity_CheckedChanged);
             // 
             // rb_DisplayPressure
             // 
-            this.rb_DisplayPressure.AutoSize = true;
-            this.rb_DisplayPressure.Location = new System.Drawing.Point(1668, 132);
+            resources.ApplyResources(this.rb_DisplayPressure, "rb_DisplayPressure");
             this.rb_DisplayPressure.Name = "rb_DisplayPressure";
-            this.rb_DisplayPressure.Size = new System.Drawing.Size(97, 24);
-            this.rb_DisplayPressure.TabIndex = 11;
-            this.rb_DisplayPressure.Text = "Pressure";
             this.rb_DisplayPressure.UseVisualStyleBackColor = true;
             this.rb_DisplayPressure.CheckedChanged += new System.EventHandler(this.rb_DisplayPressure_CheckedChanged);
             // 
             // rb_DisplaySpeed
             // 
-            this.rb_DisplaySpeed.AutoSize = true;
-            this.rb_DisplaySpeed.Location = new System.Drawing.Point(1668, 162);
+            resources.ApplyResources(this.rb_DisplaySpeed, "rb_DisplaySpeed");
             this.rb_DisplaySpeed.Name = "rb_DisplaySpeed";
-            this.rb_DisplaySpeed.Size = new System.Drawing.Size(81, 24);
-            this.rb_DisplaySpeed.TabIndex = 12;
-            this.rb_DisplaySpeed.Text = "Speed";
             this.rb_DisplaySpeed.UseVisualStyleBackColor = true;
             this.rb_DisplaySpeed.CheckedChanged += new System.EventHandler(this.rb_DisplaySpeed_CheckedChanged);
             // 
             // Simulation
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(144F, 144F);
+            resources.ApplyResources(this, "$this");
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
-            this.ClientSize = new System.Drawing.Size(1778, 944);
             this.Controls.Add(this.rb_DisplaySpeed);
             this.Controls.Add(this.rb_DisplayPressure);
             this.Controls.Add(this.rb_DisplayDensity);
@@ -207,9 +162,7 @@
             this.Controls.Add(this.txb_FrameCount);
             this.Controls.Add(this.EndSim_btn);
             this.Controls.Add(this.PauseSim_btn);
-            this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.Name = "Simulation";
-            this.Text = "Simulation";
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.KeyDown += new System.Windows.Forms.KeyEventHandler(this.Simulation_KeyDown);
             this.ResumeLayout(false);

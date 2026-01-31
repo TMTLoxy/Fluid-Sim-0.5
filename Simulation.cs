@@ -125,7 +125,7 @@ namespace Fluid_Sim_0._5
         #endregion
 
         // Constructor
-        public Simulation(MainMenu mainMenu, SimulationSettings settings, GraphicsSettings gSettings, List<PreviewObject> previewObjects)
+        public Simulation(MainMenu mainMenu, SimulationSettings settings, GraphicsSettings gSettings, Preview preview)
         {
             this.smoothingRadius = settings.smoothingRadius;
             sqrSmoothingRad = smoothingRadius * smoothingRadius;
@@ -206,11 +206,7 @@ namespace Fluid_Sim_0._5
 
             #endregion
             #region Objects
-            addObjects(previewObjects);
-            // objects.Add(new SDFCircle(new Vector2(displayWidth / 2, displayHeight / 2), 100));
-            // objects.Add(new SDFBox(new Vector2(displayWidth / 2, displayHeight / 2), 200, 200));
-            // objects.Add(new SDFCircle(new Vector2(displayWidth / 2, displayHeight - displayHeight / 4), 25));
-            // objects.Add(new SDFBox(new Vector2(displayWidth / 2, displayHeight / 2), 200, 20));
+            addObjects(preview);
             #endregion
             #region Constants
             restDensity = settings.restDensity;
@@ -222,7 +218,6 @@ namespace Fluid_Sim_0._5
             g = settings.gravity;
             #endregion
             #endregion
-            Debug.WriteLine($"Object count: {objects.Count}");
         }
 
 
@@ -718,36 +713,38 @@ namespace Fluid_Sim_0._5
         }
         #endregion
         #region Objects
-        public void addObjects(List<PreviewObject> previewObjects)
+        public void addObjects(Preview preview)
         {
+            List<PreviewObject> previewObjects = preview.Objects();
+            float ratio = displayWidth / (float)preview.Width();
             for (int i = 0; i < previewObjects.Count; i++)
             {
                 ObjectType type = previewObjects[i].Type();
                 if (type == ObjectType.Circle)
                 {
                     PreviewCircle circle = (PreviewCircle)previewObjects[i];
-                    SDFCircle objCircle = createCircle(circle);
+                    SDFCircle objCircle = createCircle(circle, ratio);
                     objects.Add(objCircle);
                 }
                 else if (type == ObjectType.Box)
                 {
                     PreviewBox box = (PreviewBox)previewObjects[i];
-                    SDFBox objBox = createBox(box);
+                    SDFBox objBox = createBox(box, ratio);
                     objects.Add(objBox);
                 }
             }
         }
-        public SDFCircle createCircle(PreviewCircle previewObject)
+        public SDFCircle createCircle(PreviewCircle previewObject, float ratio)
         {
-            Vector2 pos = previewObject.Pos() * 2.25f;
-            float radius = previewObject.realRadius() * 2.25f;
+            Vector2 pos = previewObject.Pos() * ratio;
+            float radius = previewObject.realRadius() * ratio;
             return new SDFCircle(pos, radius);
         }
-        public SDFBox createBox(PreviewBox previewObject)
+        public SDFBox createBox(PreviewBox previewObject, float ratio)
         {
-            Vector2 pos = previewObject.Pos() * 2.25f;
-            float width = previewObject.realWidth() * 2.25f;
-            float height = previewObject.realHeight() * 2.25f;
+            Vector2 pos = previewObject.Pos() * ratio;
+            float width = previewObject.realWidth() * ratio;
+            float height = previewObject.realHeight() * ratio;
             return new SDFBox(pos, width, height);
         }
         public void SDFObjectCollisionCorrection(Particle particle)

@@ -62,7 +62,13 @@ namespace Fluid_Sim_0._5
         public void mouseDown(Vector2 pos)
         {
             List<PreviewObject> intersectingObjects = findObjectsAtMouse(pos);
-            if (intersectingObjects.Count == 0) return;
+            if (intersectingObjects.Count == 0)
+            {
+                currentlyEditing = new ID(-1, -1);
+                refreshDisplay();
+                return;
+            }
+            ;
             isDragging = true;
             ID highestID = new ID(-1, -1);
             for (int i = 0; i < intersectingObjects.Count; i++)
@@ -75,7 +81,6 @@ namespace Fluid_Sim_0._5
         }
         public void mouseMove(Vector2 pos)
         {
-            if (!isDragging) return;
             update(pos);
             refreshDisplay();
         }
@@ -250,8 +255,6 @@ namespace Fluid_Sim_0._5
                 float width = 2 * (pos.X - tl.X);
                 float height = 2 * (pos.Y - tl.Y);
                 graphic.FillRectangle(brush, tl.X, tl.Y, width, height);
-                //graphic.DrawRectangle(new Pen(Color.Black), tl.X, tl.Y, width, height);
-                //graphic.FillEllipse(new SolidBrush(Color.Black), pos.X - 2, pos.Y - 2, 4, 4);
             }
             else if (type == ObjectType.Circle)
             {
@@ -260,9 +263,6 @@ namespace Fluid_Sim_0._5
                 float radius = circle.Pos().X - tl.X;
                 float dia = radius * 2;
                 graphic.FillEllipse(brush, tl.X, tl.Y, dia, dia);
-                //graphic.DrawRectangle(new Pen(Color.Black), tl.X, tl.Y, dia, dia);
-                //Vector2 pos = circle.Pos();
-                //graphic.FillEllipse(new SolidBrush(Color.Black), pos.X - 2, pos.Y - 2, 4, 4);
             }
         }
         public int getHighestID()
@@ -279,6 +279,8 @@ namespace Fluid_Sim_0._5
         public List<PreviewObject> Objects() => objects;
         public Bitmap Bitmap() => display;
         public ID CurrentlyEditing() => currentlyEditing;
+        public bool IsDragging() => isDragging;
+        public int Width() => width;
     }
 
 

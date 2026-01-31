@@ -79,18 +79,112 @@ namespace Fluid_Sim_0._5
         #region start
         private void StartSim_btn_Click(object sender, EventArgs e)
         {
-            checkParameters();
+            (bool nullDetected, string error) = checkParameters();
+            if (nullDetected)
+            {
+                MessageBox.Show(error);
+                return;
+            }
             if (manualEdit) manualSettings();
             checkWindSpeed();
-            Simulation simulation = new Simulation(this, settings, gSettings, preview.Objects());
+            Simulation simulation = new Simulation(this, settings, gSettings, preview);
             simulation.Show();
             this.Hide();
         }
-        public void checkParameters()
+        public (bool, string) checkParameters()
         {
             bool nullDetected = false;
-            //if (settings.particleMass is null) nullDetected = true;
+            string errorMessage = "";
+            float mass = settings.particleMass;
+            if (mass < 0 || mass == float.NaN)
+            {
+                nullDetected = true;
+                errorMessage += " Mass not configured.\n";
+            }
 
+            float g = settings.gravity;
+            if (g < 0 || g == float.NaN)
+            {
+                nullDetected = true;
+                errorMessage += " Gravity not configured.\n";
+            }
+
+            float SOS = settings.SOS;
+            if (SOS <= 0 || SOS == float.NaN) 
+            {
+                nullDetected = true;
+                errorMessage += " Speed of sound not configured.\n";
+            }
+
+            float rd = settings.restDensity;
+            if (rd <= 0  || rd == float.NaN) 
+            {
+                nullDetected = true;
+                errorMessage += " Rest density not configured.\n";
+            }
+
+            float vm = settings.viscosityMultiplier;
+            if (vm < 0 || vm == float.NaN) 
+            {
+                nullDetected = true;
+                errorMessage += " Viscosity multiplier not configured.\n";
+            }
+
+            float sr = settings.smoothingRadius;
+            if (sr <= 0 || sr == float.NaN) 
+            {
+                nullDetected = true;
+                errorMessage += " Smoothing radius not configured.\n";
+            }
+
+            float rr = settings.refreshRate;
+            if (rr <= 0 || rr == float.NaN) 
+            {
+                nullDetected = true;
+                errorMessage += " Refresh rate not configured.\n";
+            }
+
+            SimulationMode mode = settings.Mode;
+            if (mode == SimulationMode.WindTunnel || mode == SimulationMode.FreePlay) 
+            {
+                float ws = settings.windSpeed;
+                if (settings.Mode == SimulationMode.WindTunnel)
+                {
+                    if (ws <= 0 || ws == float.NaN)
+                    {
+                        nullDetected = true;
+                        errorMessage += " Wind speed not configured.\n";
+                    }
+                }
+            }
+            else
+            {
+                nullDetected = true;
+                errorMessage += " Simulation mode not configured.\n";
+            }
+
+            float gsr = gSettings.smoothingRadius;
+            if (gsr <= 0 || gsr == float.NaN) 
+            {
+                nullDetected = true;
+                errorMessage += " Graphics smoothing radius not configured.\n";
+            }
+
+            float grr = gSettings.refreshRate;
+            if (grr <= 0 || grr == float.NaN) 
+            {
+                nullDetected = true;
+                errorMessage += " Graphics refresh rate not configured.\n";
+            }
+
+            int grl = gSettings.resolution;
+            if (grl <= 0 || grl == float.NaN) 
+            {
+                nullDetected = true;
+                errorMessage += " Resolution not configured.\n";
+            }
+
+            return (nullDetected, errorMessage);
         }
 
         public void checkWindSpeed()
@@ -109,7 +203,6 @@ namespace Fluid_Sim_0._5
             }
             else
             {
-                MessageBox.Show("Wrong Particle Count");
                 return;
             }
             if (cb_AutoParticleMass.Checked)
@@ -136,7 +229,7 @@ namespace Fluid_Sim_0._5
         }
         private void pnl_SimulationPreview_MouseMove(object sender, MouseEventArgs e)
         {
-            //Debug.WriteLine("Mouse Move");
+            if (!preview.IsDragging()) return;
             Vector2 pos = new Vector2(e.Location.X, e.Location.Y);
             preview.mouseMove(pos);
             pnl_SimulationPreview.Refresh();
