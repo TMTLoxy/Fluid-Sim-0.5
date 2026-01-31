@@ -25,69 +25,82 @@ namespace Fluid_Sim_0._5
     {
         // Parameters
         #region GUI
-        MainMenu mainMenu;
-        int simulationFrameCount = 0;
-        int graphicsFrameCount = 0;
-        bool clocksEnabled = true;
-
+        private MainMenu mainMenu;
+        private int simulationFrameCount = 0;
+        private int graphicsFrameCount = 0;
+        private bool clocksEnabled = true;
         #endregion
         #region Graphics
-        #region BitMap Data
-        private int displayType; // 0 - density, 1 - velocity
 
+        private int displayWidth;
+        private int displayHeight;
+
+        private int pixelsPerSamplePixel;
+        private float graphicsRefreshRate;
+
+        #region BitMap Data
+        // 0 - density, 1 - pressure, 2 - velocity
+        private int displayType;
+
+        // a pre-computed array for all the values of the graphics smoothing kernel
+        private float gSmoothingRad_Cells;
+        private int textureWidth;
         private float[] splatTexture;
 
-        private float[] densityBuffer;
-        private float densityFloor;
-
-        private float[] pressureBuffer;
-        private float[] pressureWeightBuffer;
-        private float maxExpectedPressure;
-        private float pressureWeightThreshold = 0.5f;
-
-        private float[] speedBuffer;
-        private float maxExpectedSpeed;
-        private float[] speedWeightBuffer;
-        private float speedWeightThreshold = 0.5f;
-        private byte bgR = 0, bgG = 120, bgB = 255;
-        
-
+        // buffer info
         private int bufferWidth;
         private int bufferHeight;
-        private byte[] pixelBuffer;
 
+        // parameter buffers
+        private float[] densityBuffer;
+        private float[] pressureBuffer;
+        private float[] speedBuffer;
+
+        private float maxExpectedPressure;
+        private float maxExpectedSpeed;
+
+        // weight buffers
+        private float[] pressureWeightBuffer;
+        private float[] speedWeightBuffer;
+
+        private float pressureWeightThreshold = 0.5f;
+        private float speedWeightThreshold = 0.5f;
+
+        // background colour of display (used for pressure and velocity)
+        private byte bgR = 0, bgG = 120, bgB = 255;
+
+        // bitmap parameters: pixelBuffer, bitmap and stride
+        private byte[] pixelBuffer;
         private Bitmap displayBitmap;
         private BitmapData displayData;
         private int stride;
-
-        private int pixelsPerSamplePixel; // ratio between buffer res and pixel res, figure out getting it later
-        private int textureWidth;
         #endregion
-
-        private float graphicsRefreshRate;
-        private int displayWidth;
-        private int displayHeight;
-        private float gSmoothingRad_Cells;
-
         #region Drawing
+        // particles
         private Brush[] colours = { Brushes.Red, Brushes.Orange, Brushes.Yellow, Brushes.Green, Brushes.Blue, Brushes.Purple };
-        private Brush semiTra = new SolidBrush(Color.FromArgb(128, 0, 0, 255));
-        private Brush objectBrush = new SolidBrush(Color.Gray);
         private float rad = 2f;
+        // influence
+        private Brush semiTra = new SolidBrush(Color.FromArgb(128, 0, 0, 255));
+        // objects
+        private Brush objectBrush = new SolidBrush(Color.Gray);
         #endregion
         #endregion
         #region Simulation
         #region Simulation Settings
         private SimulationMode simMode;
-        private List<Particle> particlesToRecycle = new List<Particle>();
+
         private float windSpeed;
+
+        private float g;
+        private float SOS;
+        private float restDensity;
 
         private float smoothingRadius;
         private float sqrSmoothingRad;
-        private float dt; // time interval between frames
-        private float viscosityMultiplier;
 
-        private Random rng = new Random();
+        private float dt;
+
+        private float viscosityMultiplier;
         #endregion
         #region Particles
         private Particle[] particles;
@@ -96,7 +109,7 @@ namespace Fluid_Sim_0._5
 
         private float[] diffusedDensityDiff;
         #endregion
-        #region Cells & Walls
+        #region Cells & Objects
         private float cellWidth;
         private int cellCount;
         private QuickSorter sorter = new QuickSorter();
@@ -109,16 +122,13 @@ namespace Fluid_Sim_0._5
 
         private (int pIndex, int cellKey)[] cellKeys;
         private int[] startIndexes;
-        #endregion
-        #region Objects
+
         private List<SDFObject> objects = new List<SDFObject>();
         #endregion
         #region Constants
+        private Random rng = new Random();
         private float pi = 3.1415927f;
-
-        private float g;
-        private float SOS;
-        private float restDensity;
+    
         private float eps = 1f;
         private float delta = 0.05f;
         #endregion
@@ -127,34 +137,29 @@ namespace Fluid_Sim_0._5
         // Constructor
         public Simulation(MainMenu mainMenu, SimulationSettings settings, GraphicsSettings gSettings, Preview preview)
         {
-            this.smoothingRadius = settings.smoothingRadius;
-            sqrSmoothingRad = smoothingRadius * smoothingRadius;
-
             this.mainMenu = mainMenu;
             InitializeComponent();
             this.KeyPreview = true;
             #region Graphics
+            displayWidth = this.ClientSize.Width;
+            displayHeight = this.ClientSize.Height;
+
             graphicsRefreshRate = gSettings.refreshRate;
-            GraphicsClock.Interval = (int)((1 / gSettings.refreshRate) * 1000);
+            GraphicsClock.Interval = (int)(1000 / gSettings.refreshRate);
 
             pixelsPerSamplePixel = (int)Math.Pow(2, 4 - gSettings.resolution);
+
             gSmoothingRad_Cells = gSettings.smoothingRadius / pixelsPerSamplePixel;
             int kernelRadius = (int)Math.Ceiling(2f * gSmoothingRad_Cells);
             textureWidth = 2 * kernelRadius + 1;
 
-            displayWidth = this.ClientSize.Width;
-            displayHeight = this.ClientSize.Height;
-            bufferWidth = (int)(displayWidth / pixelsPerSamplePixel);
-            bufferHeight = (int)(displayHeight / pixelsPerSamplePixel);
-
-            
+            displayBitmap = new Bitmap(displayWidth, displayHeight, PixelFormat.Format32bppArgb);
 
             splatTexture = calculateSplatTexture();
-            float sum = 0;
-            for (int i = 0; i < splatTexture.Length; i++)
-                sum += splatTexture[i];
 
-            displayBitmap = new Bitmap(displayWidth, displayHeight, PixelFormat.Format32bppArgb);
+            #region Video Buffers
+            bufferWidth = (int)(displayWidth / pixelsPerSamplePixel);
+            bufferHeight = (int)(displayHeight / pixelsPerSamplePixel);
 
             densityBuffer = new float[bufferHeight * bufferWidth];
 
@@ -163,8 +168,8 @@ namespace Fluid_Sim_0._5
 
             speedBuffer = new float[bufferHeight * bufferWidth];
             speedWeightBuffer = new float[bufferHeight * bufferWidth];
-
-            #region Dev Graphics
+            #endregion
+            #region Display Settings
             this.Paint += new PaintEventHandler(displaySimulation);
             this.SetStyle(
                 ControlStyles.OptimizedDoubleBuffer |
@@ -175,11 +180,12 @@ namespace Fluid_Sim_0._5
             #endregion
             #region Simulation
             #region Simulation Settings
-            // smoothing radius
-            // sqr smoothing radius
+            this.smoothingRadius = settings.smoothingRadius;
+            sqrSmoothingRad = smoothingRadius * smoothingRadius;
 
             SimulationClock.Interval = (int)((1 / settings.refreshRate) * 1000);
             dt = 1 / settings.refreshRate;
+
             viscosityMultiplier = settings.viscosityMultiplier;
 
             simMode = settings.Mode;
@@ -193,7 +199,7 @@ namespace Fluid_Sim_0._5
             particles = new Particle[gSettings.particleCount];
             particleMass = settings.particleMass;
 
-            initializeParticlePositions();
+            initialiseParticlePositions();
 
             newVelocities = new Vector2[gSettings.particleCount];
 
@@ -210,7 +216,6 @@ namespace Fluid_Sim_0._5
             #endregion
             #region Constants
             restDensity = settings.restDensity;
-            densityFloor = restDensity * 0.3f;
 
             SOS = settings.SOS;
             maxExpectedPressure = SOS * SOS * restDensity * 10;
@@ -226,8 +231,6 @@ namespace Fluid_Sim_0._5
         {
             simulationFrameCount++;
             clearNewVelocities();
-            clearParticlesToRecycle();
-
 
 
             // save previous position then update pos using velocity (predicted position)
@@ -516,12 +519,7 @@ namespace Fluid_Sim_0._5
                 }
             }
         }
-        public void clearParticlesToRecycle()
-        {
-            particlesToRecycle = new List<Particle>();
-        }
-
-        public void initializeParticlePositions()
+        public void initialiseParticlePositions()
         {
             if (simMode == SimulationMode.WindTunnel)
             {
@@ -1272,8 +1270,6 @@ namespace Fluid_Sim_0._5
                 Debug.WriteLine($"Particle Index: {cellKeys[i].pIndex}, Cell Key: {cellKeys[i].cellKey}");
             }
         }
-
-        
 
         public void densityPressureCheck(int pIndex)
         {
