@@ -7,6 +7,7 @@ using System.Data;
 using System.Diagnostics;
 using System.Diagnostics.Contracts;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
 using System.Linq;
 using System.Numerics;
@@ -25,11 +26,15 @@ namespace Fluid_Sim_0._5
     {
         // Parameters
         #region GUI
+
         private MainMenu mainMenu;
         private int simulationFrameCount = 0;
         private int graphicsFrameCount = 0;
         private bool clocksEnabled = true;
+
         #endregion
+
+
         #region Graphics
 
         private int displayWidth;
@@ -75,6 +80,8 @@ namespace Fluid_Sim_0._5
         private BitmapData displayData;
         private int stride;
         #endregion
+
+
         #region Drawing
         // particles
         private Brush[] colours = { Brushes.Red, Brushes.Orange, Brushes.Yellow, Brushes.Green, Brushes.Blue, Brushes.Purple };
@@ -84,8 +91,12 @@ namespace Fluid_Sim_0._5
         // objects
         private Brush objectBrush = new SolidBrush(Color.Gray);
         #endregion
+
         #endregion
+
+
         #region Simulation
+
         #region Simulation Settings
         private SimulationMode simMode;
 
@@ -101,6 +112,8 @@ namespace Fluid_Sim_0._5
 
         private float dt;
         #endregion
+
+
         #region Particles
         private int particleCount;
         private float particleMass;
@@ -110,6 +123,8 @@ namespace Fluid_Sim_0._5
         private Vector2[] newVelocities;
         private float[] diffusedDensityDiff;
         #endregion
+
+
         #region Cells & Objects
         private QuickSorter sorter = new QuickSorter();
 
@@ -129,6 +144,8 @@ namespace Fluid_Sim_0._5
 
         private List<SDFObject> objects = new List<SDFObject>();
         #endregion
+
+
         #region Constants
         private Random rng = new Random();
         private float pi = 3.1415927f;
@@ -136,7 +153,10 @@ namespace Fluid_Sim_0._5
         private float eps = 1f;
         private float delta = 0.05f;
         #endregion
+
         #endregion
+
+
 
         // Constructor
         public Simulation(MainMenu mainMenu, SimulationSettings settings, GraphicsSettings gSettings, Preview preview)
@@ -265,7 +285,8 @@ namespace Fluid_Sim_0._5
         #endregion
 
 
-        #region Simulation Loop
+
+        // simulation frame
         private void SimulationClock_Tick(object sender, EventArgs e)
         {
             simulationFrameCount++;
@@ -276,16 +297,14 @@ namespace Fluid_Sim_0._5
             Parallel.For(0, particles.Length, i =>
             {
                 particles[i].predictPosition(dt);
-                // wall collisions
-                // SDFObjectCollisionCorrection(particles[i]);
             });
-
 
 
             clearCellInfo();
             updateCellInfo();
             // writeCellKeys();
             // hashUsedCheck();
+
 
             // find neighbours, density, pressure
             Parallel.For(0, particles.Length, i =>
@@ -303,10 +322,10 @@ namespace Fluid_Sim_0._5
             pressureCalculations();
             //densityPressureCheck(i);            
 
+
             // pressure force, viscosity
             Parallel.For(0, particles.Length, i =>
             {
-                //calculateRelativeVelocity(particles[i]);
                 Vector2 acceleration = Vector2.Zero;
                 Vector2 pressureAccel = computePressureAccel(particles[i]);
                 Vector2 ViscosityAccel = computeViscosityAccel(particles[i]);
@@ -318,7 +337,6 @@ namespace Fluid_Sim_0._5
                 newVelocities[i] += XSPH(particles[i]);
             });
 
-            
 
             // apply velocities & calculate new positions
             Parallel.For(0, particles.Length, i =>
@@ -331,29 +349,20 @@ namespace Fluid_Sim_0._5
 
                 particles[i].calculateNewPos(dt);
             });
+            
 
+            // teleport particles from right to left wall, used only in wind tunnel mode
             recycleParticles();
         }
-        #endregion
-        #region Graphics Loop
+
+
+
+        // graphics frame
         private void GraphicsClock_Tick(object sender, EventArgs e)
         {
             computeFields();
 
-            displayData = displayBitmap.LockBits(new Rectangle(0, 0, displayWidth, displayHeight),
-                ImageLockMode.WriteOnly,
-                displayBitmap.PixelFormat);
-            stride = displayData.Stride;
-            if (pixelBuffer == null || pixelBuffer.Length != bufferHeight * stride)
-            {
-                pixelBuffer = new byte[bufferHeight * stride * pixelsPerSamplePixel];
-            }
-
-            displayToPixelBuffer();
-            clearBuffers();
-
-            Marshal.Copy(pixelBuffer, 0, displayData.Scan0, pixelBuffer.Length);
-            displayBitmap.UnlockBits(displayData);
+            computeBitmap();
 
             #region GUI
             graphicsFrameCount++;
@@ -363,9 +372,11 @@ namespace Fluid_Sim_0._5
 
             this.Refresh();
         }
-        #endregion
+
+
 
         #region Simulation
+
         #region Kernels
         public float W(float r)
         {
@@ -385,6 +396,7 @@ namespace Fluid_Sim_0._5
             return 0;
         }
 
+
         public Vector2 gradientW(Vector2 Rij)
         {
             float r = Rij.Length();
@@ -403,19 +415,15 @@ namespace Fluid_Sim_0._5
             float grad;
             if (q < 1)
             {
-                //Debug.WriteLine("G, <1");
                 //Debug.WriteLine($"q: {q}");
-                grad = 2.25f * q * q - (3 * q); // 
-                //Debug.WriteLine($"grad: {grad}");
+                grad = 2.25f * q * q - (3 * q);
             }
             else if (q < 2)
             {
-                //Debug.WriteLine("G, <2");
                 grad = -0.75f * (2 - q) * (2 - q);
             }
             else
             {
-                //Debug.WriteLine("G, >2");
                 return Vector2.Zero;
             }
 
@@ -423,6 +431,7 @@ namespace Fluid_Sim_0._5
             //Debug.WriteLine($"sig: {sig}, grad/SR: {grad / smoothingRadius}, Rij/r: {Rij / r}");
             return sig * (grad / smoothingRadius) * (Rij / r);
         }
+
 
         public float laplacW(Vector2 Rij)
         {
@@ -450,6 +459,8 @@ namespace Fluid_Sim_0._5
             }
         }
         #endregion
+
+
         #region Particle Handling
         public List<Particle> getNeighbours(Vector2 samplePoint)
         {
@@ -478,10 +489,16 @@ namespace Fluid_Sim_0._5
             }
             return nearbyParticles;
         }
+
+
+
         public void clearNewVelocities()
         {
             newVelocities = new Vector2[particles.Length];
         }
+
+
+
         public void wallCollisionCorrection(Particle particle)
         {
             if (simMode == SimulationMode.FreePlay) freePlayWallCollision(particle);
@@ -494,22 +511,22 @@ namespace Fluid_Sim_0._5
             Vector2 vel = particle.Vel();
             if (pos.X < 0)
             {
-                pos.X = 5;
+                pos.X = 0;
                 if (vel.X < 0) vel.X = 0;
             }
             else if (pos.X > displayWidth)
             {
-                pos.X = displayWidth - 5;
+                pos.X = displayWidth;
                 if (vel.X > 0) vel.X = 0;
             }
             if (pos.Y < 0)
             {
-                pos.Y = 5;
+                pos.Y = 0;
                 if (vel.Y < 0) vel.Y = 0;
             }
             else if (pos.Y > displayHeight)
             {
-                pos.Y = displayHeight - 5;
+                pos.Y = displayHeight;
                 if (vel.Y > 0) vel.Y = 0;
             }
             particle.setPos(pos);
@@ -521,7 +538,7 @@ namespace Fluid_Sim_0._5
             Vector2 vel = particle.Vel();
             if (pos.X < 0)
             {
-                pos.X = 5;
+                pos.X = 0;
                 if (vel.X < 0) vel.X = 0;
             }
             else if (pos.X > displayWidth)
@@ -530,12 +547,12 @@ namespace Fluid_Sim_0._5
             }
             if (pos.Y < 0)
             {
-                pos.Y = 5;
+                pos.Y = 0;
                 if (vel.Y < 0) vel.Y = 0;
             }
             else if (pos.Y > displayHeight)
             {
-                pos.Y = displayHeight - 5;
+                pos.Y = displayHeight;
                 if (vel.Y > 0) vel.Y = 0;
             }
 
@@ -546,6 +563,9 @@ namespace Fluid_Sim_0._5
             particle.setPos(pos);
             particle.setVel(vel);
         }
+
+
+
         public void recycleParticles()
         {
             for (int i = 0; i < particles.Length; i++)
@@ -559,6 +579,8 @@ namespace Fluid_Sim_0._5
             }
         }
         #endregion
+
+
         #region Physics
         public void densityCalculations()
         {
@@ -567,17 +589,18 @@ namespace Fluid_Sim_0._5
             {
                 diffusedDensityDiff[i] = 0;
             }
-            // density calculations
+            
             Parallel.For(0, particles.Length, i =>
             {
                 computeDensity(particles[i]);
             });
+
             // diffuse density
             Parallel.For(0, particles.Length, i =>
             {
                 diffusedDensityDiff[i] = densityDiffusion(particles[i]);
             });
-            // apply diffused density
+            
             for (int i = 0; i < particles.Length; i++)
             {
                 particles[i].setDensity(particles[i].Density() + diffusedDensityDiff[i]);
@@ -591,6 +614,9 @@ namespace Fluid_Sim_0._5
                 computePressure(particles[i]);
             });
         }
+
+
+
         public float densityDiffusion(Particle particle)
         {
             List<Particle> neighbours = particle.getNeighbours();
@@ -605,6 +631,9 @@ namespace Fluid_Sim_0._5
             }
             return diffDensity * delta * dt;
         }
+
+
+
         public Vector2 XSPH(Particle particle)
         {
             List<Particle> neighbours = particle.getNeighbours();
@@ -620,6 +649,9 @@ namespace Fluid_Sim_0._5
             }
             return eps * correction;
         }
+
+
+
         public void computeDensity(Particle particle)
         {
             Vector2 pos = particle.Pos();
@@ -635,6 +667,8 @@ namespace Fluid_Sim_0._5
             density += particle.Mass() * W(0);
             particle.setDensity(density);
         }
+
+
 
         public void computePressure(Particle particle)
         {
@@ -657,6 +691,8 @@ namespace Fluid_Sim_0._5
             return -acceleration;
         }
 
+
+
         public Vector2 computeViscosityAccel(Particle particle)
         {
             List<Particle> nearbyParticles = particle.getNeighbours();
@@ -671,7 +707,11 @@ namespace Fluid_Sim_0._5
             return -acceleration * viscosityMultiplier;
         }
         #endregion
+
         #endregion
+
+
+
         #region Cells
         public void updateCellInfo()
         {
@@ -685,12 +725,14 @@ namespace Fluid_Sim_0._5
             updateStartIndexes();
         }
 
+
         public (int cx, int cy) getCell(Vector2 pos)
         {
             int cx = (int)(pos.X / cellWidth);
             int cy = (int)(pos.Y / cellWidth);
             return (cx, cy);
         }
+
 
         public int createHashKey((int cx, int cy) cell)
         {
@@ -699,6 +741,8 @@ namespace Fluid_Sim_0._5
             if (key < 0) key += cellCount;
             return key;
         }
+
+
         public void updateStartIndexes()
         {
             int previousKey = -1;
@@ -714,12 +758,14 @@ namespace Fluid_Sim_0._5
             ;
         }
 
+
         public void clearCellInfo()
         {
             cellKeys = new (int pIndex, int cellKey)[particles.Length];
             for (int i = 0; i < cellCount; i++) startIndexes[i] = -1;
         }
         #endregion
+
         #region Objects
         public void addObjects(Preview preview)
         {
@@ -742,6 +788,8 @@ namespace Fluid_Sim_0._5
                 }
             }
         }
+
+
         public SDFCircle createCircle(PreviewCircle previewObject, float ratio)
         {
             Vector2 pos = previewObject.Pos() * ratio;
@@ -755,6 +803,9 @@ namespace Fluid_Sim_0._5
             float height = previewObject.realHeight() * ratio;
             return new SDFBox(pos, width, height);
         }
+
+
+
         public void SDFObjectCollisionCorrection(Particle particle)
         {
             for (int i = 0; i < objects.Count; i++)
@@ -772,6 +823,8 @@ namespace Fluid_Sim_0._5
                 
             }
         }
+
+
         public void appendVelocity(Particle particle, Vector2 correctionVector)
         {
             Vector2 vel = particle.Vel();
@@ -786,7 +839,10 @@ namespace Fluid_Sim_0._5
         }
         #endregion
 
+
+
         #region Graphics
+
         #region hsv to rgb
         private void HSVtoRGB(float h, float s, float v, out byte r, out byte g, out byte b)
         {
@@ -809,6 +865,8 @@ namespace Fluid_Sim_0._5
         }
 
         #endregion
+
+
         #region compute fields
         public void clearBuffers()
         {
@@ -821,12 +879,9 @@ namespace Fluid_Sim_0._5
                 speedWeightBuffer[i] = 0;
             }
         }
-        public void displayToPixelBuffer()
-        {
-            if (displayType == 0) densityBufferToPixelBuffer();
-            else if (displayType == 1) pressureBufferToPixelBuffer();
-            else if (displayType == 2) speedBufferToPixelBuffer();
-        }
+
+
+
         public void computeFields()
         {
             if (displayType == 0) computeDensityField();
@@ -866,7 +921,38 @@ namespace Fluid_Sim_0._5
             }
         }
         #endregion
+
+
         #region Bitmap Handling
+        public void computeBitmap()
+        {
+            displayData = displayBitmap.LockBits(new Rectangle(0, 0, displayWidth, displayHeight),
+                ImageLockMode.WriteOnly,
+                displayBitmap.PixelFormat);
+            stride = displayData.Stride;
+            if (pixelBuffer == null || pixelBuffer.Length != bufferHeight * stride)
+            {
+                pixelBuffer = new byte[bufferHeight * stride * pixelsPerSamplePixel];
+            }
+
+            displayToPixelBuffer();
+            clearBuffers();
+
+            Marshal.Copy(pixelBuffer, 0, displayData.Scan0, pixelBuffer.Length);
+            displayBitmap.UnlockBits(displayData);
+        }
+
+
+
+        public void displayToPixelBuffer()
+        {
+            if (displayType == 0) densityBufferToPixelBuffer();
+            else if (displayType == 1) pressureBufferToPixelBuffer();
+            else if (displayType == 2) speedBufferToPixelBuffer();
+        }
+
+
+
         public float graphicsKernel(float r_Cells)
         {
             float x = r_Cells / gSmoothingRad_Cells;
@@ -876,6 +962,29 @@ namespace Fluid_Sim_0._5
             }
             else return 0;
         }
+
+
+        public float[] calculateSplatTexture()
+        {
+            float[] texture = new float[textureWidth * textureWidth];
+            float c = (textureWidth - 1) * 0.5f;
+
+            for (int y = 0; y < textureWidth; y++)
+            {
+                for (int x = 0; x < textureWidth; x++)
+                {
+                    float dx = x - c;
+                    float dy = y - c;
+                    float r_Cells = (float)Math.Sqrt(dx * dx + dy * dy);
+
+                    texture[x + y * textureWidth] = graphicsKernel(r_Cells);
+                }
+            }
+            return texture;
+        }
+
+
+
         #region Density
         public void overlayDensitySplatOnBuffer(Particle particle)
         {
@@ -883,6 +992,7 @@ namespace Fluid_Sim_0._5
             (int cxG, int cyG) = ((int)(pos.X / pixelsPerSamplePixel), (int)(pos.Y / pixelsPerSamplePixel));
             (int sxG, int syG) = (cxG - textureWidth / 2, cyG - textureWidth / 2);
 
+            // prevent out of bounds
             int xMin = Math.Max(0, sxG);
             int xMax = Math.Min(bufferWidth, sxG + textureWidth);
             int yMin = Math.Max(0, syG);
@@ -896,6 +1006,8 @@ namespace Fluid_Sim_0._5
                 }
             }
         }
+
+
         public void densityBufferToPixelBuffer()
         {
             float minD = float.MaxValue;
@@ -950,6 +1062,7 @@ namespace Fluid_Sim_0._5
             }
         }
         #endregion
+
         #region Pressure
         public void overlayPressureSplatOnBuffer(Particle particle)
         {
@@ -973,6 +1086,8 @@ namespace Fluid_Sim_0._5
                 }
             }
         }
+
+
         public void pressureBufferToPixelBuffer()
         {
             for (int by = 0; by < bufferHeight; by++)
@@ -1004,6 +1119,7 @@ namespace Fluid_Sim_0._5
 
                     float confidence = (float)Math.Min(weight / pressureWeightThreshold, 1f);
 
+                    // blend colour into background to remove ugly anomalies
                     r = (byte)(r * confidence + bgR * (1f - confidence));
                     g = (byte)(g * confidence + bgG * (1f - confidence));
                     b = (byte)(b * confidence + bgB * (1f - confidence));
@@ -1030,6 +1146,7 @@ namespace Fluid_Sim_0._5
             }
         }
         #endregion
+
         #region Speed
         public void calculateSpeed(Particle particle)
         {
@@ -1038,7 +1155,6 @@ namespace Fluid_Sim_0._5
         public void overlaySpeedSplatOnBuffer(Particle particle)
         {
             Vector2 pos = particle.Pos();
-            //float relativeSpeed = particle.RelativeSpeed();
             float speed = particle.Speed();
             (int cxG, int cyG) = ((int)(pos.X / pixelsPerSamplePixel), (int)(pos.Y / pixelsPerSamplePixel));
             (int sxG, int syG) = (cxG - textureWidth / 2, cyG - textureWidth / 2);
@@ -1058,6 +1174,8 @@ namespace Fluid_Sim_0._5
                 }
             }
         }
+
+
         public void speedBufferToPixelBuffer()
         {
             for (int by = 0; by < bufferHeight; by++)
@@ -1115,25 +1233,9 @@ namespace Fluid_Sim_0._5
             }
         }
         #endregion
-        public float[] calculateSplatTexture()
-        {
-            float[] texture = new float[textureWidth * textureWidth];
-            float c = (textureWidth - 1) * 0.5f;
-
-            for (int y = 0; y < textureWidth; y++)
-            {
-                for (int x = 0; x < textureWidth; x++)
-                {
-                    float dx = x - c;
-                    float dy = y - c;
-                    float r_Cells = (float)Math.Sqrt(dx * dx + dy * dy);
-
-                    texture[x + y * textureWidth] = graphicsKernel(r_Cells);
-                }
-            }
-            return texture;
-        }
         #endregion
+
+
         #region Display
         private void displaySimulation(object sender, PaintEventArgs e)
         {
@@ -1141,11 +1243,16 @@ namespace Fluid_Sim_0._5
 
             e.Graphics.Clear(this.BackColor);
 
-
-            #region Draw Bitmap
             e.Graphics.DrawImage(displayBitmap, 0, 0);
-            #endregion
-            #region Draw Objects
+
+            drawObjects(sender, e);
+            drawParticlesAndInfluence(sender, e);
+        }
+
+
+
+        public void drawObjects(object sender, PaintEventArgs e)
+        {
             if (cb_showObjects.Checked)
             {
                 for (int i = 0; i < objects.Count; i++)
@@ -1167,8 +1274,11 @@ namespace Fluid_Sim_0._5
                     }
                 }
             }
-            #endregion
-            #region Draw Particles
+        }
+
+
+        public void drawParticlesAndInfluence(object sender, PaintEventArgs e)
+        {
             bool showParticles = cb_showParticles.Checked;
             bool showInfluence = cb_showInfluence.Checked;
             if (showParticles & !showInfluence)
@@ -1193,10 +1303,13 @@ namespace Fluid_Sim_0._5
                     e.Graphics.FillEllipse(semiTra, particles[i].Pos().X - rad * 4, particles[i].Pos().Y - rad * 4, smoothingRadius * 2, smoothingRadius * 2);
                 }
             }
-            #endregion
         }
         #endregion
+
         #endregion
+
+
+
         #region GUI
         private void PauseSim_btn_Click(object sender, EventArgs e)
         {
@@ -1236,7 +1349,6 @@ namespace Fluid_Sim_0._5
         private void Simulation_KeyDown(object sender, KeyEventArgs e)
         {
             if (e.KeyCode == Keys.Space)
-                // if space key pressed
             {
                 if (clocksEnabled)
                 {
@@ -1255,7 +1367,11 @@ namespace Fluid_Sim_0._5
             }
         }
         #endregion
+
+
+
         #region Debug
+        // WARNING - a Debug.WriteLine used inside a parallel loop causes MASSIVE performance drops
         public void hashUsedCheck()
         {
             int occupied = 0;
@@ -1265,6 +1381,7 @@ namespace Fluid_Sim_0._5
             Debug.WriteLine($"Occupied hash buckets: {occupied}");
         }
 
+
         public void checkCellKeyValues()
         {
             for (int i = 0; i < 20; i++)
@@ -1272,6 +1389,7 @@ namespace Fluid_Sim_0._5
                 Debug.WriteLine($"Cell Key: {cellKeys[i].cellKey}");
             }
         }
+
 
         public void writeCellKeys()
         {
@@ -1281,18 +1399,19 @@ namespace Fluid_Sim_0._5
             }
         }
 
+
         public void densityPressureCheck(int pIndex)
         {
             Debug.WriteLine($"P {pIndex} density: {particles[pIndex].Density()}");
             Debug.WriteLine($"P {pIndex} pressure: {particles[pIndex].Pressure()}");
         }
 
+
         public void pressureViscosityAccelCheck(int i, Vector2 pres, Vector2 visc)
         {
             Debug.WriteLine($"P {i} PresA: {pres}");
             Debug.WriteLine($"P {i} ViscA: {visc}");
         }
-
         #endregion
     }
 }

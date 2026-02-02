@@ -13,17 +13,15 @@ using System.Globalization;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 using Fluid_Sim_0._5;
-//TO-DO
-// only check closest 3 segments for sdf calc rather then all of them just to optimise
 
 namespace Fluid_Sim_0._4
 {
-    // TO-DO list in Program.cs
     interface estNormal
     {
         Vector2 estimateNormal(Vector2 d);
-        // estimates the normal at point d
     }
+
+
     #region Main Object
     public abstract class SDFObject
     {
@@ -66,6 +64,8 @@ namespace Fluid_Sim_0._4
     }
     #endregion
 
+
+    // not in use
     #region Bezier Curve
     public class SDFBezier : SDFObject
     {
@@ -156,7 +156,6 @@ namespace Fluid_Sim_0._4
         public Vector2 getMiddle() => middle;
     }
     #endregion
-
     #region Bezier Shape
     public class SDFBezierShape : SDFObject, estNormal
     {
@@ -203,6 +202,7 @@ namespace Fluid_Sim_0._4
     }
     #endregion
 
+
     #region Box
     public class SDFBox : SDFObject
     {
@@ -214,6 +214,7 @@ namespace Fluid_Sim_0._4
 
         private float Uy;
         private float Ly;
+
 
         public SDFBox(Vector2 centre, float width, float height) : base(centre)
         {
@@ -230,11 +231,14 @@ namespace Fluid_Sim_0._4
             Ly = centre.Y - height / 2;
         }
 
+        
+
         public override float calculateBoundaryRadius(Vector2 centre)
         {
             float centreToCorner = (float)Math.Sqrt(width / 2f * width / 2f + height / 2f * height / 2f);
             return centreToCorner + centreToCorner / 4;
         }
+
 
         public override (Vector2 correctionVector, float SDF) SDF(Vector2 d)
         {
@@ -261,6 +265,8 @@ namespace Fluid_Sim_0._4
             return (correctionVector, 1f); // return basically nothing as outside the box so can ignore
         }
 
+
+
         public float[] getDistances(Vector2 d)
         {
             float[] distances = new float[4];
@@ -273,6 +279,7 @@ namespace Fluid_Sim_0._4
 
             return distances;
         }
+
 
         public bool isInside(float[] distances)
         {
@@ -296,11 +303,13 @@ namespace Fluid_Sim_0._4
     }
     #endregion
 
+
     #region Circle
     public class SDFCircle : SDFObject
     {
         private float radius;
         
+
         public SDFCircle(Vector2 centre, float radius) : base(centre)
         {
             type = 3;
@@ -309,6 +318,8 @@ namespace Fluid_Sim_0._4
             boundaryRadius = calculateBoundaryRadius(centre);
             objectType = ObjectType.Circle;
         }
+
+
 
         public override (Vector2 correctionVector, float SDF) SDF(Vector2 d)
         {
@@ -329,6 +340,7 @@ namespace Fluid_Sim_0._4
         {
             return radius + radius / 4; 
         }
+
 
         public float getRadius() => radius;
     }

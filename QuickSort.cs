@@ -14,6 +14,7 @@ namespace Fluid_Sim_0._5
         {
         }
 
+
         public (int pIndex, int cellKey)[] sort((int pIndex, int cellKey)[] input)
         {
             (int pIndex, int cellKey)[] sortedArray = ((int pIndex, int cellKey)[])input.Clone();
@@ -21,6 +22,7 @@ namespace Fluid_Sim_0._5
             // Debug.WriteLine("Sorted cellKeys");
             return sortedArray;
         }
+
 
         public void quickSort((int pIndex, int cellKey)[] array, int min, int max)
         {
@@ -31,6 +33,7 @@ namespace Fluid_Sim_0._5
             quickSort(array, min, pivot - 1);
             quickSort(array, pivot + 1, max);
         }
+
 
         public int part((int pIndex, int cellKey)[] array, int min, int max)
         {
@@ -49,6 +52,7 @@ namespace Fluid_Sim_0._5
             swap(array, i + 1, max);
             return i + 1;
         }
+
 
         public void swap((int pIndex, int cellKey)[] array, int i, int j)
         {

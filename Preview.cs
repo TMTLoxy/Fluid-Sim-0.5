@@ -25,19 +25,24 @@ namespace Fluid_Sim_0._5
         Box, 
         Circle
     }
+
+
     public struct ID
     {
         public int id;
         public int index;
+
         public ID(int id, int index)
         {
             this.id = id;
             this.index = index;
         }
     }
+
+
+
     public class Preview
     {
-        // size = main sim size / 2.25
         private List<PreviewObject> objects = new List<PreviewObject>();
 
         private int width;
@@ -58,7 +63,10 @@ namespace Fluid_Sim_0._5
 
             currentlyEditing = new ID(-1, -1);
         }
+
+
         #region mice controls
+
         public void mouseDown(Vector2 pos)
         {
             List<PreviewObject> intersectingObjects = findObjectsAtMouse(pos);
@@ -79,11 +87,32 @@ namespace Fluid_Sim_0._5
             currentlyEditing = highestID;
             refreshDisplay();
         }
+
+
+
         public void mouseMove(Vector2 pos)
         {
             update(pos);
             refreshDisplay();
         }
+
+
+        public void update(Vector2 newPos)
+        {
+            if (currentlyEditing.index < 0) return;
+            for (int i = 0; i < objects.Count; i++)
+            {
+                if (objects[i].ID().index == currentlyEditing.index)
+                {
+                    objects[i].updatePos(newPos);
+                    refreshDisplay();
+                    break;
+                }
+            }
+        }
+
+
+
         public void mouseUp()
         {
             if (isDragging)
@@ -92,6 +121,8 @@ namespace Fluid_Sim_0._5
             }
             refreshDisplay();
         }
+
+
         
         public List<PreviewObject> findObjectsAtMouse(Vector2 pos)
         {
@@ -103,6 +134,7 @@ namespace Fluid_Sim_0._5
             }
             return intersectingObjects;
         }
+
         public bool isInsideBoundingBox(Vector2 pos, PreviewObject obj)
         {
             BoundingBox bound = obj.BoundingBox();
@@ -121,18 +153,22 @@ namespace Fluid_Sim_0._5
             }
             return false;
         }
+
         #endregion
 
+
         #region object manipulation
-        #region scale
+
         public void scaleObject(float scale)
         {
             if (currentlyEditing.index < 0) return;
             objects[currentlyEditing.index].setScale(scale);
             refreshDisplay();
         }
-        #endregion
+
+
         #region dimensions
+
         public void circleRadiusScroll(int value)
         {
             if (currentlyEditing.index < 0) return;
@@ -142,6 +178,8 @@ namespace Fluid_Sim_0._5
             objects[currentlyEditing.index] = circle;
             refreshDisplay();
         }
+
+
         public void boxWidthScroll(int value)
         {
             if (currentlyEditing.index < 0) return;
@@ -151,6 +189,8 @@ namespace Fluid_Sim_0._5
             objects[currentlyEditing.index] = box;
             refreshDisplay();
         }
+
+
         public void boxHeightScroll(int value)
         {
             if (currentlyEditing.index < 0) return;
@@ -160,23 +200,14 @@ namespace Fluid_Sim_0._5
             objects[currentlyEditing.index] = box;
             refreshDisplay();
         }
-        #endregion
+
         #endregion
 
-        public void update(Vector2 newPos)
-        {
-            if (currentlyEditing.index < 0) return;
-            for (int i = 0; i < objects.Count; i++)
-            {
-                if (objects[i].ID().index == currentlyEditing.index)
-                {
-                    objects[i].updatePos(newPos);
-                    refreshDisplay();
-                    break;
-                }
-            }
-        }
+        #endregion
+
+
         #region create/delete objects
+
         public void addBox()
         {
             Vector2 initialPos = new Vector2(width / 2, height / 2);
@@ -191,6 +222,8 @@ namespace Fluid_Sim_0._5
             refreshDisplay();
             refreshIndexes();
         }
+
+
         public void addCircle()
         {
             Vector2 initialPos = new Vector2(width / 2, height / 2);
@@ -204,6 +237,8 @@ namespace Fluid_Sim_0._5
             refreshDisplay();
             refreshIndexes();
         }
+
+
         public void deleteObject()
         {
             for (int i = 0; i < objects.Count; i++)
@@ -218,6 +253,8 @@ namespace Fluid_Sim_0._5
             refreshIndexes();
         }
 
+
+
         public void refreshIndexes()
         {
             int index = currentlyEditing.index;
@@ -228,7 +265,10 @@ namespace Fluid_Sim_0._5
                 objects[i].setID(new ID(ID, i));
             }
         }
+
         #endregion
+
+
         public void refreshDisplay()
         {
             display = new Bitmap(width, height);
@@ -241,6 +281,8 @@ namespace Fluid_Sim_0._5
                 drawObject(objects[i]);
             }
         }
+
+
         public void drawObject(PreviewObject obj)
         {
             ObjectType type = obj.Type();
@@ -265,6 +307,8 @@ namespace Fluid_Sim_0._5
                 graphic.FillEllipse(brush, tl.X, tl.Y, dia, dia);
             }
         }
+
+
         public int getHighestID()
         {
             int id = -1;
@@ -275,6 +319,7 @@ namespace Fluid_Sim_0._5
             }
             return id;
         }
+
 
         public List<PreviewObject> Objects() => objects;
         public Bitmap Bitmap() => display;

@@ -11,6 +11,8 @@ namespace Fluid_Sim_0._5
         WindTunnel,
         FreePlay
     }
+
+
     public class SimulationSettings
     {
         public float particleMass { get; set; }
@@ -26,6 +28,8 @@ namespace Fluid_Sim_0._5
         public SimulationMode Mode { get; set; }
     }
     
+
+
     public static class SimulationPresets
     {
         public static SimulationSettings WindTunnel()
@@ -42,6 +46,8 @@ namespace Fluid_Sim_0._5
                 Mode = SimulationMode.WindTunnel
             };
         }
+
+
         public static SimulationSettings FreePlay()
         {
             return new SimulationSettings
@@ -58,6 +64,7 @@ namespace Fluid_Sim_0._5
         }
     }
 
+
     public class GraphicsSettings
     {
         public int particleCount { get; set; }
@@ -65,6 +72,8 @@ namespace Fluid_Sim_0._5
         public float refreshRate { get; set; }
         public int resolution { get; set; }
     }
+
+    
 
     public static class GraphicsPresets
     {
