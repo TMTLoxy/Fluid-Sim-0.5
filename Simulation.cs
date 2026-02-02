@@ -102,6 +102,7 @@ namespace Fluid_Sim_0._5
         private float dt;
         #endregion
         #region Particles
+        private int particleCount;
         private float particleMass;
 
         private Particle[] particles;
@@ -142,25 +143,44 @@ namespace Fluid_Sim_0._5
         {
             this.mainMenu = mainMenu;
             InitializeComponent();
-            this.KeyPreview = true;
-            #region Graphics
+            KeyPreview = true;
+            InitializeDisplay(gSettings);
+            InitializeBuffers();
+            #region Display Settings
+            this.Paint += new PaintEventHandler(displaySimulation);
+            this.SetStyle(
+                ControlStyles.OptimizedDoubleBuffer |
+                ControlStyles.AllPaintingInWmPaint |
+                ControlStyles.UserPaint,
+                true);
+            #endregion
+
+            InitializeSimulationSettings(settings);
+            InitializeParticles(gSettings.particleCount, settings.particleMass);
+            InitializeCellsAndObjects(preview);
+        }
+
+        #region Initialization
+        private void InitializeDisplay(GraphicsSettings settings)
+        {
             displayWidth = this.ClientSize.Width;
             displayHeight = this.ClientSize.Height;
 
-            graphicsRefreshRate = gSettings.refreshRate;
-            GraphicsClock.Interval = (int)(1000 / gSettings.refreshRate);
+            graphicsRefreshRate = settings.refreshRate;
+            GraphicsClock.Interval = (int)(1000 / settings.refreshRate);
 
-            pixelsPerSamplePixel = (int)Math.Pow(2, 4 - gSettings.resolution);
+            pixelsPerSamplePixel = (int)Math.Pow(2, 4 - settings.resolution);
 
-            gSmoothingRad_Cells = gSettings.smoothingRadius / pixelsPerSamplePixel;
+            gSmoothingRad_Cells = settings.smoothingRadius / pixelsPerSamplePixel;
             int kernelRadius = (int)Math.Ceiling(2f * gSmoothingRad_Cells);
             textureWidth = 2 * kernelRadius + 1;
 
             displayBitmap = new Bitmap(displayWidth, displayHeight, PixelFormat.Format32bppArgb);
 
             splatTexture = calculateSplatTexture();
-
-            #region Video Buffers
+        }
+        private void InitializeBuffers()
+        {
             bufferWidth = (int)(displayWidth / pixelsPerSamplePixel);
             bufferHeight = (int)(displayHeight / pixelsPerSamplePixel);
 
@@ -171,62 +191,78 @@ namespace Fluid_Sim_0._5
 
             speedBuffer = new float[bufferHeight * bufferWidth];
             speedWeightBuffer = new float[bufferHeight * bufferWidth];
-            #endregion
-            #region Display Settings
-            this.Paint += new PaintEventHandler(displaySimulation);
-            this.SetStyle(
-                ControlStyles.OptimizedDoubleBuffer |
-                ControlStyles.AllPaintingInWmPaint |
-                ControlStyles.UserPaint,
-                true);
-            #endregion
-            #endregion
-            #region Simulation
-            #region Simulation Settings
-            this.smoothingRadius = settings.smoothingRadius;
+        }
+        private void InitializeSimulationSettings(SimulationSettings settings)
+        {
+            simMode = settings.Mode;
+
+            windSpeed = settings.windSpeed;
+            maxExpectedSpeed = -0.01f * (windSpeed - 250f) * (windSpeed - 250f) + 800f;
+
+            g = settings.gravity;
+            restDensity = settings.restDensity;
+            viscosityMultiplier = settings.viscosityMultiplier;
+
+            SOS = settings.SOS;
+            maxExpectedPressure = SOS * SOS * restDensity * 10;
+
+            smoothingRadius = settings.smoothingRadius;
             sqrSmoothingRad = smoothingRadius * smoothingRadius;
 
             SimulationClock.Interval = (int)((1 / settings.refreshRate) * 1000);
             dt = 1 / settings.refreshRate;
+        }
+        private void InitializeParticles(int particleCount, float particleMass)
+        {
+            this.particleCount = particleCount;
+            particles = new Particle[particleCount];
+            this.particleMass = particleMass;
 
-            viscosityMultiplier = settings.viscosityMultiplier;
+            InitializeParticlePositions();
 
-            simMode = settings.Mode;
+            newVelocities = new Vector2[particleCount];
+            diffusedDensityDiff = new float[particleCount];
+        }
+        private void InitializeParticlePositions()
+        {
+            if (simMode == SimulationMode.WindTunnel)
+            {
+                for (int i = 0; i < particles.Length; i++)
+                {
+                    float x = rng.Next(0, displayWidth);
+                    float y = rng.Next(0, displayHeight);
 
-            diffusedDensityDiff = new float[gSettings.particleCount];
+                    float vx = windSpeed;
+                    float vy = rng.Next(-5, 5);
 
-            windSpeed = settings.windSpeed;
-            maxExpectedSpeed = -0.01f * (windSpeed - 250f) * (windSpeed - 250f) + 800f;
-            #endregion
-            #region Particles
-            particles = new Particle[gSettings.particleCount];
-            particleMass = settings.particleMass;
+                    particles[i] = new Particle(particleMass, new Vector2(x, y), new Vector2(vx, vy));
+                }
+            }
+            else if (simMode == SimulationMode.FreePlay)
+            {
+                for (int i = 0; i < particles.Length; i++)
+                {
+                    float x = rng.Next(displayWidth / 4, (displayWidth * 3) / 4);
+                    float y = rng.Next(0, displayHeight / 4);
 
-            initialiseParticlePositions();
+                    float vx = rng.Next(-5, 5);
+                    float vy = rng.Next(-5, 5);
 
-            newVelocities = new Vector2[gSettings.particleCount];
-
-            #endregion
-            #region Cells & Walls
+                    particles[i] = new Particle(particleMass, new Vector2(x, y), new Vector2(vx, vy));
+                }
+            }
+        }
+        private void InitializeCellsAndObjects(Preview preview)
+        {
             cellWidth = smoothingRadius;
-            cellCount = (this.ClientSize.Width / (int)cellWidth + 1) * (this.ClientSize.Height / (int)cellWidth + 1);
-            cellKeys = new (int pIndex, int cellKey)[gSettings.particleCount];
+            cellCount = (displayWidth / (int)cellWidth + 1) * (displayHeight / (int)cellWidth + 1);
+
+            cellKeys = new (int pIndex, int cellKey)[particleCount];
             startIndexes = new int[cellCount];
 
-            #endregion
-            #region Objects
             addObjects(preview);
-            #endregion
-            #region Constants
-            restDensity = settings.restDensity;
-
-            SOS = settings.SOS;
-            maxExpectedPressure = SOS * SOS * restDensity * 10;
-            
-            g = settings.gravity;
-            #endregion
-            #endregion
         }
+        #endregion
 
 
         #region Simulation Loop
@@ -519,35 +555,6 @@ namespace Fluid_Sim_0._5
                     particles[i].setPos(new Vector2(5, rng.Next(0, displayHeight)));
                     particles[i].setVel(new Vector2(windSpeed, 0));
                     particles[i].unmarkForRecycle();
-                }
-            }
-        }
-        public void initialiseParticlePositions()
-        {
-            if (simMode == SimulationMode.WindTunnel)
-            {
-                for (int i = 0; i < particles.Length; i++)
-                {
-                    float x = rng.Next(0, displayWidth);
-                    float y = rng.Next(0, displayHeight);
-
-                    float vx = windSpeed;
-                    float vy = rng.Next(-5, 5);
-
-                    particles[i] = new Particle(particleMass, new Vector2(x, y), new Vector2(vx, vy));
-                }
-            }
-            else if (simMode == SimulationMode.FreePlay)
-            {
-                for (int i = 0; i < particles.Length; i++)
-                {
-                    float x = rng.Next(displayWidth / 4, (displayWidth * 3) / 4);
-                    float y = rng.Next(0, displayHeight / 4);
-
-                    float vx = rng.Next(-5, 5);
-                    float vy = rng.Next(-5, 5);
-
-                    particles[i] = new Particle(particleMass, new Vector2(x, y), new Vector2(vx, vy));
                 }
             }
         }

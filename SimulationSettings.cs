@@ -11,11 +11,6 @@ namespace Fluid_Sim_0._5
         WindTunnel,
         FreePlay
     }
-    public enum FluidType
-    {
-        Water,
-        Air
-    }
     public class SimulationSettings
     {
         public float particleMass { get; set; }
@@ -51,12 +46,12 @@ namespace Fluid_Sim_0._5
         {
             return new SimulationSettings
             {
-                particleMass = 1.115f,
+                particleMass = 2.25f,
                 gravity = 9.81f,
-                SOS = 15f,
-                restDensity = 0.5f,
+                SOS = 200f,
+                restDensity = 0.005f,
                 viscosityMultiplier = 0.25f,
-                smoothingRadius = 20f,
+                smoothingRadius = 15f,
                 refreshRate = 60f,
                 Mode = SimulationMode.FreePlay
             };
