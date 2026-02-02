@@ -94,25 +94,28 @@ namespace Fluid_Sim_0._5
         private float g;
         private float SOS;
         private float restDensity;
+        private float viscosityMultiplier;
 
         private float smoothingRadius;
         private float sqrSmoothingRad;
 
         private float dt;
-
-        private float viscosityMultiplier;
         #endregion
         #region Particles
-        private Particle[] particles;
-        private Vector2[] newVelocities;
         private float particleMass;
 
+        private Particle[] particles;
+
+        private Vector2[] newVelocities;
         private float[] diffusedDensityDiff;
         #endregion
         #region Cells & Objects
+        private QuickSorter sorter = new QuickSorter();
+
         private float cellWidth;
         private int cellCount;
-        private QuickSorter sorter = new QuickSorter();
+
+        // array for finding surrounding cells
         private (int offsetX, int offsetY)[] cellOffsets = new (int, int)[]
         {
             (-1, -1), (0, -1), (1, -1),
