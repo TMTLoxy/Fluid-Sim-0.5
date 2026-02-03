@@ -286,7 +286,6 @@ namespace Fluid_Sim_0._5
 
 
 
-        // simulation frame
         private void SimulationClock_Tick(object sender, EventArgs e)
         {
             simulationFrameCount++;
@@ -357,7 +356,6 @@ namespace Fluid_Sim_0._5
 
 
 
-        // graphics frame
         private void GraphicsClock_Tick(object sender, EventArgs e)
         {
             computeFields();
@@ -380,18 +378,18 @@ namespace Fluid_Sim_0._5
         #region Kernels
         public float W(float r)
         {
-            float q = r / smoothingRadius;
+            float normalisedDist = r / smoothingRadius;
             float sig = 10f / (7f * pi * sqrSmoothingRad);
             // Debug.WriteLine($"q: {q}");
             // Debug.WriteLine($"sig: {sig}");
 
-            if (q < 1)
+            if (normalisedDist < 1)
             {
-                return sig * (1 - 1.5f * (q * q) + 0.75f * (q * q * q));
+                return sig * (1 - 1.5f * (normalisedDist * normalisedDist) + 0.75f * (normalisedDist * normalisedDist * normalisedDist));
             }
-            else if (q < 2)
+            else if (normalisedDist < 2)
             {
-                return sig * (0.25f * (2 - q) * (2 - q) * (2 - q));
+                return sig * (0.25f * (2 - normalisedDist) * (2 - normalisedDist) * (2 - normalisedDist));
             }
             return 0;
         }
@@ -404,7 +402,7 @@ namespace Fluid_Sim_0._5
 
             if (r == 0) return Vector2.Zero;
 
-            float q = r / smoothingRadius;
+            float normalisedDist = r / smoothingRadius;
             float sig = 10f / (7f * pi * sqrSmoothingRad);
 
             if (r < 0.25f)
@@ -413,14 +411,14 @@ namespace Fluid_Sim_0._5
             }
 
             float grad;
-            if (q < 1)
+            if (normalisedDist < 1)
             {
-                //Debug.WriteLine($"q: {q}");
-                grad = 2.25f * q * q - (3 * q);
+                //Debug.WriteLine($"normalisedDist: {normalisedDist}");
+                grad = 2.25f * normalisedDist * normalisedDist - (3 * normalisedDist);
             }
-            else if (q < 2)
+            else if (normalisedDist < 2)
             {
-                grad = -0.75f * (2 - q) * (2 - q);
+                grad = -0.75f * (2 - normalisedDist) * (2 - normalisedDist);
             }
             else
             {
@@ -436,21 +434,21 @@ namespace Fluid_Sim_0._5
         public float laplacW(Vector2 Rij)
         {
             float r = Rij.Length();
-            float q = r / smoothingRadius;
+            float normalisedDist = r / smoothingRadius;
             float sig = 10f / (7f * pi * sqrSmoothingRad);
 
 
             // Debug.WriteLine($"Laplac r = {r}");
 
-            if (q < 1)
+            if (normalisedDist < 1)
             {
                 //Debug.WriteLine("L, <1");
-                return sig * ((6.75f * q) - 6) / (sqrSmoothingRad);
+                return sig * ((6.75f * normalisedDist) - 6) / (sqrSmoothingRad);
             }
-            else if (q < 2)
+            else if (normalisedDist < 2)
             {
                 //Debug.WriteLine("L, <2");
-                return sig * (1.5f * q - 3) / (sqrSmoothingRad);
+                return sig * (1.5f * normalisedDist - 3) / (sqrSmoothingRad);
             }
             else
             {
@@ -926,14 +924,15 @@ namespace Fluid_Sim_0._5
         #region Bitmap Handling
         public void computeBitmap()
         {
-            displayData = displayBitmap.LockBits(new Rectangle(0, 0, displayWidth, displayHeight),
-                ImageLockMode.WriteOnly,
-                displayBitmap.PixelFormat);
+            displayData = displayBitmap.LockBits(
+                new Rectangle(0, 0, displayWidth, displayHeight),
+                    ImageLockMode.WriteOnly,
+                    displayBitmap.PixelFormat);
+            
             stride = displayData.Stride;
+
             if (pixelBuffer == null || pixelBuffer.Length != bufferHeight * stride)
-            {
                 pixelBuffer = new byte[bufferHeight * stride * pixelsPerSamplePixel];
-            }
 
             displayToPixelBuffer();
             clearBuffers();
@@ -955,10 +954,10 @@ namespace Fluid_Sim_0._5
 
         public float graphicsKernel(float r_Cells)
         {
-            float x = r_Cells / gSmoothingRad_Cells;
-            if (x < 2)
+            float normalisedDist = r_Cells / gSmoothingRad_Cells;
+            if (normalisedDist < 2)
             {
-                return (float)Math.Exp(-x * x);
+                return (float)Math.Exp(-normalisedDist * normalisedDist);
             }
             else return 0;
         }
