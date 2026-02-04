@@ -702,7 +702,7 @@ namespace Fluid_Sim_0._5
                 float laplacian = laplacW(particle.Pos() - nearbyParticles[i].Pos());
                 acceleration += nearbyParticles[i].Mass() * velComponant * laplacian;
             }
-            return -acceleration * viscosityMultiplier;
+            return acceleration * viscosityMultiplier;
         }
         #endregion
 

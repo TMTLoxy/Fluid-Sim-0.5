@@ -11,6 +11,7 @@ using System.Numerics;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+using System.Security.AccessControl;
 using System.Security.Cryptography;
 using System.Security.Policy;
 using System.Text;
@@ -321,7 +322,17 @@ namespace Fluid_Sim_0._5
         }
 
 
+        //
+        public bool objectSelected()
+        {
+            if (currentlyEditing.index > -1) return true;
+            return false;
+        }
+
+
+
         public List<PreviewObject> Objects() => objects;
+        public PreviewObject getCurrentObject() => objects[currentlyEditing.index];
         public Bitmap Bitmap() => display;
         public ID CurrentlyEditing() => currentlyEditing;
         public bool IsDragging() => isDragging;
@@ -375,6 +386,7 @@ namespace Fluid_Sim_0._5
         public ID ID() => id;
         public BoundingBox BoundingBox() => boundingBox;
         public ObjectType Type() => objectType;
+        public float Scale() => scale;
     }
 
     public class PreviewCircle : PreviewObject

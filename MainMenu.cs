@@ -248,7 +248,44 @@ namespace Fluid_Sim_0._5
             Vector2 pos = new Vector2(e.Location.X, e.Location.Y);
             preview.mouseDown(pos);
             pnl_SimulationPreview.Refresh();
+
+            objectTrackBars();
         }
+        public void objectTrackBars()
+        {
+            if (preview.objectSelected())
+            {
+                updatePreviewTrackBars();
+            }
+        }
+        public void updatePreviewTrackBars()
+        {
+            PreviewObject currentObject = preview.getCurrentObject();
+            ObjectType type = currentObject.Type();
+            if (type == ObjectType.Box)
+            {
+                PreviewBox box = (PreviewBox)currentObject;
+                float width = box.Width();
+                float height = box.Height();
+                float scale = box.Scale();
+                appendObjectTrackBarValues(scale, 0, width, height);
+            }
+            else if (type == ObjectType.Circle)
+            {
+                PreviewCircle circle = (PreviewCircle)currentObject;
+                float radius = circle.Radius();
+                float scale = circle.Scale();
+                appendObjectTrackBarValues(scale, radius, 0, 0);
+            }
+        }
+        public void appendObjectTrackBarValues(float scale, float radius, float width, float height)
+        {
+            tkb_ObjectScale.Value = (int)(scale * 100f);
+            tkb_CircleRadius.Value = (int)radius;
+            tkb_BoxWidth.Value = (int)width;
+            tkb_BoxHeight.Value = (int)height;
+        }
+
         private void pnl_SimulationPreview_MouseMove(object sender, MouseEventArgs e)
         {
             if (!preview.IsDragging()) return;
@@ -271,16 +308,19 @@ namespace Fluid_Sim_0._5
         {
             preview.addBox();
             pnl_SimulationPreview.Refresh();
+            objectTrackBars();
         }
         private void btn_AddCircle_Click(object sender, EventArgs e)
         {
             preview.addCircle();
             pnl_SimulationPreview.Refresh();
+            objectTrackBars();
         }
         private void btn_DeleteObject_Click(object sender, EventArgs e)
         {
             preview.deleteObject();
             pnl_SimulationPreview.Refresh();
+            appendObjectTrackBarValues(1, 0, 0, 0);
         }
 
 
@@ -535,8 +575,7 @@ namespace Fluid_Sim_0._5
         private void btn_WindTunnelPreset_Click(object sender, EventArgs e)
         {
             simMode = SimulationMode.WindTunnel;
-            loadSimPreset();
-            updateSettingstxbR();
+            presetClick();
             btn_WindTunnelPreset.BackColor = Color.LightBlue;
             btn_FreePlayPreset.BackColor = Color.White;
         }
@@ -544,26 +583,28 @@ namespace Fluid_Sim_0._5
         private void btn_FreePlayPreset_Click(object sender, EventArgs e)
         {
             simMode = SimulationMode.FreePlay;
-            loadSimPreset();
-            updateSettingstxbR();
+            presetClick();
             btn_FreePlayPreset.BackColor = Color.LightBlue;
             btn_WindTunnelPreset.BackColor = Color.White;
         }
 
+        public void presetClick()
+        {
+            loadSimPreset();
+            updateSettingstxbR();
+            lockSettingstxbR();
+        }
 
 
         private void loadSimPreset()
         {
-            if (simMode == SimulationMode.FreePlay)
-            {
+            if (simMode == SimulationMode.FreePlay) 
                 settings = SimulationPresets.FreePlay();
-                setTrackBars();
-            }
-            else if (simMode == SimulationMode.WindTunnel)
-            {
+
+            else if (simMode == SimulationMode.WindTunnel) 
                 settings = SimulationPresets.WindTunnel();
-                setTrackBars();
-            }
+
+            setTrackBars();
             disableManualSettings();
         }
 
@@ -595,6 +636,7 @@ namespace Fluid_Sim_0._5
             unlockSettingsTrackbars();
             unlockAutoMass();
             unlockSimModeSelection();
+            unlockSettingstxbR();
         }
         public void disableManualSettings()
         {
@@ -650,15 +692,6 @@ namespace Fluid_Sim_0._5
             tkb_SmoothingRadius.BackColor = SystemColors.Menu;
             tkb_SimRefreshRate.BackColor = SystemColors.Menu;
             #endregion
-            #region txbR
-            txbR_ParticleMass.BackColor = Color.White;
-            txbR_Gravity.BackColor = Color.White;
-            txbR_SOS.BackColor = Color.White;
-            txbR_RestDensity.BackColor = Color.White;
-            txbR_ViscosityMultiplier.BackColor = Color.White;
-            txbR_SmoothingRadius.BackColor = Color.White;
-            txbR_SimRefreshRate.BackColor = Color.White;
-            #endregion
 
             btn_WindTunnelPreset.BackColor = Color.White;
             btn_FreePlayPreset.BackColor = Color.White;
@@ -666,7 +699,6 @@ namespace Fluid_Sim_0._5
 
         public void graySettings()
         {
-            #region txb
             txb_ParticleMass.ForeColor = SystemColors.WindowFrame;
             txb_Gravity.ForeColor = SystemColors.WindowFrame;
             txb_SOS.ForeColor = SystemColors.WindowFrame;
@@ -674,16 +706,6 @@ namespace Fluid_Sim_0._5
             txb_ViscosityMultiplier.ForeColor = SystemColors.WindowFrame;
             txb_SmoothingRadius.ForeColor = SystemColors.WindowFrame;
             txb_SimRefreshRate.ForeColor = SystemColors.WindowFrame;
-            #endregion
-            #region txbR
-            txbR_ParticleMass.BackColor = SystemColors.ScrollBar;
-            txbR_Gravity.BackColor = SystemColors.ScrollBar;
-            txbR_SOS.BackColor = SystemColors.ScrollBar;
-            txbR_RestDensity.BackColor = SystemColors.ScrollBar;
-            txbR_ViscosityMultiplier.BackColor = SystemColors.ScrollBar;
-            txbR_SmoothingRadius.BackColor = SystemColors.ScrollBar;
-            txbR_SimRefreshRate.BackColor = SystemColors.ScrollBar;
-            #endregion
         }
 
 
@@ -735,6 +757,28 @@ namespace Fluid_Sim_0._5
             cb_AutoParticleMass.ForeColor = SystemColors.WindowText;
         }
 
+
+        public void lockSettingstxbR()
+        {
+            txbR_ParticleMass.Enabled = false;
+            txbR_Gravity.Enabled = false;
+            txbR_SOS.Enabled = false;
+            txbR_RestDensity.Enabled = false;
+            txbR_ViscosityMultiplier.Enabled = false;
+            txbR_SmoothingRadius.Enabled = false;
+            txbR_SimRefreshRate.Enabled = false;
+        }
+        public void unlockSettingstxbR()
+        {
+            txbR_ParticleMass.Enabled = true;
+            txbR_Gravity.Enabled = true;
+            txbR_SOS.Enabled = true;
+            txbR_RestDensity.Enabled = true;
+            txbR_ViscosityMultiplier.Enabled = true;
+            txbR_SmoothingRadius.Enabled = true;
+            txbR_SimRefreshRate.Enabled = true;
+        }
+
         #endregion
 
         #endregion
@@ -742,48 +786,52 @@ namespace Fluid_Sim_0._5
 
         private void btn_LowGraphics_Click(object sender, EventArgs e)
         {
-            loadGraphicsPreset(1);
-            updateGraphicstxbR();
+            graphicsPreset(1);
             btn_LowGraphics.BackColor = Color.LightBlue;
             btn_MediumGraphics.BackColor = Color.White;
             btn_HighGraphics.BackColor = Color.White;
         }
         private void btn_MediumGraphics_Click(object sender, EventArgs e)
         {
-            loadGraphicsPreset(2);
-            updateGraphicstxbR();
+            graphicsPreset(2);
             btn_LowGraphics.BackColor = Color.White;
             btn_MediumGraphics.BackColor = Color.LightBlue;
             btn_HighGraphics.BackColor = Color.White;
         }
         private void btn_HighGraphics_Click(object sender, EventArgs e)
         {
-            loadGraphicsPreset(3);
-            updateGraphicstxbR();
+            graphicsPreset(3);
             btn_LowGraphics.BackColor = Color.White;
             btn_MediumGraphics.BackColor = Color.White;
             btn_HighGraphics.BackColor = Color.LightBlue;
         }
-
-
-
-        public void loadGraphicsPreset(int level)
+        public void graphicsPreset(int preset)
         {
-            if (level == 3)
+            btn_CustomGraphics.BackColor = Color.White;
+            loadGraphicsPreset(preset);
+            updateGraphicstxbR();
+        }
+
+
+
+        public void loadGraphicsPreset(int preset)
+        {
+            if (preset == 3)
             {
                 gSettings = GraphicsPresets.high();
             }
-            else if (level == 2)
+            else if (preset == 2)
             {
                 gSettings = GraphicsPresets.medium();
             }
-            else if (level == 1)
+            else if (preset == 1)
             {
                 gSettings = GraphicsPresets.low();
             }
             updateGraphicstxbR();
             disableManualGraphicsSettings();
             setGraphicsTrackbars();
+            lockGraphicstxbR();
         }
 
         public void setGraphicsTrackbars()
@@ -791,6 +839,19 @@ namespace Fluid_Sim_0._5
             tkb_GraphicsSmoothingRadius.Value = (int)(gSettings.smoothingRadius * graphicsSmoothingRadiusScale);
             tkb_GraphicsRefreshRate.Value = (int)(gSettings.refreshRate * graphicsRefreshRateScale);
             tkb_GraphicsResolution.Value = gSettings.resolution;
+        }
+
+        public void lockGraphicstxbR()
+        {
+            txbR_GraphicsSmoothingRadius.Enabled = false;
+            txbR_GraphicsRefreshRate.Enabled = false;
+            txbR_GraphicsResolution.Enabled = false;
+        }
+        public void unlockGraphicstxbR()
+        {
+            txbR_GraphicsSmoothingRadius.Enabled = true;
+            txbR_GraphicsRefreshRate.Enabled = true;
+            txbR_GraphicsResolution.Enabled = true;
         }
 
 
@@ -804,18 +865,10 @@ namespace Fluid_Sim_0._5
         }
         public void grayGraphicsSettings()
         {
-            #region txb
             txb_GraphicsSmoothingRadius.ForeColor = SystemColors.WindowFrame;
             txb_GraphicsRefreshRate.ForeColor = SystemColors.WindowFrame;
             txb_GraphicsResolution.ForeColor = SystemColors.WindowFrame;
             txb_ParticleCount.ForeColor = SystemColors.WindowFrame;
-            #endregion
-            #region txbR
-            txbR_GraphicsSmoothingRadius.BackColor = SystemColors.ScrollBar;
-            txbR_GraphicsRefreshRate.BackColor = SystemColors.ScrollBar;
-            txbR_GraphicsResolution.BackColor = SystemColors.ScrollBar;
-            txbR_ParticleCount.BackColor = SystemColors.ScrollBar;
-            #endregion
         }
         public void lockGraphicsTrackbars()
         {
@@ -830,7 +883,12 @@ namespace Fluid_Sim_0._5
         {
             whiteGraphicsSettings();
             unlockGraphicsTrackbars();
+            unlockGraphicstxbR();
             txbR_ParticleCount.Enabled = true;
+            btn_CustomGraphics.BackColor = Color.LightBlue;
+            btn_LowGraphics.BackColor = Color.White;
+            btn_MediumGraphics.BackColor = Color.White;
+            btn_HighGraphics.BackColor = Color.White;
         }
         public void unlockGraphicsTrackbars()
         {
