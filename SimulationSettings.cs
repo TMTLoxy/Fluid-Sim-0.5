@@ -12,6 +12,14 @@ namespace Fluid_Sim_0._5
         FreePlay
     }
 
+    public enum StartingPosition
+    {
+        Random,
+        Left,
+        Top,
+        Square
+    }
+
 
     public class SimulationSettings
     {
@@ -26,6 +34,7 @@ namespace Fluid_Sim_0._5
         public float windSpeed { get; set; }
 
         public SimulationMode Mode { get; set; }
+        public StartingPosition StartingPosition { get; set; }
     }
     
 
@@ -43,7 +52,8 @@ namespace Fluid_Sim_0._5
                 viscosityMultiplier = 0.25f,
                 smoothingRadius = 15f,
                 refreshRate = 60f,
-                Mode = SimulationMode.WindTunnel
+                Mode = SimulationMode.WindTunnel,
+                StartingPosition = StartingPosition.Random
             };
         }
 
@@ -59,7 +69,8 @@ namespace Fluid_Sim_0._5
                 viscosityMultiplier = 0.25f,
                 smoothingRadius = 15f,
                 refreshRate = 60f,
-                Mode = SimulationMode.FreePlay
+                Mode = SimulationMode.FreePlay,
+                StartingPosition = StartingPosition.Square
             };
         }
     }

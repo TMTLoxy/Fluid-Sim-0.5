@@ -72,7 +72,7 @@ namespace Fluid_Sim_0._5
         private float speedWeightThreshold = 0.5f;
 
         // background colour of display (used for pressure and velocity)
-        private byte bgR = 0, bgG = 120, bgB = 255;
+        private byte bgR = 255, bgG = 0, bgB = 0;
 
         // bitmap parameters: pixelBuffer, bitmap and stride
         private byte[] pixelBuffer;
@@ -111,10 +111,17 @@ namespace Fluid_Sim_0._5
         private float sqrSmoothingRad;
 
         private float dt;
+
+
+        private bool clicking = false;
+        private Vector2 mousePos;
+        private float mouseInteractionRadius = 40;
         #endregion
 
 
         #region Particles
+        private StartingPosition startingPos;
+
         private int particleCount;
         private float particleMass;
 
@@ -215,6 +222,7 @@ namespace Fluid_Sim_0._5
         private void InitializeSimulationSettings(SimulationSettings settings)
         {
             simMode = settings.Mode;
+            startingPos = settings.StartingPosition;
 
             windSpeed = settings.windSpeed;
             maxExpectedSpeed = -0.01f * (windSpeed - 250f) * (windSpeed - 250f) + 800f;
@@ -245,7 +253,7 @@ namespace Fluid_Sim_0._5
         }
         private void InitializeParticlePositions()
         {
-            if (simMode == SimulationMode.WindTunnel)
+            if (startingPos == StartingPosition.Random)
             {
                 for (int i = 0; i < particles.Length; i++)
                 {
@@ -257,20 +265,51 @@ namespace Fluid_Sim_0._5
 
                     particles[i] = new Particle(particleMass, new Vector2(x, y), new Vector2(vx, vy));
                 }
+                return;
             }
-            else if (simMode == SimulationMode.FreePlay)
+
+            if (startingPos == StartingPosition.Left)
             {
                 for (int i = 0; i < particles.Length; i++)
                 {
-                    float x = rng.Next(displayWidth / 4, (displayWidth * 3) / 4);
-                    float y = rng.Next(0, displayHeight / 4);
+                    (Vector2 pos, Vector2 vel) = startingPosition(0, displayWidth / 4, 0, displayHeight);
+                    particles[i] = new Particle(particleMass, pos, vel);
+                }
+                return;
+            }
 
-                    float vx = rng.Next(-5, 5);
-                    float vy = rng.Next(-5, 5);
+            if (startingPos == StartingPosition.Top)
+            {
+                for (int i = 0; i < particles.Length; i++)
+                {
+                    (Vector2 pos, Vector2 vel) = startingPosition(0, displayWidth, 0, displayHeight / 5);
+                    particles[i] = new Particle(particleMass, pos, vel);
+                }
+                return;
+            }
 
-                    particles[i] = new Particle(particleMass, new Vector2(x, y), new Vector2(vx, vy));
+            if (startingPos == StartingPosition.Square)
+            {
+                for (int i = 0; i < particles.Length; i++)
+                {
+                    (Vector2 pos, Vector2 vel) = startingPosition(
+                        (int)(displayWidth * 0.4f), (int)(displayWidth * 0.6f),
+                        (int)(displayHeight * 0.2f), (int)(displayHeight * 0.4f));
+                    particles[i] = new Particle(particleMass, pos, vel);
                 }
             }
+        }
+        private (Vector2 pos, Vector2 vel) startingPosition(int minX, int maxX, int minY, int maxY)
+        {
+            float x = rng.Next(minX, maxX);
+            float y = rng.Next(minY, maxY);
+            Vector2 pos = new Vector2(x, y);
+
+            float vx = rng.Next(-5, 5);
+            float vy = rng.Next(-5, 5);
+            Vector2 vel = new Vector2(vx, vy);
+
+            return (pos, vel);
         }
         private void InitializeCellsAndObjects(Preview preview)
         {
@@ -345,6 +384,7 @@ namespace Fluid_Sim_0._5
                 
                 wallCollisionCorrection(particles[i]);
                 SDFObjectCollisionCorrection(particles[i]);
+                if (simMode == SimulationMode.FreePlay) mouseInteraction(particles[i]);
 
                 particles[i].calculateNewPos(dt);
             });
@@ -460,6 +500,34 @@ namespace Fluid_Sim_0._5
 
 
         #region Particle Handling
+
+        public void mouseInteraction(Particle particle)
+        {
+            if (clicking)
+            {
+                Vector2 toMouse = particle.Pos() - mousePos;
+                float sqrDist = toMouse.X * toMouse.X + toMouse.Y * toMouse.Y;
+                if (sqrDist < mouseInteractionRadius * mouseInteractionRadius)
+                {
+                    float dist = (float)Math.Sqrt(sqrDist);
+                    Vector2 n = Vector2.Normalize(toMouse);
+                    Vector2 correction = n * (mouseInteractionRadius - dist);
+                    particle.appendPos(correction);
+
+                    Vector2 vel = particle.Vel();
+                    float vn = Vector2.Dot(vel, n);
+
+                    if (vn < 0) 
+                    {
+                        vel -= 2f * vn * n;
+                    }
+                    vel += n * 100f;
+
+                    particle.setVel(vel);
+                }
+            }
+        }
+
         public List<Particle> getNeighbours(Vector2 samplePoint)
         {
             List<Particle> nearbyParticles = new List<Particle>();
@@ -1365,8 +1433,42 @@ namespace Fluid_Sim_0._5
                 e.Handled = true;
             }
         }
+
+
+
         #endregion
 
+        #region Mouse Interactions
+
+        private void Simulation_MouseDown(object sender, MouseEventArgs e)
+        {
+            // add interaction at mouse pos
+            if (e.Button == MouseButtons.Left)
+            {
+                clicking = true;
+                mousePos = new Vector2(e.Location.X, e.Location.Y);
+            }
+        }
+
+        private void Simulation_MouseUp(object sender, MouseEventArgs e)
+        {
+            // remove interaction at mouse pos
+            if (e.Button == MouseButtons.Left)
+            {
+                clicking = false;
+            }
+        }
+
+        private void Simulation_MouseMove(object sender, MouseEventArgs e)
+        {
+            // if mouse down, move interaction to new mouse pos
+            if (clicking)
+            {
+                mousePos = new Vector2(e.Location.X, e.Location.Y);
+            }
+        }
+
+        #endregion
 
 
         #region Debug
@@ -1396,6 +1498,11 @@ namespace Fluid_Sim_0._5
             {
                 Debug.WriteLine($"Particle Index: {cellKeys[i].pIndex}, Cell Key: {cellKeys[i].cellKey}");
             }
+        }
+
+        private void Simulation_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            mainMenu.Show();
         }
 
 

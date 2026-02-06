@@ -164,7 +164,11 @@
             this.Controls.Add(this.PauseSim_btn);
             this.Name = "Simulation";
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
+            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.Simulation_FormClosing);
             this.KeyDown += new System.Windows.Forms.KeyEventHandler(this.Simulation_KeyDown);
+            this.MouseDown += new System.Windows.Forms.MouseEventHandler(this.Simulation_MouseDown);
+            this.MouseMove += new System.Windows.Forms.MouseEventHandler(this.Simulation_MouseMove);
+            this.MouseUp += new System.Windows.Forms.MouseEventHandler(this.Simulation_MouseUp);
             this.ResumeLayout(false);
             this.PerformLayout();
 
