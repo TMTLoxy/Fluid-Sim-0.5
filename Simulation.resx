@@ -148,7 +148,7 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;PauseSim_btn.ZOrder" xml:space="preserve">
-    <value>12</value>
+    <value>13</value>
   </data>
   <metadata name="EndSim_btn.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
@@ -178,7 +178,7 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;EndSim_btn.ZOrder" xml:space="preserve">
-    <value>11</value>
+    <value>12</value>
   </data>
   <metadata name="SimulationClock.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>17, 17</value>
@@ -211,7 +211,7 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;txb_FrameCount.ZOrder" xml:space="preserve">
-    <value>10</value>
+    <value>11</value>
   </data>
   <metadata name="txbD_SimulationFrameCount.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
@@ -235,7 +235,7 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;txbD_SimulationFrameCount.ZOrder" xml:space="preserve">
-    <value>9</value>
+    <value>10</value>
   </data>
   <metadata name="txb_SimulationFrameCount.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
@@ -262,7 +262,7 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;txb_SimulationFrameCount.ZOrder" xml:space="preserve">
-    <value>8</value>
+    <value>9</value>
   </data>
   <metadata name="txb_GraphicsFrameCount.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
@@ -289,7 +289,7 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;txb_GraphicsFrameCount.ZOrder" xml:space="preserve">
-    <value>7</value>
+    <value>8</value>
   </data>
   <metadata name="txbD_GraphicsFrameCount.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
@@ -313,7 +313,7 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;txbD_GraphicsFrameCount.ZOrder" xml:space="preserve">
-    <value>6</value>
+    <value>7</value>
   </data>
   <metadata name="cb_showParticles.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
@@ -343,7 +343,7 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;cb_showParticles.ZOrder" xml:space="preserve">
-    <value>5</value>
+    <value>6</value>
   </data>
   <metadata name="cb_showInfluence.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
@@ -373,7 +373,7 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;cb_showInfluence.ZOrder" xml:space="preserve">
-    <value>4</value>
+    <value>5</value>
   </data>
   <metadata name="cb_showObjects.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
@@ -403,7 +403,7 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;cb_showObjects.ZOrder" xml:space="preserve">
-    <value>3</value>
+    <value>4</value>
   </data>
   <metadata name="rb_DisplayDensity.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
@@ -433,7 +433,7 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;rb_DisplayDensity.ZOrder" xml:space="preserve">
-    <value>2</value>
+    <value>3</value>
   </data>
   <metadata name="rb_DisplayPressure.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
@@ -463,7 +463,7 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;rb_DisplayPressure.ZOrder" xml:space="preserve">
-    <value>1</value>
+    <value>2</value>
   </data>
   <metadata name="rb_DisplaySpeed.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
@@ -493,6 +493,210 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;rb_DisplaySpeed.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="cb_SamplerEnabled.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="cb_SamplerEnabled.Location" type="System.Drawing.Point, System.Drawing">
+    <value>8, 119</value>
+  </data>
+  <data name="cb_SamplerEnabled.Size" type="System.Drawing.Size, System.Drawing">
+    <value>157, 24</value>
+  </data>
+  <data name="cb_SamplerEnabled.TabIndex" type="System.Int32, mscorlib">
+    <value>19</value>
+  </data>
+  <data name="cb_SamplerEnabled.Text" xml:space="preserve">
+    <value>Sampler Enabled</value>
+  </data>
+  <data name="&gt;&gt;cb_SamplerEnabled.Name" xml:space="preserve">
+    <value>cb_SamplerEnabled</value>
+  </data>
+  <data name="&gt;&gt;cb_SamplerEnabled.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;cb_SamplerEnabled.Parent" xml:space="preserve">
+    <value>gb_Sampler</value>
+  </data>
+  <data name="&gt;&gt;cb_SamplerEnabled.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="txb_SpeedSampler.Location" type="System.Drawing.Point, System.Drawing">
+    <value>102, 87</value>
+  </data>
+  <data name="txb_SpeedSampler.Size" type="System.Drawing.Size, System.Drawing">
+    <value>100, 26</value>
+  </data>
+  <data name="txb_SpeedSampler.TabIndex" type="System.Int32, mscorlib">
+    <value>18</value>
+  </data>
+  <data name="&gt;&gt;txb_SpeedSampler.Name" xml:space="preserve">
+    <value>txb_SpeedSampler</value>
+  </data>
+  <data name="&gt;&gt;txb_SpeedSampler.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;txb_SpeedSampler.Parent" xml:space="preserve">
+    <value>gb_Sampler</value>
+  </data>
+  <data name="&gt;&gt;txb_SpeedSampler.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="txb_PressureSampler.Location" type="System.Drawing.Point, System.Drawing">
+    <value>102, 55</value>
+  </data>
+  <data name="txb_PressureSampler.Size" type="System.Drawing.Size, System.Drawing">
+    <value>100, 26</value>
+  </data>
+  <data name="txb_PressureSampler.TabIndex" type="System.Int32, mscorlib">
+    <value>18</value>
+  </data>
+  <data name="&gt;&gt;txb_PressureSampler.Name" xml:space="preserve">
+    <value>txb_PressureSampler</value>
+  </data>
+  <data name="&gt;&gt;txb_PressureSampler.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;txb_PressureSampler.Parent" xml:space="preserve">
+    <value>gb_Sampler</value>
+  </data>
+  <data name="&gt;&gt;txb_PressureSampler.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="txb_DensitySampler.Location" type="System.Drawing.Point, System.Drawing">
+    <value>102, 23</value>
+  </data>
+  <data name="txb_DensitySampler.Size" type="System.Drawing.Size, System.Drawing">
+    <value>100, 26</value>
+  </data>
+  <data name="txb_DensitySampler.TabIndex" type="System.Int32, mscorlib">
+    <value>17</value>
+  </data>
+  <data name="&gt;&gt;txb_DensitySampler.Name" xml:space="preserve">
+    <value>txb_DensitySampler</value>
+  </data>
+  <data name="&gt;&gt;txb_DensitySampler.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;txb_DensitySampler.Parent" xml:space="preserve">
+    <value>gb_Sampler</value>
+  </data>
+  <data name="&gt;&gt;txb_DensitySampler.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="rb_SpeedSampler.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="rb_SpeedSampler.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="rb_SpeedSampler.Location" type="System.Drawing.Point, System.Drawing">
+    <value>8, 85</value>
+  </data>
+  <data name="rb_SpeedSampler.Size" type="System.Drawing.Size, System.Drawing">
+    <value>81, 24</value>
+  </data>
+  <data name="rb_SpeedSampler.TabIndex" type="System.Int32, mscorlib">
+    <value>16</value>
+  </data>
+  <data name="rb_SpeedSampler.Text" xml:space="preserve">
+    <value>Speed</value>
+  </data>
+  <data name="&gt;&gt;rb_SpeedSampler.Name" xml:space="preserve">
+    <value>rb_SpeedSampler</value>
+  </data>
+  <data name="&gt;&gt;rb_SpeedSampler.Type" xml:space="preserve">
+    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;rb_SpeedSampler.Parent" xml:space="preserve">
+    <value>gb_Sampler</value>
+  </data>
+  <data name="&gt;&gt;rb_SpeedSampler.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="rb_DensitySampler.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="rb_DensitySampler.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="rb_DensitySampler.Location" type="System.Drawing.Point, System.Drawing">
+    <value>6, 25</value>
+  </data>
+  <data name="rb_DensitySampler.Size" type="System.Drawing.Size, System.Drawing">
+    <value>87, 24</value>
+  </data>
+  <data name="rb_DensitySampler.TabIndex" type="System.Int32, mscorlib">
+    <value>14</value>
+  </data>
+  <data name="rb_DensitySampler.Text" xml:space="preserve">
+    <value>Density</value>
+  </data>
+  <data name="&gt;&gt;rb_DensitySampler.Name" xml:space="preserve">
+    <value>rb_DensitySampler</value>
+  </data>
+  <data name="&gt;&gt;rb_DensitySampler.Type" xml:space="preserve">
+    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;rb_DensitySampler.Parent" xml:space="preserve">
+    <value>gb_Sampler</value>
+  </data>
+  <data name="&gt;&gt;rb_DensitySampler.ZOrder" xml:space="preserve">
+    <value>5</value>
+  </data>
+  <data name="rb_PressureSampler.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="rb_PressureSampler.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="rb_PressureSampler.Location" type="System.Drawing.Point, System.Drawing">
+    <value>8, 55</value>
+  </data>
+  <data name="rb_PressureSampler.Size" type="System.Drawing.Size, System.Drawing">
+    <value>97, 24</value>
+  </data>
+  <data name="rb_PressureSampler.TabIndex" type="System.Int32, mscorlib">
+    <value>15</value>
+  </data>
+  <data name="rb_PressureSampler.Text" xml:space="preserve">
+    <value>Pressure</value>
+  </data>
+  <data name="&gt;&gt;rb_PressureSampler.Name" xml:space="preserve">
+    <value>rb_PressureSampler</value>
+  </data>
+  <data name="&gt;&gt;rb_PressureSampler.Type" xml:space="preserve">
+    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;rb_PressureSampler.Parent" xml:space="preserve">
+    <value>gb_Sampler</value>
+  </data>
+  <data name="&gt;&gt;rb_PressureSampler.ZOrder" xml:space="preserve">
+    <value>6</value>
+  </data>
+  <data name="gb_Sampler.Location" type="System.Drawing.Point, System.Drawing">
+    <value>1566, 781</value>
+  </data>
+  <data name="gb_Sampler.Size" type="System.Drawing.Size, System.Drawing">
+    <value>200, 151</value>
+  </data>
+  <data name="gb_Sampler.TabIndex" type="System.Int32, mscorlib">
+    <value>13</value>
+  </data>
+  <data name="gb_Sampler.Text" xml:space="preserve">
+    <value>Sampler</value>
+  </data>
+  <data name="&gt;&gt;gb_Sampler.Name" xml:space="preserve">
+    <value>gb_Sampler</value>
+  </data>
+  <data name="&gt;&gt;gb_Sampler.Type" xml:space="preserve">
+    <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;gb_Sampler.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;gb_Sampler.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
   <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">

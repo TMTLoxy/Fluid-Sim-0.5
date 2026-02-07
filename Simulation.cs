@@ -116,6 +116,10 @@ namespace Fluid_Sim_0._5
         private bool clicking = false;
         private Vector2 mousePos;
         private float mouseInteractionRadius = 40;
+
+        private bool sampling = false;
+        private Vector2 samplerPos;
+        private int sampleType = 0; // 0 - density, 1 - pressure, 2 - speed
         #endregion
 
 
@@ -211,13 +215,15 @@ namespace Fluid_Sim_0._5
             bufferWidth = (int)(displayWidth / pixelsPerSamplePixel);
             bufferHeight = (int)(displayHeight / pixelsPerSamplePixel);
 
-            densityBuffer = new float[bufferHeight * bufferWidth];
+            int bufferLength = bufferWidth * bufferHeight;
 
-            pressureBuffer = new float[bufferHeight * bufferWidth];
-            pressureWeightBuffer = new float[bufferHeight * bufferWidth];
+            densityBuffer = new float[bufferLength];
 
-            speedBuffer = new float[bufferHeight * bufferWidth];
-            speedWeightBuffer = new float[bufferHeight * bufferWidth];
+            pressureBuffer = new float[bufferLength];
+            pressureWeightBuffer = new float[bufferLength];
+
+            speedBuffer = new float[bufferLength];
+            speedWeightBuffer = new float[bufferLength];
         }
         private void InitializeSimulationSettings(SimulationSettings settings)
         {
@@ -384,7 +390,7 @@ namespace Fluid_Sim_0._5
                 
                 wallCollisionCorrection(particles[i]);
                 SDFObjectCollisionCorrection(particles[i]);
-                if (simMode == SimulationMode.FreePlay) mouseInteraction(particles[i]);
+                mouseInteraction(particles[i]);
 
                 particles[i].calculateNewPos(dt);
             });
@@ -401,6 +407,8 @@ namespace Fluid_Sim_0._5
             computeFields();
 
             computeBitmap();
+
+            sampler();
 
             #region GUI
             graphicsFrameCount++;
@@ -1314,8 +1322,18 @@ namespace Fluid_Sim_0._5
 
             drawObjects(sender, e);
             drawParticlesAndInfluence(sender, e);
+
+            drawSampler(sender, e);
         }
 
+
+        public void drawSampler(object sender, PaintEventArgs e)
+        {
+            if (sampling)
+            {
+                e.Graphics.DrawEllipse(Pens.Red, samplerPos.X - 5, samplerPos.Y - 5, 10, 10);
+            }
+        }
 
 
         public void drawObjects(object sender, PaintEventArgs e)
@@ -1442,13 +1460,19 @@ namespace Fluid_Sim_0._5
 
         private void Simulation_MouseDown(object sender, MouseEventArgs e)
         {
-            // add interaction at mouse pos
             if (e.Button == MouseButtons.Left)
             {
                 clicking = true;
                 mousePos = new Vector2(e.Location.X, e.Location.Y);
             }
+            else if (e.Button == MouseButtons.Right)
+            {
+                sampling = true;
+                cb_SamplerEnabled.Checked = true;
+                updateSamplerPos(e.Location.X, e.Location.Y);
+            }
         }
+
 
         private void Simulation_MouseUp(object sender, MouseEventArgs e)
         {
@@ -1470,6 +1494,91 @@ namespace Fluid_Sim_0._5
 
         #endregion
 
+        #region Sampler
+
+        public void sampler()
+        {
+            if (sampling == true)
+            {
+                float sample = getDisplayValue();
+
+                // scale density so number looks decent
+                if (sampleType < 1) sample *= 100000;
+
+                displaySample(sample);
+            }
+        }
+
+
+        public float getDisplayValue()
+        {
+            List<Particle> neighbours = getNeighbours(samplerPos);
+            float value = 0;
+            for (int i = 0; i < neighbours.Count; i++)
+            {
+                Particle particle = neighbours[i];
+                float dist = Vector2.Distance(particle.Pos(), samplerPos);
+                float influence = W(dist);
+                if (sampleType < 1) value += particle.Density() * influence;
+                else if (sampleType < 2) value += particle.Pressure() * influence;
+                else if (sampleType < 3) value += particle.Speed() * influence;
+            }
+            return value;
+        }
+
+        public void displaySample(float sample)
+        {
+            string sampleString = sample.ToString();
+            if (sampleType < 1) txb_DensitySampler.Text = sampleString;
+            else if (sampleType < 2) txb_PressureSampler.Text = sampleString;
+            else if (sampleType < 3) txb_SpeedSampler.Text = sampleString;
+        }
+
+
+        public void updateSamplerPos(float x, float y)
+        {
+            samplerPos = new Vector2(x, y);
+        }
+
+
+        private void rb_DensitySampler_CheckedChanged(object sender, EventArgs e)
+        {
+            if (rb_DensitySampler.Checked) sampleType = 0;
+            clearSampleReadings();
+        }
+
+        private void rb_PressureSampler_CheckedChanged(object sender, EventArgs e)
+        {
+            if (rb_PressureSampler.Checked) sampleType = 1;
+            clearSampleReadings();
+        }
+
+        private void rb_SpeedSampler_CheckedChanged(object sender, EventArgs e)
+        {
+            if (rb_SpeedSampler.Checked) sampleType = 2;
+            clearSampleReadings();
+        }
+
+
+        public void clearSampleReadings()
+        {
+            txb_DensitySampler.Text = "";
+            txb_PressureSampler.Text = "";
+            txb_SpeedSampler.Text = "";
+        }
+
+
+        private void cb_SamplerEnabled_CheckedChanged(object sender, EventArgs e)
+        {
+            if (cb_SamplerEnabled.Checked) sampling = true;
+            else
+            {
+                clearSampleReadings();
+                sampling = false;
+            }
+        }
+
+        #endregion
 
         #region Debug
         // WARNING - a Debug.WriteLine used inside a parallel loop causes MASSIVE performance drops
@@ -1504,7 +1613,6 @@ namespace Fluid_Sim_0._5
         {
             mainMenu.Show();
         }
-
 
         public void densityPressureCheck(int pIndex)
         {

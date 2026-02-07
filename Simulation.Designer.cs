@@ -45,6 +45,15 @@
             this.rb_DisplayDensity = new System.Windows.Forms.RadioButton();
             this.rb_DisplayPressure = new System.Windows.Forms.RadioButton();
             this.rb_DisplaySpeed = new System.Windows.Forms.RadioButton();
+            this.gb_Sampler = new System.Windows.Forms.GroupBox();
+            this.txb_SpeedSampler = new System.Windows.Forms.TextBox();
+            this.txb_PressureSampler = new System.Windows.Forms.TextBox();
+            this.txb_DensitySampler = new System.Windows.Forms.TextBox();
+            this.rb_SpeedSampler = new System.Windows.Forms.RadioButton();
+            this.rb_DensitySampler = new System.Windows.Forms.RadioButton();
+            this.rb_PressureSampler = new System.Windows.Forms.RadioButton();
+            this.cb_SamplerEnabled = new System.Windows.Forms.CheckBox();
+            this.gb_Sampler.SuspendLayout();
             this.SuspendLayout();
             // 
             // PauseSim_btn
@@ -145,10 +154,72 @@
             this.rb_DisplaySpeed.UseVisualStyleBackColor = true;
             this.rb_DisplaySpeed.CheckedChanged += new System.EventHandler(this.rb_DisplaySpeed_CheckedChanged);
             // 
+            // gb_Sampler
+            // 
+            this.gb_Sampler.Controls.Add(this.cb_SamplerEnabled);
+            this.gb_Sampler.Controls.Add(this.txb_SpeedSampler);
+            this.gb_Sampler.Controls.Add(this.txb_PressureSampler);
+            this.gb_Sampler.Controls.Add(this.txb_DensitySampler);
+            this.gb_Sampler.Controls.Add(this.rb_SpeedSampler);
+            this.gb_Sampler.Controls.Add(this.rb_DensitySampler);
+            this.gb_Sampler.Controls.Add(this.rb_PressureSampler);
+            resources.ApplyResources(this.gb_Sampler, "gb_Sampler");
+            this.gb_Sampler.Name = "gb_Sampler";
+            this.gb_Sampler.TabStop = false;
+            // 
+            // txb_SpeedSampler
+            // 
+            this.txb_SpeedSampler.Cursor = System.Windows.Forms.Cursors.Default;
+            resources.ApplyResources(this.txb_SpeedSampler, "txb_SpeedSampler");
+            this.txb_SpeedSampler.Name = "txb_SpeedSampler";
+            // 
+            // txb_PressureSampler
+            // 
+            this.txb_PressureSampler.Cursor = System.Windows.Forms.Cursors.Default;
+            resources.ApplyResources(this.txb_PressureSampler, "txb_PressureSampler");
+            this.txb_PressureSampler.Name = "txb_PressureSampler";
+            // 
+            // txb_DensitySampler
+            // 
+            this.txb_DensitySampler.Cursor = System.Windows.Forms.Cursors.Default;
+            resources.ApplyResources(this.txb_DensitySampler, "txb_DensitySampler");
+            this.txb_DensitySampler.Name = "txb_DensitySampler";
+            // 
+            // rb_SpeedSampler
+            // 
+            resources.ApplyResources(this.rb_SpeedSampler, "rb_SpeedSampler");
+            this.rb_SpeedSampler.Name = "rb_SpeedSampler";
+            this.rb_SpeedSampler.UseVisualStyleBackColor = true;
+            this.rb_SpeedSampler.CheckedChanged += new System.EventHandler(this.rb_SpeedSampler_CheckedChanged);
+            // 
+            // rb_DensitySampler
+            // 
+            resources.ApplyResources(this.rb_DensitySampler, "rb_DensitySampler");
+            this.rb_DensitySampler.Checked = true;
+            this.rb_DensitySampler.Name = "rb_DensitySampler";
+            this.rb_DensitySampler.TabStop = true;
+            this.rb_DensitySampler.UseVisualStyleBackColor = true;
+            this.rb_DensitySampler.CheckedChanged += new System.EventHandler(this.rb_DensitySampler_CheckedChanged);
+            // 
+            // rb_PressureSampler
+            // 
+            resources.ApplyResources(this.rb_PressureSampler, "rb_PressureSampler");
+            this.rb_PressureSampler.Name = "rb_PressureSampler";
+            this.rb_PressureSampler.UseVisualStyleBackColor = true;
+            this.rb_PressureSampler.CheckedChanged += new System.EventHandler(this.rb_PressureSampler_CheckedChanged);
+            // 
+            // cb_SamplerEnabled
+            // 
+            resources.ApplyResources(this.cb_SamplerEnabled, "cb_SamplerEnabled");
+            this.cb_SamplerEnabled.Name = "cb_SamplerEnabled";
+            this.cb_SamplerEnabled.UseVisualStyleBackColor = true;
+            this.cb_SamplerEnabled.CheckedChanged += new System.EventHandler(this.cb_SamplerEnabled_CheckedChanged);
+            // 
             // Simulation
             // 
             resources.ApplyResources(this, "$this");
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+            this.Controls.Add(this.gb_Sampler);
             this.Controls.Add(this.rb_DisplaySpeed);
             this.Controls.Add(this.rb_DisplayPressure);
             this.Controls.Add(this.rb_DisplayDensity);
@@ -169,6 +240,8 @@
             this.MouseDown += new System.Windows.Forms.MouseEventHandler(this.Simulation_MouseDown);
             this.MouseMove += new System.Windows.Forms.MouseEventHandler(this.Simulation_MouseMove);
             this.MouseUp += new System.Windows.Forms.MouseEventHandler(this.Simulation_MouseUp);
+            this.gb_Sampler.ResumeLayout(false);
+            this.gb_Sampler.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -191,5 +264,13 @@
         private System.Windows.Forms.RadioButton rb_DisplayDensity;
         private System.Windows.Forms.RadioButton rb_DisplayPressure;
         private System.Windows.Forms.RadioButton rb_DisplaySpeed;
+        private System.Windows.Forms.GroupBox gb_Sampler;
+        private System.Windows.Forms.TextBox txb_SpeedSampler;
+        private System.Windows.Forms.TextBox txb_PressureSampler;
+        private System.Windows.Forms.TextBox txb_DensitySampler;
+        private System.Windows.Forms.RadioButton rb_SpeedSampler;
+        private System.Windows.Forms.RadioButton rb_DensitySampler;
+        private System.Windows.Forms.RadioButton rb_PressureSampler;
+        private System.Windows.Forms.CheckBox cb_SamplerEnabled;
     }
 }
