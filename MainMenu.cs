@@ -94,6 +94,11 @@ namespace Fluid_Sim_0._5
                 "In this mode you can use your mouse to\ninteract with the fluid");
             tt_WindTunnel.SetToolTip(btn_WindTunnelPreset,
                 "In this mode, fluid flows from the left\nto the right at the speed you set");
+
+            tt_StartSim.SetToolTip(StartSim_btn,
+                "In the sim you can left click anywhere on the fluid to interact.\n" +
+                "You can also right click to enable the sampler and update\n" +
+                "its current position to your mouse");
         }
 
 

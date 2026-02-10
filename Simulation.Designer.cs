@@ -46,14 +46,16 @@
             this.rb_DisplayPressure = new System.Windows.Forms.RadioButton();
             this.rb_DisplaySpeed = new System.Windows.Forms.RadioButton();
             this.gb_Sampler = new System.Windows.Forms.GroupBox();
+            this.cb_SamplerEnabled = new System.Windows.Forms.CheckBox();
             this.txb_SpeedSampler = new System.Windows.Forms.TextBox();
             this.txb_PressureSampler = new System.Windows.Forms.TextBox();
             this.txb_DensitySampler = new System.Windows.Forms.TextBox();
             this.rb_SpeedSampler = new System.Windows.Forms.RadioButton();
             this.rb_DensitySampler = new System.Windows.Forms.RadioButton();
             this.rb_PressureSampler = new System.Windows.Forms.RadioButton();
-            this.cb_SamplerEnabled = new System.Windows.Forms.CheckBox();
+            this.gb_Displays = new System.Windows.Forms.GroupBox();
             this.gb_Sampler.SuspendLayout();
+            this.gb_Displays.SuspendLayout();
             this.SuspendLayout();
             // 
             // PauseSim_btn
@@ -167,6 +169,13 @@
             this.gb_Sampler.Name = "gb_Sampler";
             this.gb_Sampler.TabStop = false;
             // 
+            // cb_SamplerEnabled
+            // 
+            resources.ApplyResources(this.cb_SamplerEnabled, "cb_SamplerEnabled");
+            this.cb_SamplerEnabled.Name = "cb_SamplerEnabled";
+            this.cb_SamplerEnabled.UseVisualStyleBackColor = true;
+            this.cb_SamplerEnabled.CheckedChanged += new System.EventHandler(this.cb_SamplerEnabled_CheckedChanged);
+            // 
             // txb_SpeedSampler
             // 
             this.txb_SpeedSampler.Cursor = System.Windows.Forms.Cursors.Default;
@@ -208,21 +217,21 @@
             this.rb_PressureSampler.UseVisualStyleBackColor = true;
             this.rb_PressureSampler.CheckedChanged += new System.EventHandler(this.rb_PressureSampler_CheckedChanged);
             // 
-            // cb_SamplerEnabled
+            // gb_Displays
             // 
-            resources.ApplyResources(this.cb_SamplerEnabled, "cb_SamplerEnabled");
-            this.cb_SamplerEnabled.Name = "cb_SamplerEnabled";
-            this.cb_SamplerEnabled.UseVisualStyleBackColor = true;
-            this.cb_SamplerEnabled.CheckedChanged += new System.EventHandler(this.cb_SamplerEnabled_CheckedChanged);
+            this.gb_Displays.Controls.Add(this.rb_DisplayPressure);
+            this.gb_Displays.Controls.Add(this.rb_DisplayDensity);
+            this.gb_Displays.Controls.Add(this.rb_DisplaySpeed);
+            resources.ApplyResources(this.gb_Displays, "gb_Displays");
+            this.gb_Displays.Name = "gb_Displays";
+            this.gb_Displays.TabStop = false;
             // 
             // Simulation
             // 
             resources.ApplyResources(this, "$this");
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+            this.Controls.Add(this.gb_Displays);
             this.Controls.Add(this.gb_Sampler);
-            this.Controls.Add(this.rb_DisplaySpeed);
-            this.Controls.Add(this.rb_DisplayPressure);
-            this.Controls.Add(this.rb_DisplayDensity);
             this.Controls.Add(this.cb_showObjects);
             this.Controls.Add(this.cb_showInfluence);
             this.Controls.Add(this.cb_showParticles);
@@ -242,6 +251,8 @@
             this.MouseUp += new System.Windows.Forms.MouseEventHandler(this.Simulation_MouseUp);
             this.gb_Sampler.ResumeLayout(false);
             this.gb_Sampler.PerformLayout();
+            this.gb_Displays.ResumeLayout(false);
+            this.gb_Displays.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -272,5 +283,6 @@
         private System.Windows.Forms.RadioButton rb_DensitySampler;
         private System.Windows.Forms.RadioButton rb_PressureSampler;
         private System.Windows.Forms.CheckBox cb_SamplerEnabled;
+        private System.Windows.Forms.GroupBox gb_Displays;
     }
 }

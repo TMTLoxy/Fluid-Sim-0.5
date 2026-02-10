@@ -189,6 +189,10 @@ namespace Fluid_Sim_0._5
             InitializeSimulationSettings(settings);
             InitializeParticles(gSettings.particleCount, settings.particleMass);
             InitializeCellsAndObjects(preview);
+
+            //parameterInputCheck();
+            //objectParameterCheck(preview);
+            //onlyShowFirstFrame();
         }
 
         #region Initialization
@@ -1626,6 +1630,46 @@ namespace Fluid_Sim_0._5
             Debug.WriteLine($"P {i} PresA: {pres}");
             Debug.WriteLine($"P {i} ViscA: {visc}");
         }
+
+
+        public void onlyShowFirstFrame()
+        {
+            SimulationClock.Enabled = false;
+        }
+
+
+        public void objectParameterCheck(Preview preview)
+        {
+            // this method will only work with one box inputted to the simulation as it is just to test the conversion
+            PreviewBox box = (PreviewBox)preview.Objects()[0];
+            float width = box.Width();
+            float height = box.Height();
+            Vector2 pos = box.Pos();
+
+            SDFBox boxR = (SDFBox)objects[0];
+            float widthR = boxR.getWidth();
+            float heightR = boxR.getHeight();
+            Vector2 posR = boxR.getCentre();
+
+            MessageBox.Show($"Preview -\nWidth: {width}\nHeight: {height}\nPos: {pos}\n" +
+                $"\nSim -\nWidth: {widthR}\nHeight: {heightR}\nPos: {posR}\n" +
+                $"\nRatio: {displayWidth / (float)preview.Width()}");
+        }
+
+
+        public void parameterInputCheck()
+        {
+            MessageBox.Show(
+                $"Particle mass: {particleMass}\nGravity: {g}\nSpeed of Sound: {SOS}" +
+                $"\nRest density: {restDensity}\nViscosity Multiplier: {viscosityMultiplier}" +
+                $"\nSmoothing radius: {smoothingRadius}\nRefresh Rate: {1 / dt}" +
+                $"\nWind Speed: {windSpeed}\n" +
+                $"\nParticle Count: {particleCount}\nG Smoothing Radius: {gSmoothingRad_Cells * pixelsPerSamplePixel}" +
+                $"\nG Refresh Rate: {1000 / GraphicsClock.Interval}\nResolution: {pixelsPerSamplePixel}");
+            // any calculations here are simply to reverse anything done in the constructor to get original values
+            // with the exception of resolution as i did not have access to Math.Log2()
+        }
+
         #endregion
     }
 }
