@@ -341,6 +341,9 @@ namespace Fluid_Sim_0._5
             clearNewVelocities();
 
 
+            //freezeSimulation(simulationFrameCount);
+
+
             // save previous position then update pos using velocity (predicted position)
             Parallel.For(0, particles.Length, i =>
             {
@@ -1593,6 +1596,15 @@ namespace Fluid_Sim_0._5
                 if (startIndexes[i] != -1) occupied++;
 
             Debug.WriteLine($"Occupied hash buckets: {occupied}");
+        }
+
+
+        public void freezeSimulation(int i)
+        {
+            if (i == 100)
+            {
+                SimulationClock.Enabled = false;
+            }
         }
 
 
