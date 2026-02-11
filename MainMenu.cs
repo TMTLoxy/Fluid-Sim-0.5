@@ -143,14 +143,14 @@ namespace Fluid_Sim_0._5
             }
 
             float SOS = settings.SOS;
-            if (SOS <= 0 || SOS == float.NaN) 
+            if (SOS < 0 || SOS == float.NaN) 
             {
                 nullDetected = true;
                 errorMessage += " Speed of sound not configured.\n";
             }
 
             float rd = settings.restDensity;
-            if (rd <= 0  || rd == float.NaN) 
+            if (rd < 0  || rd == float.NaN) 
             {
                 nullDetected = true;
                 errorMessage += " Rest density not configured.\n";
@@ -164,7 +164,7 @@ namespace Fluid_Sim_0._5
             }
 
             float sr = settings.smoothingRadius;
-            if (sr <= 0 || sr == float.NaN) 
+            if (sr < 0 || sr == float.NaN) 
             {
                 nullDetected = true;
                 errorMessage += " Smoothing radius not configured.\n";
@@ -183,7 +183,7 @@ namespace Fluid_Sim_0._5
                 float ws = settings.windSpeed;
                 if (settings.Mode == SimulationMode.WindTunnel)
                 {
-                    if (ws <= 0 || ws == float.NaN)
+                    if (ws < 0 || ws == float.NaN)
                     {
                         nullDetected = true;
                         errorMessage += " Wind speed not configured.\n";
@@ -197,7 +197,7 @@ namespace Fluid_Sim_0._5
             }
 
             float gsr = gSettings.smoothingRadius;
-            if (gsr <= 0 || gsr == float.NaN) 
+            if (gsr < 0 || gsr == float.NaN) 
             {
                 nullDetected = true;
                 errorMessage += " Graphics smoothing radius not configured.\n";
@@ -211,7 +211,7 @@ namespace Fluid_Sim_0._5
             }
 
             int grl = gSettings.resolution;
-            if (grl <= 0 || grl == float.NaN) 
+            if (grl < 0 || grl == float.NaN) 
             {
                 nullDetected = true;
                 errorMessage += " Resolution not configured.\n";
@@ -245,9 +245,12 @@ namespace Fluid_Sim_0._5
             }
             if (cb_AutoParticleMass.Checked)
             {
-                settings.particleMass = settings.restDensity * 2.25f;
+                settings.particleMass = settings.restDensity * 450f;
             }
-            else settings.particleMass = float.Parse(txbR_ParticleMass.Text, CultureInfo.InvariantCulture); 
+            else
+            {
+                settings.particleMass = float.Parse(txbR_ParticleMass.Text, CultureInfo.InvariantCulture);
+            } 
         }
 
         #endregion
@@ -438,14 +441,14 @@ namespace Fluid_Sim_0._5
             {
                 txb_ParticleMass.ForeColor = Color.Gray;
                 tkb_ParticleMass.Enabled = false;
-                txbR_ParticleMass.BackColor = Color.Gray;
-                txbR_ParticleMass.Text = "";
+                txbR_ParticleMass.Enabled = false;
+
             }
             else
             {
                 txb_ParticleMass.ForeColor = Color.Black;
                 tkb_ParticleMass.Enabled = true;
-                txbR_ParticleMass.BackColor = Color.White;
+                txbR_ParticleMass.Enabled = true;
             }
         }
 
@@ -603,6 +606,7 @@ namespace Fluid_Sim_0._5
             presetClick();
             btn_WindTunnelPreset.BackColor = Color.LightBlue;
             btn_FreePlayPreset.BackColor = Color.White;
+            btn_EditSettings.BackColor = Color.White;
             lockStartingPosition();
         }
 
@@ -612,6 +616,7 @@ namespace Fluid_Sim_0._5
             presetClick();
             btn_FreePlayPreset.BackColor = Color.LightBlue;
             btn_WindTunnelPreset.BackColor = Color.White;
+            btn_EditSettings.BackColor = Color.White;
             unlockStartingPosition();
         }
 
@@ -681,6 +686,9 @@ namespace Fluid_Sim_0._5
         {
             whiteSettings();
             manualEdit = true;
+            btn_EditSettings.BackColor = Color.LightBlue;
+            btn_WindTunnelPreset.BackColor = Color.White;
+            btn_FreePlayPreset.BackColor = Color.White;
             unlockSettingsTrackbars();
             unlockAutoMass();
             unlockSimModeSelection();
@@ -907,7 +915,6 @@ namespace Fluid_Sim_0._5
         public void disableManualGraphicsSettings()
         {
             grayGraphicsSettings();
-            manualEdit = false;
             lockGraphicsTrackbars();
             txbR_ParticleCount.Enabled = false;
         }

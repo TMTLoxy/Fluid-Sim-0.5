@@ -115,6 +115,7 @@
             this.tt_FreePlay = new System.Windows.Forms.ToolTip(this.components);
             this.tt_WindTunnel = new System.Windows.Forms.ToolTip(this.components);
             this.tt_StartSim = new System.Windows.Forms.ToolTip(this.components);
+            this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.tkb_GraphicsResolution)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tkb_GraphicsSmoothingRadius)).BeginInit();
@@ -149,7 +150,7 @@
             // 
             this.pnl_SimulationPreview.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnl_SimulationPreview.Location = new System.Drawing.Point(8, 3);
-            this.pnl_SimulationPreview.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.pnl_SimulationPreview.Margin = new System.Windows.Forms.Padding(2);
             this.pnl_SimulationPreview.Name = "pnl_SimulationPreview";
             this.pnl_SimulationPreview.Size = new System.Drawing.Size(534, 297);
             this.pnl_SimulationPreview.TabIndex = 1;
@@ -202,7 +203,7 @@
             this.panel1.Controls.Add(this.txb_ParticleCount);
             this.panel1.Controls.Add(this.StartSim_btn);
             this.panel1.Location = new System.Drawing.Point(545, 3);
-            this.panel1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.panel1.Margin = new System.Windows.Forms.Padding(2);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(253, 455);
             this.panel1.TabIndex = 2;
@@ -210,7 +211,7 @@
             // btn_CustomGraphics
             // 
             this.btn_CustomGraphics.Location = new System.Drawing.Point(126, 359);
-            this.btn_CustomGraphics.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btn_CustomGraphics.Margin = new System.Windows.Forms.Padding(2);
             this.btn_CustomGraphics.Name = "btn_CustomGraphics";
             this.btn_CustomGraphics.Size = new System.Drawing.Size(123, 27);
             this.btn_CustomGraphics.TabIndex = 40;
@@ -221,7 +222,7 @@
             // btn_HighGraphics
             // 
             this.btn_HighGraphics.Location = new System.Drawing.Point(126, 328);
-            this.btn_HighGraphics.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btn_HighGraphics.Margin = new System.Windows.Forms.Padding(2);
             this.btn_HighGraphics.Name = "btn_HighGraphics";
             this.btn_HighGraphics.Size = new System.Drawing.Size(123, 27);
             this.btn_HighGraphics.TabIndex = 39;
@@ -232,7 +233,7 @@
             // btn_LowGraphics
             // 
             this.btn_LowGraphics.Location = new System.Drawing.Point(3, 328);
-            this.btn_LowGraphics.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btn_LowGraphics.Margin = new System.Windows.Forms.Padding(2);
             this.btn_LowGraphics.Name = "btn_LowGraphics";
             this.btn_LowGraphics.Size = new System.Drawing.Size(122, 27);
             this.btn_LowGraphics.TabIndex = 38;
@@ -243,7 +244,7 @@
             // btn_MediumGraphics
             // 
             this.btn_MediumGraphics.Location = new System.Drawing.Point(3, 359);
-            this.btn_MediumGraphics.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btn_MediumGraphics.Margin = new System.Windows.Forms.Padding(2);
             this.btn_MediumGraphics.Name = "btn_MediumGraphics";
             this.btn_MediumGraphics.Size = new System.Drawing.Size(123, 27);
             this.btn_MediumGraphics.TabIndex = 37;
@@ -258,7 +259,7 @@
             this.txb_SimTitle.Cursor = System.Windows.Forms.Cursors.Default;
             this.txb_SimTitle.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txb_SimTitle.Location = new System.Drawing.Point(9, 5);
-            this.txb_SimTitle.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txb_SimTitle.Margin = new System.Windows.Forms.Padding(2);
             this.txb_SimTitle.Name = "txb_SimTitle";
             this.txb_SimTitle.ReadOnly = true;
             this.txb_SimTitle.Size = new System.Drawing.Size(116, 16);
@@ -272,7 +273,7 @@
             this.txb_GraphicsTitle.Cursor = System.Windows.Forms.Cursors.Default;
             this.txb_GraphicsTitle.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txb_GraphicsTitle.Location = new System.Drawing.Point(9, 223);
-            this.txb_GraphicsTitle.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txb_GraphicsTitle.Margin = new System.Windows.Forms.Padding(2);
             this.txb_GraphicsTitle.Name = "txb_GraphicsTitle";
             this.txb_GraphicsTitle.ReadOnly = true;
             this.txb_GraphicsTitle.Size = new System.Drawing.Size(116, 16);
@@ -283,16 +284,18 @@
             // 
             this.txbR_GraphicsResolution.BackColor = System.Drawing.SystemColors.Window;
             this.txbR_GraphicsResolution.Location = new System.Drawing.Point(205, 290);
-            this.txbR_GraphicsResolution.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txbR_GraphicsResolution.Margin = new System.Windows.Forms.Padding(2);
             this.txbR_GraphicsResolution.Name = "txbR_GraphicsResolution";
             this.txbR_GraphicsResolution.Size = new System.Drawing.Size(43, 20);
             this.txbR_GraphicsResolution.TabIndex = 34;
+            this.txbR_GraphicsResolution.Text = "0";
+            this.txbR_GraphicsResolution.TextChanged += new System.EventHandler(this.txbR_GraphicsResolution_TextChanged);
             // 
             // tkb_GraphicsResolution
             // 
             this.tkb_GraphicsResolution.AutoSize = false;
             this.tkb_GraphicsResolution.Location = new System.Drawing.Point(87, 290);
-            this.tkb_GraphicsResolution.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tkb_GraphicsResolution.Margin = new System.Windows.Forms.Padding(2);
             this.tkb_GraphicsResolution.Maximum = 4;
             this.tkb_GraphicsResolution.Name = "tkb_GraphicsResolution";
             this.tkb_GraphicsResolution.Size = new System.Drawing.Size(113, 20);
@@ -306,7 +309,7 @@
             this.txb_GraphicsResolution.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txb_GraphicsResolution.Cursor = System.Windows.Forms.Cursors.Default;
             this.txb_GraphicsResolution.Location = new System.Drawing.Point(9, 290);
-            this.txb_GraphicsResolution.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txb_GraphicsResolution.Margin = new System.Windows.Forms.Padding(2);
             this.txb_GraphicsResolution.Name = "txb_GraphicsResolution";
             this.txb_GraphicsResolution.ReadOnly = true;
             this.txb_GraphicsResolution.Size = new System.Drawing.Size(73, 13);
@@ -316,17 +319,19 @@
             // txbR_GraphicsSmoothingRadius
             // 
             this.txbR_GraphicsSmoothingRadius.BackColor = System.Drawing.SystemColors.Window;
-            this.txbR_GraphicsSmoothingRadius.Location = new System.Drawing.Point(205, 243);
-            this.txbR_GraphicsSmoothingRadius.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txbR_GraphicsSmoothingRadius.Location = new System.Drawing.Point(204, 243);
+            this.txbR_GraphicsSmoothingRadius.Margin = new System.Windows.Forms.Padding(2);
             this.txbR_GraphicsSmoothingRadius.Name = "txbR_GraphicsSmoothingRadius";
             this.txbR_GraphicsSmoothingRadius.Size = new System.Drawing.Size(43, 20);
             this.txbR_GraphicsSmoothingRadius.TabIndex = 31;
+            this.txbR_GraphicsSmoothingRadius.Text = "0";
+            this.txbR_GraphicsSmoothingRadius.TextChanged += new System.EventHandler(this.txbR_GraphicsSmoothingRadius_TextChanged);
             // 
             // tkb_GraphicsSmoothingRadius
             // 
             this.tkb_GraphicsSmoothingRadius.AutoSize = false;
             this.tkb_GraphicsSmoothingRadius.Location = new System.Drawing.Point(87, 243);
-            this.tkb_GraphicsSmoothingRadius.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tkb_GraphicsSmoothingRadius.Margin = new System.Windows.Forms.Padding(2);
             this.tkb_GraphicsSmoothingRadius.Maximum = 1000;
             this.tkb_GraphicsSmoothingRadius.Name = "tkb_GraphicsSmoothingRadius";
             this.tkb_GraphicsSmoothingRadius.Size = new System.Drawing.Size(113, 20);
@@ -340,7 +345,7 @@
             this.txb_GraphicsSmoothingRadius.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txb_GraphicsSmoothingRadius.Cursor = System.Windows.Forms.Cursors.Default;
             this.txb_GraphicsSmoothingRadius.Location = new System.Drawing.Point(-1, 243);
-            this.txb_GraphicsSmoothingRadius.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txb_GraphicsSmoothingRadius.Margin = new System.Windows.Forms.Padding(2);
             this.txb_GraphicsSmoothingRadius.Multiline = true;
             this.txb_GraphicsSmoothingRadius.Name = "txb_GraphicsSmoothingRadius";
             this.txb_GraphicsSmoothingRadius.ReadOnly = true;
@@ -352,21 +357,25 @@
             // 
             this.txbR_GraphicsRefreshRate.BackColor = System.Drawing.SystemColors.Window;
             this.txbR_GraphicsRefreshRate.Location = new System.Drawing.Point(205, 267);
-            this.txbR_GraphicsRefreshRate.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txbR_GraphicsRefreshRate.Margin = new System.Windows.Forms.Padding(2);
             this.txbR_GraphicsRefreshRate.Name = "txbR_GraphicsRefreshRate";
             this.txbR_GraphicsRefreshRate.Size = new System.Drawing.Size(43, 20);
             this.txbR_GraphicsRefreshRate.TabIndex = 28;
+            this.txbR_GraphicsRefreshRate.Text = "0";
+            this.txbR_GraphicsRefreshRate.TextChanged += new System.EventHandler(this.txbR_GraphicsRefreshRate_TextChanged);
             // 
             // tkb_GraphicsRefreshRate
             // 
             this.tkb_GraphicsRefreshRate.AutoSize = false;
             this.tkb_GraphicsRefreshRate.Location = new System.Drawing.Point(87, 267);
-            this.tkb_GraphicsRefreshRate.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tkb_GraphicsRefreshRate.Margin = new System.Windows.Forms.Padding(2);
             this.tkb_GraphicsRefreshRate.Maximum = 1000;
+            this.tkb_GraphicsRefreshRate.Minimum = 1;
             this.tkb_GraphicsRefreshRate.Name = "tkb_GraphicsRefreshRate";
             this.tkb_GraphicsRefreshRate.Size = new System.Drawing.Size(113, 20);
             this.tkb_GraphicsRefreshRate.TabIndex = 27;
             this.tkb_GraphicsRefreshRate.TickFrequency = 0;
+            this.tkb_GraphicsRefreshRate.Value = 1;
             this.tkb_GraphicsRefreshRate.Scroll += new System.EventHandler(this.tkb_GraphicsRefreshRate_Scroll);
             // 
             // txb_GraphicsRefreshRate
@@ -375,7 +384,7 @@
             this.txb_GraphicsRefreshRate.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txb_GraphicsRefreshRate.Cursor = System.Windows.Forms.Cursors.Default;
             this.txb_GraphicsRefreshRate.Location = new System.Drawing.Point(9, 267);
-            this.txb_GraphicsRefreshRate.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txb_GraphicsRefreshRate.Margin = new System.Windows.Forms.Padding(2);
             this.txb_GraphicsRefreshRate.Name = "txb_GraphicsRefreshRate";
             this.txb_GraphicsRefreshRate.ReadOnly = true;
             this.txb_GraphicsRefreshRate.Size = new System.Drawing.Size(73, 13);
@@ -386,22 +395,25 @@
             // 
             this.txbR_SimRefreshRate.BackColor = System.Drawing.SystemColors.Window;
             this.txbR_SimRefreshRate.Location = new System.Drawing.Point(205, 189);
-            this.txbR_SimRefreshRate.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txbR_SimRefreshRate.Margin = new System.Windows.Forms.Padding(2);
             this.txbR_SimRefreshRate.Name = "txbR_SimRefreshRate";
             this.txbR_SimRefreshRate.Size = new System.Drawing.Size(43, 20);
             this.txbR_SimRefreshRate.TabIndex = 25;
+            this.txbR_SimRefreshRate.Text = "0";
             this.txbR_SimRefreshRate.TextChanged += new System.EventHandler(this.txbR_SimRefreshRate_TextChanged);
             // 
             // tkb_SimRefreshRate
             // 
             this.tkb_SimRefreshRate.AutoSize = false;
             this.tkb_SimRefreshRate.Location = new System.Drawing.Point(87, 189);
-            this.tkb_SimRefreshRate.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tkb_SimRefreshRate.Margin = new System.Windows.Forms.Padding(2);
             this.tkb_SimRefreshRate.Maximum = 1000;
+            this.tkb_SimRefreshRate.Minimum = 1;
             this.tkb_SimRefreshRate.Name = "tkb_SimRefreshRate";
             this.tkb_SimRefreshRate.Size = new System.Drawing.Size(113, 20);
             this.tkb_SimRefreshRate.TabIndex = 24;
             this.tkb_SimRefreshRate.TickFrequency = 0;
+            this.tkb_SimRefreshRate.Value = 1;
             this.tkb_SimRefreshRate.Scroll += new System.EventHandler(this.tkb_SimRefreshRate_Scroll);
             // 
             // txb_SimRefreshRate
@@ -410,7 +422,7 @@
             this.txb_SimRefreshRate.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txb_SimRefreshRate.Cursor = System.Windows.Forms.Cursors.Default;
             this.txb_SimRefreshRate.Location = new System.Drawing.Point(2, 189);
-            this.txb_SimRefreshRate.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txb_SimRefreshRate.Margin = new System.Windows.Forms.Padding(2);
             this.txb_SimRefreshRate.Name = "txb_SimRefreshRate";
             this.txb_SimRefreshRate.ReadOnly = true;
             this.txb_SimRefreshRate.Size = new System.Drawing.Size(93, 13);
@@ -421,17 +433,18 @@
             // 
             this.txbR_SmoothingRadius.BackColor = System.Drawing.SystemColors.Window;
             this.txbR_SmoothingRadius.Location = new System.Drawing.Point(205, 165);
-            this.txbR_SmoothingRadius.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txbR_SmoothingRadius.Margin = new System.Windows.Forms.Padding(2);
             this.txbR_SmoothingRadius.Name = "txbR_SmoothingRadius";
             this.txbR_SmoothingRadius.Size = new System.Drawing.Size(43, 20);
             this.txbR_SmoothingRadius.TabIndex = 22;
+            this.txbR_SmoothingRadius.Text = "0";
             this.txbR_SmoothingRadius.TextChanged += new System.EventHandler(this.txbR_SmoothingRadius_TextChanged);
             // 
             // tkb_SmoothingRadius
             // 
             this.tkb_SmoothingRadius.AutoSize = false;
             this.tkb_SmoothingRadius.Location = new System.Drawing.Point(87, 165);
-            this.tkb_SmoothingRadius.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tkb_SmoothingRadius.Margin = new System.Windows.Forms.Padding(2);
             this.tkb_SmoothingRadius.Maximum = 1000;
             this.tkb_SmoothingRadius.Name = "tkb_SmoothingRadius";
             this.tkb_SmoothingRadius.Size = new System.Drawing.Size(113, 20);
@@ -445,7 +458,7 @@
             this.txb_SmoothingRadius.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txb_SmoothingRadius.Cursor = System.Windows.Forms.Cursors.Default;
             this.txb_SmoothingRadius.Location = new System.Drawing.Point(-1, 165);
-            this.txb_SmoothingRadius.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txb_SmoothingRadius.Margin = new System.Windows.Forms.Padding(2);
             this.txb_SmoothingRadius.Name = "txb_SmoothingRadius";
             this.txb_SmoothingRadius.ReadOnly = true;
             this.txb_SmoothingRadius.Size = new System.Drawing.Size(93, 13);
@@ -456,7 +469,7 @@
             // 
             this.cb_AutoParticleMass.AutoSize = true;
             this.cb_AutoParticleMass.Location = new System.Drawing.Point(29, 45);
-            this.cb_AutoParticleMass.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.cb_AutoParticleMass.Margin = new System.Windows.Forms.Padding(2);
             this.cb_AutoParticleMass.Name = "cb_AutoParticleMass";
             this.cb_AutoParticleMass.Size = new System.Drawing.Size(48, 17);
             this.cb_AutoParticleMass.TabIndex = 19;
@@ -469,10 +482,11 @@
             this.txbR_ParticleMass.BackColor = System.Drawing.SystemColors.Window;
             this.txbR_ParticleMass.ForeColor = System.Drawing.SystemColors.MenuText;
             this.txbR_ParticleMass.Location = new System.Drawing.Point(205, 28);
-            this.txbR_ParticleMass.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txbR_ParticleMass.Margin = new System.Windows.Forms.Padding(2);
             this.txbR_ParticleMass.Name = "txbR_ParticleMass";
             this.txbR_ParticleMass.Size = new System.Drawing.Size(43, 20);
             this.txbR_ParticleMass.TabIndex = 18;
+            this.txbR_ParticleMass.Text = "0";
             this.txbR_ParticleMass.TextChanged += new System.EventHandler(this.txbR_ParticleMass_TextChanged);
             this.txbR_ParticleMass.Enter += new System.EventHandler(this.txbR_ParticleMass_Enter);
             // 
@@ -481,7 +495,7 @@
             this.tkb_ParticleMass.AutoSize = false;
             this.tkb_ParticleMass.BackColor = System.Drawing.SystemColors.Menu;
             this.tkb_ParticleMass.Location = new System.Drawing.Point(87, 28);
-            this.tkb_ParticleMass.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tkb_ParticleMass.Margin = new System.Windows.Forms.Padding(2);
             this.tkb_ParticleMass.Maximum = 1000;
             this.tkb_ParticleMass.Name = "tkb_ParticleMass";
             this.tkb_ParticleMass.Size = new System.Drawing.Size(113, 20);
@@ -496,7 +510,7 @@
             this.txb_ParticleMass.Cursor = System.Windows.Forms.Cursors.Default;
             this.txb_ParticleMass.ForeColor = System.Drawing.SystemColors.MenuText;
             this.txb_ParticleMass.Location = new System.Drawing.Point(9, 28);
-            this.txb_ParticleMass.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txb_ParticleMass.Margin = new System.Windows.Forms.Padding(2);
             this.txb_ParticleMass.Name = "txb_ParticleMass";
             this.txb_ParticleMass.ReadOnly = true;
             this.txb_ParticleMass.Size = new System.Drawing.Size(67, 13);
@@ -507,17 +521,18 @@
             // 
             this.txbR_ViscosityMultiplier.BackColor = System.Drawing.SystemColors.Window;
             this.txbR_ViscosityMultiplier.Location = new System.Drawing.Point(205, 141);
-            this.txbR_ViscosityMultiplier.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txbR_ViscosityMultiplier.Margin = new System.Windows.Forms.Padding(2);
             this.txbR_ViscosityMultiplier.Name = "txbR_ViscosityMultiplier";
             this.txbR_ViscosityMultiplier.Size = new System.Drawing.Size(43, 20);
             this.txbR_ViscosityMultiplier.TabIndex = 15;
+            this.txbR_ViscosityMultiplier.Text = "0";
             this.txbR_ViscosityMultiplier.TextChanged += new System.EventHandler(this.txbR_ViscosityMultiplier_TextChanged);
             // 
             // tkb_ViscosityMultiplier
             // 
             this.tkb_ViscosityMultiplier.AutoSize = false;
             this.tkb_ViscosityMultiplier.Location = new System.Drawing.Point(87, 141);
-            this.tkb_ViscosityMultiplier.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tkb_ViscosityMultiplier.Margin = new System.Windows.Forms.Padding(2);
             this.tkb_ViscosityMultiplier.Maximum = 1000;
             this.tkb_ViscosityMultiplier.Name = "tkb_ViscosityMultiplier";
             this.tkb_ViscosityMultiplier.Size = new System.Drawing.Size(113, 20);
@@ -531,7 +546,7 @@
             this.txb_ViscosityMultiplier.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txb_ViscosityMultiplier.Cursor = System.Windows.Forms.Cursors.Default;
             this.txb_ViscosityMultiplier.Location = new System.Drawing.Point(2, 141);
-            this.txb_ViscosityMultiplier.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txb_ViscosityMultiplier.Margin = new System.Windows.Forms.Padding(2);
             this.txb_ViscosityMultiplier.Name = "txb_ViscosityMultiplier";
             this.txb_ViscosityMultiplier.ReadOnly = true;
             this.txb_ViscosityMultiplier.Size = new System.Drawing.Size(88, 13);
@@ -542,17 +557,18 @@
             // 
             this.txbR_RestDensity.BackColor = System.Drawing.SystemColors.Window;
             this.txbR_RestDensity.Location = new System.Drawing.Point(205, 117);
-            this.txbR_RestDensity.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txbR_RestDensity.Margin = new System.Windows.Forms.Padding(2);
             this.txbR_RestDensity.Name = "txbR_RestDensity";
             this.txbR_RestDensity.Size = new System.Drawing.Size(43, 20);
             this.txbR_RestDensity.TabIndex = 12;
+            this.txbR_RestDensity.Text = "0";
             this.txbR_RestDensity.TextChanged += new System.EventHandler(this.txbR_RestDensity_TextChanged);
             // 
             // tkb_RestDensity
             // 
             this.tkb_RestDensity.AutoSize = false;
             this.tkb_RestDensity.Location = new System.Drawing.Point(87, 117);
-            this.tkb_RestDensity.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tkb_RestDensity.Margin = new System.Windows.Forms.Padding(2);
             this.tkb_RestDensity.Name = "tkb_RestDensity";
             this.tkb_RestDensity.Size = new System.Drawing.Size(113, 20);
             this.tkb_RestDensity.TabIndex = 11;
@@ -565,7 +581,7 @@
             this.txb_RestDensity.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txb_RestDensity.Cursor = System.Windows.Forms.Cursors.Default;
             this.txb_RestDensity.Location = new System.Drawing.Point(9, 117);
-            this.txb_RestDensity.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txb_RestDensity.Margin = new System.Windows.Forms.Padding(2);
             this.txb_RestDensity.Name = "txb_RestDensity";
             this.txb_RestDensity.ReadOnly = true;
             this.txb_RestDensity.Size = new System.Drawing.Size(83, 13);
@@ -576,17 +592,18 @@
             // 
             this.txbR_SOS.BackColor = System.Drawing.SystemColors.Window;
             this.txbR_SOS.Location = new System.Drawing.Point(205, 93);
-            this.txbR_SOS.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txbR_SOS.Margin = new System.Windows.Forms.Padding(2);
             this.txbR_SOS.Name = "txbR_SOS";
             this.txbR_SOS.Size = new System.Drawing.Size(43, 20);
             this.txbR_SOS.TabIndex = 9;
+            this.txbR_SOS.Text = "0";
             this.txbR_SOS.TextChanged += new System.EventHandler(this.txbR_SOS_TextChanged);
             // 
             // tkb_SOS
             // 
             this.tkb_SOS.AutoSize = false;
             this.tkb_SOS.Location = new System.Drawing.Point(87, 93);
-            this.tkb_SOS.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tkb_SOS.Margin = new System.Windows.Forms.Padding(2);
             this.tkb_SOS.Maximum = 1000;
             this.tkb_SOS.Name = "tkb_SOS";
             this.tkb_SOS.Size = new System.Drawing.Size(113, 20);
@@ -600,7 +617,7 @@
             this.txb_SOS.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txb_SOS.Cursor = System.Windows.Forms.Cursors.Default;
             this.txb_SOS.Location = new System.Drawing.Point(9, 94);
-            this.txb_SOS.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txb_SOS.Margin = new System.Windows.Forms.Padding(2);
             this.txb_SOS.Name = "txb_SOS";
             this.txb_SOS.ReadOnly = true;
             this.txb_SOS.Size = new System.Drawing.Size(83, 13);
@@ -611,10 +628,11 @@
             // 
             this.txbR_Gravity.BackColor = System.Drawing.SystemColors.Window;
             this.txbR_Gravity.Location = new System.Drawing.Point(205, 69);
-            this.txbR_Gravity.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txbR_Gravity.Margin = new System.Windows.Forms.Padding(2);
             this.txbR_Gravity.Name = "txbR_Gravity";
             this.txbR_Gravity.Size = new System.Drawing.Size(43, 20);
             this.txbR_Gravity.TabIndex = 6;
+            this.txbR_Gravity.Text = "0";
             this.txbR_Gravity.TextChanged += new System.EventHandler(this.txbR_Gravity_TextChanged);
             // 
             // tkb_Gravity
@@ -622,7 +640,7 @@
             this.tkb_Gravity.AutoSize = false;
             this.tkb_Gravity.BackColor = System.Drawing.SystemColors.Menu;
             this.tkb_Gravity.Location = new System.Drawing.Point(87, 69);
-            this.tkb_Gravity.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tkb_Gravity.Margin = new System.Windows.Forms.Padding(2);
             this.tkb_Gravity.Maximum = 1000;
             this.tkb_Gravity.Name = "tkb_Gravity";
             this.tkb_Gravity.Size = new System.Drawing.Size(113, 20);
@@ -636,7 +654,7 @@
             this.txb_Gravity.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txb_Gravity.Cursor = System.Windows.Forms.Cursors.Default;
             this.txb_Gravity.Location = new System.Drawing.Point(29, 69);
-            this.txb_Gravity.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txb_Gravity.Margin = new System.Windows.Forms.Padding(2);
             this.txb_Gravity.Name = "txb_Gravity";
             this.txb_Gravity.ReadOnly = true;
             this.txb_Gravity.Size = new System.Drawing.Size(42, 13);
@@ -646,10 +664,11 @@
             // txbR_ParticleCount
             // 
             this.txbR_ParticleCount.Location = new System.Drawing.Point(87, 307);
-            this.txbR_ParticleCount.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txbR_ParticleCount.Margin = new System.Windows.Forms.Padding(2);
             this.txbR_ParticleCount.Name = "txbR_ParticleCount";
             this.txbR_ParticleCount.Size = new System.Drawing.Size(68, 20);
             this.txbR_ParticleCount.TabIndex = 3;
+            this.txbR_ParticleCount.Text = "0";
             // 
             // txb_ParticleCount
             // 
@@ -657,7 +676,7 @@
             this.txb_ParticleCount.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txb_ParticleCount.Cursor = System.Windows.Forms.Cursors.Default;
             this.txb_ParticleCount.Location = new System.Drawing.Point(9, 309);
-            this.txb_ParticleCount.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txb_ParticleCount.Margin = new System.Windows.Forms.Padding(2);
             this.txb_ParticleCount.Name = "txb_ParticleCount";
             this.txb_ParticleCount.ReadOnly = true;
             this.txb_ParticleCount.Size = new System.Drawing.Size(75, 13);
@@ -667,7 +686,7 @@
             // btn_WindTunnelPreset
             // 
             this.btn_WindTunnelPreset.Location = new System.Drawing.Point(79, 320);
-            this.btn_WindTunnelPreset.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btn_WindTunnelPreset.Margin = new System.Windows.Forms.Padding(2);
             this.btn_WindTunnelPreset.Name = "btn_WindTunnelPreset";
             this.btn_WindTunnelPreset.Size = new System.Drawing.Size(67, 62);
             this.btn_WindTunnelPreset.TabIndex = 3;
@@ -678,7 +697,7 @@
             // btn_FreePlayPreset
             // 
             this.btn_FreePlayPreset.Location = new System.Drawing.Point(8, 320);
-            this.btn_FreePlayPreset.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btn_FreePlayPreset.Margin = new System.Windows.Forms.Padding(2);
             this.btn_FreePlayPreset.Name = "btn_FreePlayPreset";
             this.btn_FreePlayPreset.Size = new System.Drawing.Size(67, 62);
             this.btn_FreePlayPreset.TabIndex = 4;
@@ -689,7 +708,7 @@
             // btn_EditSettings
             // 
             this.btn_EditSettings.Location = new System.Drawing.Point(8, 397);
-            this.btn_EditSettings.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btn_EditSettings.Margin = new System.Windows.Forms.Padding(2);
             this.btn_EditSettings.Name = "btn_EditSettings";
             this.btn_EditSettings.Size = new System.Drawing.Size(67, 60);
             this.btn_EditSettings.TabIndex = 5;
@@ -703,7 +722,7 @@
             this.txb_Presets.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txb_Presets.Cursor = System.Windows.Forms.Cursors.Default;
             this.txb_Presets.Location = new System.Drawing.Point(8, 303);
-            this.txb_Presets.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txb_Presets.Margin = new System.Windows.Forms.Padding(2);
             this.txb_Presets.Name = "txb_Presets";
             this.txb_Presets.ReadOnly = true;
             this.txb_Presets.Size = new System.Drawing.Size(43, 13);
@@ -714,7 +733,7 @@
             // 
             this.rb_WindTunnel.AutoSize = true;
             this.rb_WindTunnel.Location = new System.Drawing.Point(79, 417);
-            this.rb_WindTunnel.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.rb_WindTunnel.Margin = new System.Windows.Forms.Padding(2);
             this.rb_WindTunnel.Name = "rb_WindTunnel";
             this.rb_WindTunnel.Size = new System.Drawing.Size(86, 17);
             this.rb_WindTunnel.TabIndex = 25;
@@ -726,8 +745,9 @@
             // rb_FreePlay
             // 
             this.rb_FreePlay.AutoSize = true;
+            this.rb_FreePlay.Checked = true;
             this.rb_FreePlay.Location = new System.Drawing.Point(79, 437);
-            this.rb_FreePlay.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.rb_FreePlay.Margin = new System.Windows.Forms.Padding(2);
             this.rb_FreePlay.Name = "rb_FreePlay";
             this.rb_FreePlay.Size = new System.Drawing.Size(69, 17);
             this.rb_FreePlay.TabIndex = 26;
@@ -742,7 +762,7 @@
             this.txb_ManualSimulationMode.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txb_ManualSimulationMode.Cursor = System.Windows.Forms.Cursors.Default;
             this.txb_ManualSimulationMode.Location = new System.Drawing.Point(79, 401);
-            this.txb_ManualSimulationMode.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txb_ManualSimulationMode.Margin = new System.Windows.Forms.Padding(2);
             this.txb_ManualSimulationMode.Name = "txb_ManualSimulationMode";
             this.txb_ManualSimulationMode.ReadOnly = true;
             this.txb_ManualSimulationMode.Size = new System.Drawing.Size(86, 13);
@@ -753,7 +773,7 @@
             // 
             this.tkb_WindSpeed.AutoSize = false;
             this.tkb_WindSpeed.Location = new System.Drawing.Point(173, 437);
-            this.tkb_WindSpeed.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tkb_WindSpeed.Margin = new System.Windows.Forms.Padding(2);
             this.tkb_WindSpeed.Maximum = 1000;
             this.tkb_WindSpeed.Name = "tkb_WindSpeed";
             this.tkb_WindSpeed.Size = new System.Drawing.Size(86, 20);
@@ -767,7 +787,7 @@
             this.txb_WindSpeed.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txb_WindSpeed.Cursor = System.Windows.Forms.Cursors.Default;
             this.txb_WindSpeed.Location = new System.Drawing.Point(173, 417);
-            this.txb_WindSpeed.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txb_WindSpeed.Margin = new System.Windows.Forms.Padding(2);
             this.txb_WindSpeed.Name = "txb_WindSpeed";
             this.txb_WindSpeed.ReadOnly = true;
             this.txb_WindSpeed.Size = new System.Drawing.Size(86, 13);
@@ -778,16 +798,17 @@
             // 
             this.txbR_WindSpeed.BackColor = System.Drawing.SystemColors.Window;
             this.txbR_WindSpeed.Location = new System.Drawing.Point(263, 436);
-            this.txbR_WindSpeed.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txbR_WindSpeed.Margin = new System.Windows.Forms.Padding(2);
             this.txbR_WindSpeed.Name = "txbR_WindSpeed";
             this.txbR_WindSpeed.Size = new System.Drawing.Size(43, 20);
             this.txbR_WindSpeed.TabIndex = 36;
+            this.txbR_WindSpeed.Text = "0";
             this.txbR_WindSpeed.TextChanged += new System.EventHandler(this.txbR_WindSpeed_TextChanged);
             // 
             // btn_AddBox
             // 
             this.btn_AddBox.Location = new System.Drawing.Point(161, 103);
-            this.btn_AddBox.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btn_AddBox.Margin = new System.Windows.Forms.Padding(2);
             this.btn_AddBox.Name = "btn_AddBox";
             this.btn_AddBox.Size = new System.Drawing.Size(67, 47);
             this.btn_AddBox.TabIndex = 37;
@@ -798,7 +819,7 @@
             // btn_AddCircle
             // 
             this.btn_AddCircle.Location = new System.Drawing.Point(161, 53);
-            this.btn_AddCircle.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btn_AddCircle.Margin = new System.Windows.Forms.Padding(2);
             this.btn_AddCircle.Name = "btn_AddCircle";
             this.btn_AddCircle.Size = new System.Drawing.Size(67, 47);
             this.btn_AddCircle.TabIndex = 38;
@@ -809,7 +830,7 @@
             // btn_DeleteObject
             // 
             this.btn_DeleteObject.Location = new System.Drawing.Point(161, 9);
-            this.btn_DeleteObject.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btn_DeleteObject.Margin = new System.Windows.Forms.Padding(2);
             this.btn_DeleteObject.Name = "btn_DeleteObject";
             this.btn_DeleteObject.Size = new System.Drawing.Size(67, 39);
             this.btn_DeleteObject.TabIndex = 39;
@@ -833,9 +854,9 @@
             this.gb_ObjectControlPanel.Controls.Add(this.btn_AddBox);
             this.gb_ObjectControlPanel.Controls.Add(this.btn_AddCircle);
             this.gb_ObjectControlPanel.Location = new System.Drawing.Point(309, 303);
-            this.gb_ObjectControlPanel.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.gb_ObjectControlPanel.Margin = new System.Windows.Forms.Padding(2);
             this.gb_ObjectControlPanel.Name = "gb_ObjectControlPanel";
-            this.gb_ObjectControlPanel.Padding = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.gb_ObjectControlPanel.Padding = new System.Windows.Forms.Padding(2);
             this.gb_ObjectControlPanel.Size = new System.Drawing.Size(233, 154);
             this.gb_ObjectControlPanel.TabIndex = 40;
             this.gb_ObjectControlPanel.TabStop = false;
@@ -847,7 +868,7 @@
             this.txb_CircleEditControls.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txb_CircleEditControls.Cursor = System.Windows.Forms.Cursors.Default;
             this.txb_CircleEditControls.Location = new System.Drawing.Point(11, 53);
-            this.txb_CircleEditControls.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txb_CircleEditControls.Margin = new System.Windows.Forms.Padding(2);
             this.txb_CircleEditControls.Name = "txb_CircleEditControls";
             this.txb_CircleEditControls.ReadOnly = true;
             this.txb_CircleEditControls.Size = new System.Drawing.Size(111, 13);
@@ -860,7 +881,7 @@
             this.txb_CircleRadius.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txb_CircleRadius.Cursor = System.Windows.Forms.Cursors.Default;
             this.txb_CircleRadius.Location = new System.Drawing.Point(11, 69);
-            this.txb_CircleRadius.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txb_CircleRadius.Margin = new System.Windows.Forms.Padding(2);
             this.txb_CircleRadius.Name = "txb_CircleRadius";
             this.txb_CircleRadius.ReadOnly = true;
             this.txb_CircleRadius.Size = new System.Drawing.Size(37, 13);
@@ -871,7 +892,7 @@
             // 
             this.tkb_CircleRadius.AutoSize = false;
             this.tkb_CircleRadius.Location = new System.Drawing.Point(53, 66);
-            this.tkb_CircleRadius.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tkb_CircleRadius.Margin = new System.Windows.Forms.Padding(2);
             this.tkb_CircleRadius.Maximum = 200;
             this.tkb_CircleRadius.Name = "tkb_CircleRadius";
             this.tkb_CircleRadius.Size = new System.Drawing.Size(105, 20);
@@ -885,7 +906,7 @@
             this.txb_BoxEditControls.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txb_BoxEditControls.Cursor = System.Windows.Forms.Cursors.Default;
             this.txb_BoxEditControls.Location = new System.Drawing.Point(11, 90);
-            this.txb_BoxEditControls.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txb_BoxEditControls.Margin = new System.Windows.Forms.Padding(2);
             this.txb_BoxEditControls.Name = "txb_BoxEditControls";
             this.txb_BoxEditControls.ReadOnly = true;
             this.txb_BoxEditControls.Size = new System.Drawing.Size(100, 13);
@@ -898,7 +919,7 @@
             this.txb_Width.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txb_Width.Cursor = System.Windows.Forms.Cursors.Default;
             this.txb_Width.Location = new System.Drawing.Point(11, 107);
-            this.txb_Width.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txb_Width.Margin = new System.Windows.Forms.Padding(2);
             this.txb_Width.Name = "txb_Width";
             this.txb_Width.ReadOnly = true;
             this.txb_Width.Size = new System.Drawing.Size(37, 13);
@@ -909,7 +930,7 @@
             // 
             this.tkb_BoxWidth.AutoSize = false;
             this.tkb_BoxWidth.Location = new System.Drawing.Point(53, 107);
-            this.tkb_BoxWidth.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tkb_BoxWidth.Margin = new System.Windows.Forms.Padding(2);
             this.tkb_BoxWidth.Maximum = 700;
             this.tkb_BoxWidth.Name = "tkb_BoxWidth";
             this.tkb_BoxWidth.Size = new System.Drawing.Size(105, 20);
@@ -923,7 +944,7 @@
             this.txb_BoxHeight.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txb_BoxHeight.Cursor = System.Windows.Forms.Cursors.Default;
             this.txb_BoxHeight.Location = new System.Drawing.Point(11, 130);
-            this.txb_BoxHeight.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txb_BoxHeight.Margin = new System.Windows.Forms.Padding(2);
             this.txb_BoxHeight.Name = "txb_BoxHeight";
             this.txb_BoxHeight.ReadOnly = true;
             this.txb_BoxHeight.Size = new System.Drawing.Size(37, 13);
@@ -934,7 +955,7 @@
             // 
             this.tkb_BoxHeight.AutoSize = false;
             this.tkb_BoxHeight.Location = new System.Drawing.Point(53, 130);
-            this.tkb_BoxHeight.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tkb_BoxHeight.Margin = new System.Windows.Forms.Padding(2);
             this.tkb_BoxHeight.Maximum = 400;
             this.tkb_BoxHeight.Name = "tkb_BoxHeight";
             this.tkb_BoxHeight.Size = new System.Drawing.Size(105, 20);
@@ -948,7 +969,7 @@
             this.txb_ObjectScale.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txb_ObjectScale.Cursor = System.Windows.Forms.Cursors.Default;
             this.txb_ObjectScale.Location = new System.Drawing.Point(11, 17);
-            this.txb_ObjectScale.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txb_ObjectScale.Margin = new System.Windows.Forms.Padding(2);
             this.txb_ObjectScale.Name = "txb_ObjectScale";
             this.txb_ObjectScale.ReadOnly = true;
             this.txb_ObjectScale.Size = new System.Drawing.Size(37, 13);
@@ -959,7 +980,7 @@
             // 
             this.tkb_ObjectScale.AutoSize = false;
             this.tkb_ObjectScale.Location = new System.Drawing.Point(11, 29);
-            this.tkb_ObjectScale.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tkb_ObjectScale.Margin = new System.Windows.Forms.Padding(2);
             this.tkb_ObjectScale.Maximum = 200;
             this.tkb_ObjectScale.Name = "tkb_ObjectScale";
             this.tkb_ObjectScale.Size = new System.Drawing.Size(147, 20);
@@ -975,9 +996,9 @@
             this.gb_StartingPos.Controls.Add(this.rb_Left);
             this.gb_StartingPos.Controls.Add(this.rb_Random);
             this.gb_StartingPos.Location = new System.Drawing.Point(173, 303);
-            this.gb_StartingPos.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.gb_StartingPos.Margin = new System.Windows.Forms.Padding(2);
             this.gb_StartingPos.Name = "gb_StartingPos";
-            this.gb_StartingPos.Padding = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.gb_StartingPos.Padding = new System.Windows.Forms.Padding(2);
             this.gb_StartingPos.Size = new System.Drawing.Size(131, 110);
             this.gb_StartingPos.TabIndex = 41;
             this.gb_StartingPos.TabStop = false;
@@ -987,7 +1008,7 @@
             // 
             this.rb_Square.AutoSize = true;
             this.rb_Square.Location = new System.Drawing.Point(5, 77);
-            this.rb_Square.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.rb_Square.Margin = new System.Windows.Forms.Padding(2);
             this.rb_Square.Name = "rb_Square";
             this.rb_Square.Size = new System.Drawing.Size(59, 17);
             this.rb_Square.TabIndex = 3;
@@ -1000,7 +1021,7 @@
             // 
             this.rb_Top.AutoSize = true;
             this.rb_Top.Location = new System.Drawing.Point(4, 57);
-            this.rb_Top.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.rb_Top.Margin = new System.Windows.Forms.Padding(2);
             this.rb_Top.Name = "rb_Top";
             this.rb_Top.Size = new System.Drawing.Size(44, 17);
             this.rb_Top.TabIndex = 2;
@@ -1013,7 +1034,7 @@
             // 
             this.rb_Left.AutoSize = true;
             this.rb_Left.Location = new System.Drawing.Point(4, 37);
-            this.rb_Left.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.rb_Left.Margin = new System.Windows.Forms.Padding(2);
             this.rb_Left.Name = "rb_Left";
             this.rb_Left.Size = new System.Drawing.Size(43, 17);
             this.rb_Left.TabIndex = 1;
@@ -1025,8 +1046,9 @@
             // rb_Random
             // 
             this.rb_Random.AutoSize = true;
+            this.rb_Random.Checked = true;
             this.rb_Random.Location = new System.Drawing.Point(4, 17);
-            this.rb_Random.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.rb_Random.Margin = new System.Windows.Forms.Padding(2);
             this.rb_Random.Name = "rb_Random";
             this.rb_Random.Size = new System.Drawing.Size(65, 17);
             this.rb_Random.TabIndex = 0;
@@ -1170,5 +1192,6 @@
         private System.Windows.Forms.ToolTip tt_FreePlay;
         private System.Windows.Forms.ToolTip tt_WindTunnel;
         private System.Windows.Forms.ToolTip tt_StartSim;
+        private System.Windows.Forms.ToolTip toolTip1;
     }
 }

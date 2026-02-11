@@ -213,6 +213,10 @@ namespace Fluid_Sim_0._5
             displayBitmap = new Bitmap(displayWidth, displayHeight, PixelFormat.Format32bppArgb);
 
             splatTexture = calculateSplatTexture();
+
+            tt_sampler.SetToolTip(gb_Sampler,
+                "Density dislpayed has been multiplied by 10^5" +
+                "\nto display more cleanly");
         }
         private void InitializeBuffers()
         {
@@ -247,8 +251,12 @@ namespace Fluid_Sim_0._5
             smoothingRadius = settings.smoothingRadius;
             sqrSmoothingRad = smoothingRadius * smoothingRadius;
 
-            SimulationClock.Interval = (int)((1 / settings.refreshRate) * 1000);
-            dt = 1 / settings.refreshRate;
+            if (settings.refreshRate == 0) SimulationClock.Enabled = false;
+            else
+            {
+                SimulationClock.Interval = (int)((1 / settings.refreshRate) * 1000);
+                dt = 1 / settings.refreshRate;
+            }
         }
         private void InitializeParticles(int particleCount, float particleMass)
         {

@@ -8,8 +8,8 @@ namespace Fluid_Sim_0._5
 {
     public enum SimulationMode
     {
-        WindTunnel,
-        FreePlay
+        FreePlay,
+        WindTunnel 
     }
 
     public enum StartingPosition

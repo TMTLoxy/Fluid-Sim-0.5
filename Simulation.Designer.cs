@@ -54,6 +54,7 @@
             this.rb_DensitySampler = new System.Windows.Forms.RadioButton();
             this.rb_PressureSampler = new System.Windows.Forms.RadioButton();
             this.gb_Displays = new System.Windows.Forms.GroupBox();
+            this.tt_sampler = new System.Windows.Forms.ToolTip(this.components);
             this.gb_Sampler.SuspendLayout();
             this.gb_Displays.SuspendLayout();
             this.SuspendLayout();
@@ -284,5 +285,6 @@
         private System.Windows.Forms.RadioButton rb_PressureSampler;
         private System.Windows.Forms.CheckBox cb_SamplerEnabled;
         private System.Windows.Forms.GroupBox gb_Displays;
+        private System.Windows.Forms.ToolTip tt_sampler;
     }
 }
