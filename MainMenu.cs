@@ -381,7 +381,7 @@ namespace Fluid_Sim_0._5
         #endregion
 
         #region tkb-txb conversion
-        public float trackBarToTXB(int input, TrackBar tkb, TextBox txbR, float scale)
+        public float tkbToTxb(int input, TrackBar tkb, TextBox txbR, float scale)
         {
             updatingGUI = true;
             float value = input / scale;
@@ -417,7 +417,7 @@ namespace Fluid_Sim_0._5
         private void tkb_ParticleMass_Scroll(object sender, EventArgs e)
         {
             if (updatingGUI) return;
-            settings.particleMass = trackBarToTXB(tkb_ParticleMass.Value, tkb_ParticleMass, txbR_ParticleMass, particleMassScale);
+            settings.particleMass = tkbToTxb(tkb_ParticleMass.Value, tkb_ParticleMass, txbR_ParticleMass, particleMassScale);
         }
         private void txbR_ParticleMass_TextChanged(object sender, EventArgs e)
         {
@@ -454,7 +454,7 @@ namespace Fluid_Sim_0._5
         private void tkb_Gravity_Scroll(object sender, EventArgs e)
         {
             if (updatingGUI) return;
-            settings.gravity = trackBarToTXB(tkb_Gravity.Value, tkb_Gravity, txbR_Gravity, gravityScale);
+            settings.gravity = tkbToTxb(tkb_Gravity.Value, tkb_Gravity, txbR_Gravity, gravityScale);
         }
         private void txbR_Gravity_TextChanged(object sender, EventArgs e)
         {
@@ -466,7 +466,7 @@ namespace Fluid_Sim_0._5
         private void tkb_SOS_Scroll(object sender, EventArgs e)
         {
             if (updatingGUI) return;
-            settings.SOS = trackBarToTXB(tkb_SOS.Value, tkb_SOS, txbR_SOS, SOSScale);
+            settings.SOS = tkbToTxb(tkb_SOS.Value, tkb_SOS, txbR_SOS, SOSScale);
         }
         private void txbR_SOS_TextChanged(object sender, EventArgs e)
         {
@@ -478,7 +478,7 @@ namespace Fluid_Sim_0._5
         private void tkb_RestDensity_Scroll(object sender, EventArgs e)
         {
             if (updatingGUI) return;
-            settings.restDensity = trackBarToTXB(tkb_RestDensity.Value, tkb_RestDensity, txbR_RestDensity, restDensityScale);
+            settings.restDensity = tkbToTxb(tkb_RestDensity.Value, tkb_RestDensity, txbR_RestDensity, restDensityScale);
         }
         private void txbR_RestDensity_TextChanged(object sender, EventArgs e)
         {
@@ -490,7 +490,7 @@ namespace Fluid_Sim_0._5
         private void tkb_ViscosityMultiplier_Scroll(object sender, EventArgs e)
         {
             if (updatingGUI) return;
-            settings.viscosityMultiplier = trackBarToTXB(tkb_ViscosityMultiplier.Value, tkb_ViscosityMultiplier, txbR_ViscosityMultiplier, viscosityMultiplierScale);
+            settings.viscosityMultiplier = tkbToTxb(tkb_ViscosityMultiplier.Value, tkb_ViscosityMultiplier, txbR_ViscosityMultiplier, viscosityMultiplierScale);
         }
         private void txbR_ViscosityMultiplier_TextChanged(object sender, EventArgs e)
         {
@@ -503,7 +503,7 @@ namespace Fluid_Sim_0._5
         private void tkb_SmoothingRadius_Scroll(object sender, EventArgs e)
         {
             if (updatingGUI) return;
-            settings.smoothingRadius = trackBarToTXB(tkb_SmoothingRadius.Value, tkb_SmoothingRadius, txbR_SmoothingRadius, smoothingRadiusScale);
+            settings.smoothingRadius = tkbToTxb(tkb_SmoothingRadius.Value, tkb_SmoothingRadius, txbR_SmoothingRadius, smoothingRadiusScale);
         }
         private void txbR_SmoothingRadius_TextChanged(object sender, EventArgs e)
         {
@@ -515,7 +515,7 @@ namespace Fluid_Sim_0._5
         private void tkb_SimRefreshRate_Scroll(object sender, EventArgs e)
         {
             if (updatingGUI) return;
-            settings.refreshRate = trackBarToTXB(tkb_SimRefreshRate.Value, tkb_SimRefreshRate, txbR_SimRefreshRate, simulationRefreshRateScale);
+            settings.refreshRate = tkbToTxb(tkb_SimRefreshRate.Value, tkb_SimRefreshRate, txbR_SimRefreshRate, simulationRefreshRateScale);
         }
         private void txbR_SimRefreshRate_TextChanged(object sender, EventArgs e)
         {
@@ -527,7 +527,7 @@ namespace Fluid_Sim_0._5
         private void tkb_WindSpeed_Scroll(object sender, EventArgs e)
         {
             if (updatingGUI) return;
-            settings.windSpeed = trackBarToTXB(tkb_WindSpeed.Value, tkb_WindSpeed, txbR_WindSpeed, windSpeedScale);
+            settings.windSpeed = tkbToTxb(tkb_WindSpeed.Value, tkb_WindSpeed, txbR_WindSpeed, windSpeedScale);
         }
         private void txbR_WindSpeed_TextChanged(object sender, EventArgs e)
         {
@@ -540,7 +540,7 @@ namespace Fluid_Sim_0._5
         private void tkb_GraphicsSmoothingRadius_Scroll(object sender, EventArgs e)
         {
             if (updatingGUI) return;
-            gSettings.smoothingRadius = trackBarToTXB(tkb_GraphicsSmoothingRadius.Value, tkb_GraphicsSmoothingRadius, txbR_GraphicsSmoothingRadius, graphicsSmoothingRadiusScale);
+            gSettings.smoothingRadius = tkbToTxb(tkb_GraphicsSmoothingRadius.Value, tkb_GraphicsSmoothingRadius, txbR_GraphicsSmoothingRadius, graphicsSmoothingRadiusScale);
         }
         private void txbR_GraphicsSmoothingRadius_TextChanged(object sender, EventArgs e)
         {
@@ -552,7 +552,7 @@ namespace Fluid_Sim_0._5
         private void tkb_GraphicsRefreshRate_Scroll(object sender, EventArgs e)
         {
             if (updatingGUI) return;
-            gSettings.refreshRate = trackBarToTXB(tkb_GraphicsRefreshRate.Value, tkb_GraphicsRefreshRate, txbR_GraphicsRefreshRate, graphicsRefreshRateScale);
+            gSettings.refreshRate = tkbToTxb(tkb_GraphicsRefreshRate.Value, tkb_GraphicsRefreshRate, txbR_GraphicsRefreshRate, graphicsRefreshRateScale);
         }
         private void txbR_GraphicsRefreshRate_TextChanged(object sender, EventArgs e)
         {
@@ -923,10 +923,6 @@ namespace Fluid_Sim_0._5
             btn_MediumGraphics.BackColor = Color.White;
             btn_HighGraphics.BackColor = Color.White;
         }
-
-        #endregion
-
-        #region Graphics Changes Handling
 
         #endregion
 

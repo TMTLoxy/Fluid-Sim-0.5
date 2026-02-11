@@ -615,6 +615,8 @@ namespace Fluid_Sim_0._5
         }
         public void windTunnelWallCollision(Particle particle)
         {
+            // this has the same function as free play collisions except it also moves particles on the right wall over to the left wall,
+            // it gives them an initial speed as well as defining a small region where particles continuously gain speed
             Vector2 pos = particle.Pos();
             Vector2 vel = particle.Vel();
             if (pos.X < 0)

@@ -322,7 +322,6 @@ namespace Fluid_Sim_0._5
         }
 
 
-        //
         public bool objectSelected()
         {
             if (currentlyEditing.index > -1) return true;
