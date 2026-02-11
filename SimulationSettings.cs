@@ -12,6 +12,8 @@ namespace Fluid_Sim_0._5
         WindTunnel 
     }
 
+
+
     public enum StartingPosition
     {
         Random,
@@ -19,6 +21,7 @@ namespace Fluid_Sim_0._5
         Top,
         Square
     }
+
 
 
     public class SimulationSettings
@@ -38,7 +41,6 @@ namespace Fluid_Sim_0._5
     }
     
 
-
     public static class SimulationPresets
     {
         public static SimulationSettings WindTunnel()
@@ -57,7 +59,6 @@ namespace Fluid_Sim_0._5
             };
         }
 
-
         public static SimulationSettings FreePlay()
         {
             return new SimulationSettings
@@ -74,6 +75,7 @@ namespace Fluid_Sim_0._5
             };
         }
     }
+
 
 
     public class GraphicsSettings

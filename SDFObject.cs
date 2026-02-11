@@ -22,50 +22,43 @@ namespace Fluid_Sim_0._4
     }
 
 
+
     #region Main Object
+
     public abstract class SDFObject
     {
         protected float boundaryRadius;
         protected Vector2 centre;
         protected int type;
         protected ObjectType objectType;
+
+
         public SDFObject(Vector2 centre)
         {
             this.centre = centre;
             objectType = new ObjectType();
             boundaryRadius = calculateBoundaryRadius(centre);
         }
+
+
         public abstract (Vector2 correctionVector, float SDF) SDF(Vector2 d);
         // where d is particle position
 
-        public abstract float calculateBoundaryRadius(Vector2 centre);
-        // gets distance from centre 
 
-        #region binomial stuff
-        public int F(int n)
-        {
-            for (int i = 1; i < n; i++)
-            {
-                n *= n - i;
-            }
-            return n;
-        }
-        public float Bi(int n, int i)
-        {
-            int nF = F(n);
-            int iF = F(i);
-            int inF = F(n - i);
-            return nF / (iF * inF);
-        }
-        #endregion
+        public abstract float calculateBoundaryRadius(Vector2 centre);
+
+
         public Vector2 getCentre() => centre;
         public float getBoundaryRadius() => boundaryRadius;
         public int getType() => type;
     }
+
     #endregion
 
 
+
     #region Box
+
     public class SDFBox : SDFObject
     {
         private float width;
@@ -93,7 +86,6 @@ namespace Fluid_Sim_0._4
             Ly = centre.Y - height / 2;
         }
 
-        
 
         public override float calculateBoundaryRadius(Vector2 centre)
         {
@@ -128,7 +120,6 @@ namespace Fluid_Sim_0._4
         }
 
 
-
         public float[] getDistances(Vector2 d)
         {
             float[] distances = new float[4];
@@ -152,6 +143,7 @@ namespace Fluid_Sim_0._4
             return true;
         }
 
+
         public Vector2 getCorrectionVector(int minI, float minDist)
         {
             if (minI == 0) return new Vector2(minDist, 0); // right
@@ -160,13 +152,17 @@ namespace Fluid_Sim_0._4
             else return new Vector2(0, -minDist); // top
         }
 
+
         public float getWidth() => width;
         public float getHeight() => height;
     }
+
     #endregion
 
 
+
     #region Circle
+
     public class SDFCircle : SDFObject
     {
         private float radius;
@@ -180,7 +176,6 @@ namespace Fluid_Sim_0._4
             boundaryRadius = calculateBoundaryRadius(centre);
             objectType = ObjectType.Circle;
         }
-
 
 
         public override (Vector2 correctionVector, float SDF) SDF(Vector2 d)
@@ -198,6 +193,7 @@ namespace Fluid_Sim_0._4
             return (Vector2.Zero, 1f);
         }
 
+
         public override float calculateBoundaryRadius(Vector2 centre)
         {
             return radius + radius / 4; 
@@ -206,5 +202,6 @@ namespace Fluid_Sim_0._4
 
         public float getRadius() => radius;
     }
+
     #endregion
 }

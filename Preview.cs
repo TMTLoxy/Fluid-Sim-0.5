@@ -26,8 +26,11 @@ namespace Fluid_Sim_0._5
         Box, 
         Circle
     }
+    
 
 
+    // used to store each object's ID and its position in the objects list 
+    // this is the simplest way to keep track of objects and handle deleteing and adding new ones
     public struct ID
     {
         public int id;
@@ -89,11 +92,18 @@ namespace Fluid_Sim_0._5
             refreshDisplay();
         }
 
-
-
         public void mouseMove(Vector2 pos)
         {
             update(pos);
+            refreshDisplay();
+        }
+
+        public void mouseUp()
+        {
+            if (isDragging)
+            {
+                isDragging = false;
+            }
             refreshDisplay();
         }
 
@@ -112,18 +122,6 @@ namespace Fluid_Sim_0._5
             }
         }
 
-
-
-        public void mouseUp()
-        {
-            if (isDragging)
-            {
-                isDragging = false;
-            }
-            refreshDisplay();
-        }
-
-
         
         public List<PreviewObject> findObjectsAtMouse(Vector2 pos)
         {
@@ -135,6 +133,7 @@ namespace Fluid_Sim_0._5
             }
             return intersectingObjects;
         }
+
 
         public bool isInsideBoundingBox(Vector2 pos, PreviewObject obj)
         {
@@ -207,6 +206,7 @@ namespace Fluid_Sim_0._5
         #endregion
 
 
+
         #region create/delete objects
 
         public void addBox()
@@ -224,7 +224,6 @@ namespace Fluid_Sim_0._5
             refreshIndexes();
         }
 
-
         public void addCircle()
         {
             Vector2 initialPos = new Vector2(width / 2, height / 2);
@@ -238,7 +237,6 @@ namespace Fluid_Sim_0._5
             refreshDisplay();
             refreshIndexes();
         }
-
 
         public void deleteObject()
         {
@@ -346,6 +344,7 @@ namespace Fluid_Sim_0._5
         public Vector2 brVertex;
     }
 
+
     public abstract class PreviewObject
     {
         protected Vector2 pos;
@@ -355,6 +354,8 @@ namespace Fluid_Sim_0._5
         protected ObjectType objectType;
         protected float scale;
 
+
+
         public PreviewObject(Vector2 pos, ID id)
         {
             this.pos = pos;
@@ -363,7 +364,9 @@ namespace Fluid_Sim_0._5
             this.id = id;
             scale = 1;
         }
-        public abstract void setBoundingBox();
+
+
+
         public void updatePos(Vector2 newPos)
         {
             Vector2 movementVector = newPos - pos;
@@ -371,16 +374,23 @@ namespace Fluid_Sim_0._5
             boundingBox.tlVertex += movementVector;
             boundingBox.brVertex += movementVector;
         }
+
+
+        public abstract void setBoundingBox();
+        
+
         public void setID(ID id)
         {
             this.id = id;
         }
+
         public void setScale(float scale)
         {
             this.scale = scale;
             setBoundingBox();
-
         }
+
+
         public Vector2 Pos() => pos;
         public ID ID() => id;
         public BoundingBox BoundingBox() => boundingBox;
@@ -392,6 +402,7 @@ namespace Fluid_Sim_0._5
     {
         private float radius;
 
+
         public PreviewCircle (Vector2 pos, ID id, float radius) : base(pos, id)
         {
             objectType = ObjectType.Circle;
@@ -399,6 +410,8 @@ namespace Fluid_Sim_0._5
 
             setBoundingBox();
         }
+
+
         public override void setBoundingBox()
         {
             float var = radius * scale;
@@ -406,18 +419,25 @@ namespace Fluid_Sim_0._5
             boundingBox.brVertex = new Vector2(pos.X + var, pos.Y + var);
         }
 
+
         public void setRadius(float radius)
         {
             this.radius = radius;
             setBoundingBox();
         }
+
+
         public float Radius() => radius;
         public float realRadius() => radius * scale;
     }
+
+
+
     public class PreviewBox : PreviewObject
     {
         private float width;
         private float height;
+
 
         public PreviewBox (Vector2 pos, ID id, float width, float height) : base(pos, id)
         {
@@ -426,6 +446,8 @@ namespace Fluid_Sim_0._5
             objectType = ObjectType.Box;
             setBoundingBox();
         }
+
+
         public override void setBoundingBox()
         {
             float varX = scale * width / 2;
@@ -434,22 +456,28 @@ namespace Fluid_Sim_0._5
             boundingBox.brVertex = new Vector2(pos.X + varX, pos.Y + varY);
         }
 
+
+
         public void setSize(float width, float height)
         {
             this.width = width;
             this.height = height;
             setBoundingBox();
         }
+
         public void setWidth(float width)
         {
             this.width = width;
             setBoundingBox();
         }
+
         public void setHeight(float height)
         {
             this.height = height;
             setBoundingBox();
         }
+
+
         public float Width() => width;
         public float Height() => height;
         public float realWidth() => width * scale;

@@ -27,6 +27,7 @@ namespace Fluid_Sim_0._5
 
         private float speed;
 
+
         public Particle(float mass, Vector2 initialPos, Vector2 initialVel)
         {
             this.mass = mass;
@@ -35,16 +36,20 @@ namespace Fluid_Sim_0._5
             neighbours = new List<Particle>();
         }
 
+
         #region Sets
+
         public void calculateNewPos(float dt)
         {
             pos = prevPos + vel * dt;
         }
 
+
         public void appendNeighbours(List<Particle> neighbours)
         {
             this.neighbours = neighbours;
         }
+
 
         public void predictPosition(float dt)
         {
@@ -52,55 +57,79 @@ namespace Fluid_Sim_0._5
             pos = prevPos + (vel * dt);
         }
 
+
         public void setDensity(float density)
         {
             this.density = density;
             sqrDensity = density * density;
         }
+
+
         public void setPressure(float pressure)
         {
             this.pressure = pressure;
         }
+
+
         public void addVelocity(Vector2 newVel)
         {
             vel += newVel;
         }
+
+
         public void setPos(Vector2 pos)
         {
             this.pos = pos;
         }
+
+
         public void setVel(Vector2 vel)
         {
             this.vel = vel;
         }
+
+
         public void appendPos(Vector2 append)
         {
             pos += append;
         }
+
+
         public void zeroVelX()
         {
             vel.X = 0;
         }
+
+
         public void zeroVelY()
         {
             vel.Y = 0;
         }
+
+
         public void markForRecycle()
         {
             needsRecycle = true;
         }
+
+
         public void unmarkForRecycle()
         {
             needsRecycle = false;
         }
+
+
         public void setSpeed(float speed)
         {
             this.speed = speed;
         }
+
         #endregion
 
 
+
         #region Gets
+
         public Vector2 Pos() => pos;
         public Vector2 Vel() => vel;
         public float Mass() => mass;
@@ -110,6 +139,7 @@ namespace Fluid_Sim_0._5
         public List<Particle> getNeighbours() => neighbours;
         public bool NeedsRecycle() => needsRecycle;
         public float Speed() => speed;
+
         #endregion
     }
 }

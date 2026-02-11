@@ -1,4 +1,5 @@
 ﻿using System;
+using System.CodeDom;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -31,26 +32,27 @@ namespace Fluid_Sim_0._5
         private bool updatingGUI = false;
 
 
-        #region scales
-        // scales used to convert trackbar input to data suitable for the sim
-        private float particleMassScale = 100f;
-        private float gravityScale = 10f;
-        private float SOSScale = 2f;
-        private float restDensityScale = 1000f;
-        private float viscosityMultiplierScale = 250f;
-        private float smoothingRadiusScale = 10f;
-        private float simulationRefreshRateScale = 4f;
-        private float windSpeedScale = 4f;
 
-        private float graphicsSmoothingRadiusScale = 10f;
-        private float graphicsRefreshRateScale = 4f;
-        #endregion
+        private float particleMassScale;
+        private float gravityScale;
+        private float SOSScale;
+        private float restDensityScale;
+        private float viscosityMultiplierScale;
+        private float smoothingRadiusScale;
+        private float simulationRefreshRateScale;
+        private float windSpeedScale;
+
+        private float graphicsSmoothingRadiusScale;
+        private float graphicsRefreshRateScale;
+
+
 
         public MainMenu()
         {
             InitializeComponent();
 
             setToolTips();
+            assignScales();
 
             preview = new Preview(pnl_SimulationPreview.Width, pnl_SimulationPreview.Height);
             pnl_SimulationPreview.Paint += new PaintEventHandler(pnl_SimulationPreview_Paint);
@@ -62,6 +64,8 @@ namespace Fluid_Sim_0._5
         }
 
 
+
+        #region initialise
         private void setToolTips()
         {
             tt_ParticleMass.SetToolTip(txb_ParticleMass,
@@ -100,6 +104,23 @@ namespace Fluid_Sim_0._5
                 "You can also right click to enable the sampler and update\n" +
                 "its current position to your mouse");
         }
+        
+        private void assignScales()
+        {
+            // scales are used to convert trackbar input to data suitable for the sim
+            particleMassScale = 100f;
+            gravityScale = 10f;
+            SOSScale = 2f;
+            restDensityScale = 1000f;
+            viscosityMultiplierScale = 250f;
+            smoothingRadiusScale = 10f;
+            simulationRefreshRateScale = 4f;
+            windSpeedScale = 4f;
+
+            graphicsSmoothingRadiusScale = 10f;
+            graphicsRefreshRateScale = 4f;
+        }
+        #endregion
 
 
         #region start
@@ -128,6 +149,8 @@ namespace Fluid_Sim_0._5
         {
             bool nullDetected = false;
             string errorMessage = "";
+
+
             float mass = settings.particleMass;
             if (mass < 0 || mass == float.NaN)
             {
@@ -278,6 +301,7 @@ namespace Fluid_Sim_0._5
 
             objectTrackBars();
         }
+
         public void objectTrackBars()
         {
             if (preview.objectSelected())
@@ -285,6 +309,7 @@ namespace Fluid_Sim_0._5
                 updatePreviewTrackBars();
             }
         }
+
         public void updatePreviewTrackBars()
         {
             PreviewObject currentObject = preview.getCurrentObject();
@@ -305,6 +330,7 @@ namespace Fluid_Sim_0._5
                 appendObjectTrackBarValues(scale, radius, 0, 0);
             }
         }
+
         public void appendObjectTrackBarValues(float scale, float radius, float width, float height)
         {
             tkb_ObjectScale.Value = (int)(scale * 100f);
@@ -313,6 +339,8 @@ namespace Fluid_Sim_0._5
             tkb_BoxHeight.Value = (int)height;
         }
 
+
+
         private void pnl_SimulationPreview_MouseMove(object sender, MouseEventArgs e)
         {
             if (!preview.IsDragging()) return;
@@ -320,6 +348,9 @@ namespace Fluid_Sim_0._5
             preview.mouseMove(pos);
             pnl_SimulationPreview.Refresh();
         }
+
+
+
         private void pnl_SimulationPreview_MouseUp(object sender, MouseEventArgs e)
         {
             //Debug.WriteLine("Mouse Up");
@@ -329,6 +360,8 @@ namespace Fluid_Sim_0._5
 
         #endregion
 
+
+
         #region object controls
 
         private void btn_AddBox_Click(object sender, EventArgs e)
@@ -337,12 +370,14 @@ namespace Fluid_Sim_0._5
             pnl_SimulationPreview.Refresh();
             objectTrackBars();
         }
+
         private void btn_AddCircle_Click(object sender, EventArgs e)
         {
             preview.addCircle();
             pnl_SimulationPreview.Refresh();
             objectTrackBars();
         }
+
         private void btn_DeleteObject_Click(object sender, EventArgs e)
         {
             preview.deleteObject();
@@ -384,6 +419,7 @@ namespace Fluid_Sim_0._5
         #endregion
 
         #region tkb-txb conversion
+
         public float tkbToTxb(int input, TrackBar tkb, TextBox txbR, float scale)
         {
             updatingGUI = true;
@@ -392,6 +428,8 @@ namespace Fluid_Sim_0._5
             updatingGUI = false;
             return value;
         }
+
+
 
         public float txbToTrackBar(string input, TrackBar tkb, float scale)
         {
@@ -417,16 +455,19 @@ namespace Fluid_Sim_0._5
         #region setting inputs
 
         #region Particle Mass
+
         private void tkb_ParticleMass_Scroll(object sender, EventArgs e)
         {
             if (updatingGUI) return;
             settings.particleMass = tkbToTxb(tkb_ParticleMass.Value, tkb_ParticleMass, txbR_ParticleMass, particleMassScale);
         }
+
         private void txbR_ParticleMass_TextChanged(object sender, EventArgs e)
         {
             if (updatingGUI) return;
             settings.particleMass = txbToTrackBar(txbR_ParticleMass.Text, tkb_ParticleMass, particleMassScale);
         }
+
         private void txbR_ParticleMass_Enter(object sender, EventArgs e)
         {
             txb_ParticleMass.ForeColor = Color.Black;
@@ -434,6 +475,8 @@ namespace Fluid_Sim_0._5
             txbR_ParticleMass.BackColor = Color.White;
             cb_AutoParticleMass.Checked = false;
         }
+
+
 
         private void cb_AutoParticleMass_CheckedChanged(object sender, EventArgs e)
         {
@@ -454,47 +497,58 @@ namespace Fluid_Sim_0._5
 
         #endregion
         #region Gravity
+
         private void tkb_Gravity_Scroll(object sender, EventArgs e)
         {
             if (updatingGUI) return;
             settings.gravity = tkbToTxb(tkb_Gravity.Value, tkb_Gravity, txbR_Gravity, gravityScale);
         }
+
         private void txbR_Gravity_TextChanged(object sender, EventArgs e)
         {
             if (updatingGUI) return;
             settings.gravity = txbToTrackBar(txbR_Gravity.Text, tkb_Gravity, gravityScale);
         }
+
         #endregion
         #region Speed of Sound
+
         private void tkb_SOS_Scroll(object sender, EventArgs e)
         {
             if (updatingGUI) return;
             settings.SOS = tkbToTxb(tkb_SOS.Value, tkb_SOS, txbR_SOS, SOSScale);
         }
+
         private void txbR_SOS_TextChanged(object sender, EventArgs e)
         {
             if (updatingGUI) return;
             settings.SOS = txbToTrackBar(txbR_SOS.Text, tkb_SOS, SOSScale);
         }
+
         #endregion
         #region Rest Density
+
         private void tkb_RestDensity_Scroll(object sender, EventArgs e)
         {
             if (updatingGUI) return;
             settings.restDensity = tkbToTxb(tkb_RestDensity.Value, tkb_RestDensity, txbR_RestDensity, restDensityScale);
         }
+
         private void txbR_RestDensity_TextChanged(object sender, EventArgs e)
         {
             if (updatingGUI) return;
             settings.restDensity = txbToTrackBar(txbR_RestDensity.Text, tkb_RestDensity, restDensityScale);
         }
+
         #endregion
         #region Viscosity Multiplier
+
         private void tkb_ViscosityMultiplier_Scroll(object sender, EventArgs e)
         {
             if (updatingGUI) return;
             settings.viscosityMultiplier = tkbToTxb(tkb_ViscosityMultiplier.Value, tkb_ViscosityMultiplier, txbR_ViscosityMultiplier, viscosityMultiplierScale);
         }
+
         private void txbR_ViscosityMultiplier_TextChanged(object sender, EventArgs e)
         {
             if (updatingGUI) return;
@@ -503,73 +557,91 @@ namespace Fluid_Sim_0._5
 
         #endregion
         #region smoothing radius
+
         private void tkb_SmoothingRadius_Scroll(object sender, EventArgs e)
         {
             if (updatingGUI) return;
             settings.smoothingRadius = tkbToTxb(tkb_SmoothingRadius.Value, tkb_SmoothingRadius, txbR_SmoothingRadius, smoothingRadiusScale);
         }
+
         private void txbR_SmoothingRadius_TextChanged(object sender, EventArgs e)
         {
             if (updatingGUI) return;
             settings.smoothingRadius = txbToTrackBar(txbR_SmoothingRadius.Text, tkb_SmoothingRadius, smoothingRadiusScale);
         }
+
         #endregion
         #region Simulation Refresh Rate
+
         private void tkb_SimRefreshRate_Scroll(object sender, EventArgs e)
         {
             if (updatingGUI) return;
             settings.refreshRate = tkbToTxb(tkb_SimRefreshRate.Value, tkb_SimRefreshRate, txbR_SimRefreshRate, simulationRefreshRateScale);
         }
+
         private void txbR_SimRefreshRate_TextChanged(object sender, EventArgs e)
         {
             if (updatingGUI) return;
             settings.refreshRate = txbToTrackBar(txbR_SimRefreshRate.Text, tkb_SimRefreshRate, simulationRefreshRateScale);
         }
+
         #endregion
         #region Wind Speed
+
         private void tkb_WindSpeed_Scroll(object sender, EventArgs e)
         {
             if (updatingGUI) return;
             settings.windSpeed = tkbToTxb(tkb_WindSpeed.Value, tkb_WindSpeed, txbR_WindSpeed, windSpeedScale);
         }
+
         private void txbR_WindSpeed_TextChanged(object sender, EventArgs e)
         {
             if (updatingGUI) return;
             settings.windSpeed = txbToTrackBar(txbR_WindSpeed.Text, tkb_WindSpeed, windSpeedScale);
         }
+
         #endregion
 
+
         #region Graphics Smoothing Radius
+
         private void tkb_GraphicsSmoothingRadius_Scroll(object sender, EventArgs e)
         {
             if (updatingGUI) return;
             gSettings.smoothingRadius = tkbToTxb(tkb_GraphicsSmoothingRadius.Value, tkb_GraphicsSmoothingRadius, txbR_GraphicsSmoothingRadius, graphicsSmoothingRadiusScale);
         }
+
         private void txbR_GraphicsSmoothingRadius_TextChanged(object sender, EventArgs e)
         {
             if (updatingGUI) return;
             gSettings.smoothingRadius = txbToTrackBar(txbR_GraphicsSmoothingRadius.Text, tkb_GraphicsSmoothingRadius, graphicsSmoothingRadiusScale);
         }
+
         #endregion
         #region Graphics Refresh Rate
+
         private void tkb_GraphicsRefreshRate_Scroll(object sender, EventArgs e)
         {
             if (updatingGUI) return;
             gSettings.refreshRate = tkbToTxb(tkb_GraphicsRefreshRate.Value, tkb_GraphicsRefreshRate, txbR_GraphicsRefreshRate, graphicsRefreshRateScale);
         }
+
         private void txbR_GraphicsRefreshRate_TextChanged(object sender, EventArgs e)
         {
             if (updatingGUI) return;
             gSettings.refreshRate = txbToTrackBar(txbR_GraphicsRefreshRate.Text, tkb_GraphicsRefreshRate, graphicsRefreshRateScale);
         }
+
         #endregion
         #region Graphics Resolution
+
         private void tkb_GraphicsResolution_Scroll(object sender, EventArgs e)
         {
             int value = tkb_GraphicsResolution.Value;
             txbR_GraphicsResolution.Text = value.ToString();
             gSettings.resolution = value;
         }
+
         private void txbR_GraphicsResolution_TextChanged(object sender, EventArgs e)
         {
             string input = tkb_GraphicsResolution.Text;
@@ -579,9 +651,12 @@ namespace Fluid_Sim_0._5
                 tkb_GraphicsResolution.Value = parsed;
             }
         }
+
         #endregion
 
+
         #region Sim Mode
+
         private void rb_WindTunnel_CheckedChanged(object sender, EventArgs e)
         {
             if (rb_WindTunnel.Checked) settings.Mode = SimulationMode.WindTunnel;
@@ -591,11 +666,13 @@ namespace Fluid_Sim_0._5
         {
             if (rb_FreePlay.Checked) settings.Mode = SimulationMode.FreePlay;
         }
-        #endregion
 
         #endregion
 
         #endregion
+
+        #endregion
+
 
 
         #region Simulation Button Clicks
@@ -620,13 +697,14 @@ namespace Fluid_Sim_0._5
             unlockStartingPosition();
         }
 
+
+
         public void presetClick()
         {
             loadSimPreset();
             updateSettingstxbR();
             lockSettingstxbR();
         }
-
 
         private void loadSimPreset()
         {
@@ -640,8 +718,6 @@ namespace Fluid_Sim_0._5
             disableManualSettings();
         }
 
-
-
         public void setTrackBars()
         {
             tkb_Gravity.Value = (int)(settings.gravity * gravityScale);
@@ -652,10 +728,12 @@ namespace Fluid_Sim_0._5
         }
 
 
+
         private void btn_EditSettings_Click(object sender, EventArgs e)
         {
             enableManualSettings();
         }
+
 
 
         private void rb_Random_CheckedChanged(object sender, EventArgs e)
@@ -695,6 +773,8 @@ namespace Fluid_Sim_0._5
             unlockSettingstxbR();
             unlockStartingPosition();
         }
+
+
         public void disableManualSettings()
         {
             graySettings();
@@ -716,6 +796,7 @@ namespace Fluid_Sim_0._5
             txbR_SmoothingRadius.Text = settings.smoothingRadius.ToString();
             txbR_SimRefreshRate.Text = settings.refreshRate.ToString();
         }
+
         public void updateGraphicstxbR()
         {
             txbR_GraphicsSmoothingRadius.Text = gSettings.smoothingRadius.ToString();
@@ -753,6 +834,7 @@ namespace Fluid_Sim_0._5
             btn_FreePlayPreset.BackColor = Color.White;
         }
 
+
         public void graySettings()
         {
             txb_ParticleMass.ForeColor = SystemColors.WindowFrame;
@@ -772,6 +854,7 @@ namespace Fluid_Sim_0._5
             rb_FreePlay.Enabled = false;
             rb_WindTunnel.Enabled = false;
         }
+
         public void unlockSimModeSelection()
         {
             rb_FreePlay.Enabled = true;
@@ -790,6 +873,7 @@ namespace Fluid_Sim_0._5
             tkb_SmoothingRadius.Enabled = false;
             tkb_SimRefreshRate.Enabled = false;
         }
+
         public void unlockSettingsTrackbars()
         {
             tkb_ParticleMass.Enabled = true;
@@ -802,16 +886,19 @@ namespace Fluid_Sim_0._5
         }
 
 
+
         public void lockAutoMass()
         {
             cb_AutoParticleMass.Enabled = false;
             cb_AutoParticleMass.ForeColor = SystemColors.WindowFrame;
         }
+
         public void unlockAutoMass()
         {
             cb_AutoParticleMass.Enabled = true;
             cb_AutoParticleMass.ForeColor = SystemColors.WindowText;
         }
+
 
 
         public void lockSettingstxbR()
@@ -824,6 +911,7 @@ namespace Fluid_Sim_0._5
             txbR_SmoothingRadius.Enabled = false;
             txbR_SimRefreshRate.Enabled = false;
         }
+
         public void unlockSettingstxbR()
         {
             txbR_ParticleMass.Enabled = true;
@@ -836,6 +924,7 @@ namespace Fluid_Sim_0._5
         }
 
 
+
         public void lockStartingPosition()
         {
             rb_Random.Checked = true;
@@ -845,6 +934,7 @@ namespace Fluid_Sim_0._5
             rb_Top.Enabled = false;
             rb_Square.Enabled = false;
         }
+
         public void unlockStartingPosition()
         {
             rb_Random.Enabled = true;
@@ -868,6 +958,7 @@ namespace Fluid_Sim_0._5
             btn_MediumGraphics.BackColor = Color.White;
             btn_HighGraphics.BackColor = Color.White;
         }
+
         private void btn_MediumGraphics_Click(object sender, EventArgs e)
         {
             graphicsPreset(2);
@@ -875,6 +966,7 @@ namespace Fluid_Sim_0._5
             btn_MediumGraphics.BackColor = Color.LightBlue;
             btn_HighGraphics.BackColor = Color.White;
         }
+
         private void btn_HighGraphics_Click(object sender, EventArgs e)
         {
             graphicsPreset(3);
@@ -882,6 +974,8 @@ namespace Fluid_Sim_0._5
             btn_MediumGraphics.BackColor = Color.White;
             btn_HighGraphics.BackColor = Color.LightBlue;
         }
+
+
 
         public void graphicsPreset(int preset)
         {
@@ -934,6 +1028,7 @@ namespace Fluid_Sim_0._5
         #endregion
 
         #region Graphics GUI Editing
+
         public void setGraphicsTrackbars()
         {
             tkb_GraphicsSmoothingRadius.Value = (int)(gSettings.smoothingRadius * graphicsSmoothingRadiusScale);
@@ -949,6 +1044,8 @@ namespace Fluid_Sim_0._5
             txb_GraphicsResolution.ForeColor = SystemColors.WindowFrame;
             txb_ParticleCount.ForeColor = SystemColors.WindowFrame;
         }
+
+
         public void whiteGraphicsSettings()
         {
             #region txb
@@ -974,6 +1071,7 @@ namespace Fluid_Sim_0._5
             txbR_GraphicsRefreshRate.Enabled = false;
             txbR_GraphicsResolution.Enabled = false;
         }
+
         public void unlockGraphicstxbR()
         {
             txbR_GraphicsSmoothingRadius.Enabled = true;
@@ -988,6 +1086,7 @@ namespace Fluid_Sim_0._5
             tkb_GraphicsRefreshRate.Enabled = false;
             tkb_GraphicsResolution.Enabled = false;
         }
+
         public void unlockGraphicsTrackbars()
         {
             tkb_GraphicsRefreshRate.Enabled = true;
